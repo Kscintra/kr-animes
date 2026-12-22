@@ -297,14 +297,14 @@ const CURRENT_YEAR = new Date().getFullYear();
 const toOptions = (values: string[]): SelOption[] =>
   values.map((v) => ({ label: v, value: v }));
 
-const ANY_FORMAT: SelOption = { label: 'Any Format', value: '' };
-const ANY_STATUS: SelOption = { label: 'Any Status', value: '' };
-const ANY_COUNTRY: SelOption = { label: 'Any Country', value: '' };
-const ANY_SEASON: SelOption = { label: 'Any Season', value: '' };
-const ANY_SOURCE: SelOption = { label: 'Any Source', value: '' };
-const ANY_YEAR: SelOption = { label: 'Any year', value: '' };
-const ANY_CONTENT: SelOption = { label: 'Any Content', value: '' };
-const ANY_DUB: SelOption = { label: 'Any Dub', value: '' };
+const ANY_FORMAT: SelOption = { label: 'Qualquer formato', value: '' };
+const ANY_STATUS: SelOption = { label: 'Qualquer status', value: '' };
+const ANY_COUNTRY: SelOption = { label: 'Qualquer país', value: '' };
+const ANY_SEASON: SelOption = { label: 'Qualquer temporada', value: '' };
+const ANY_SOURCE: SelOption = { label: 'Qualquer origem', value: '' };
+const ANY_YEAR: SelOption = { label: 'Qualquer ano', value: '' };
+const ANY_CONTENT: SelOption = { label: 'Qualquer conteúdo', value: '' };
+const ANY_DUB: SelOption = { label: 'Qualquer dublagem', value: '' };
 
 const genreOptions: SelOption[] = toOptions(genreOptionsList);
 const tagOptions: SelOption[] = toOptions(tagOptionsList);
@@ -334,8 +334,8 @@ const countryOptions: SelOption[] = [
 const dubOptions: SelOption[] = [ANY_DUB, ...toOptions(dubLanguageOptionsList)];
 const adultOptions: SelOption[] = [
   ANY_CONTENT,
-  { label: 'Adult', value: true },
-  { label: 'Non-Adult', value: false },
+  { label: 'Adulto', value: true },
+  { label: 'Não adulto', value: false },
 ];
 const sortOptions: SelOption[] = toOptions(sortOptionsList);
 const yearOptions: SelOption[] = [
@@ -910,44 +910,44 @@ export const SearchFilters: React.FC<{
   };
 
   return (
-    <FilterShell aria-label='Search filters'>
+    <FilterShell aria-label='Filtros de busca'>
       <FilterToolbar>
         {/* Basic group — order matches live: Genres, Tags, Year, Status,
             Format. Each trigger is a compact pill; selections apply on
             Apply, exactly as before. */}
-        <QuickFilter id='filter-genres' label='Genres'>
+        <QuickFilter id='filter-genres' label='Gêneros'>
           <AnySelect
             inputId='filter-genres'
             isMulti
             options={genreOptions}
             value={formState.selectedGenres}
             onChange={handleMulti('selectedGenres')}
-            placeholder='Genre'
+            placeholder='Gênero'
             isClearable
             closeMenuOnSelect={false}
             styles={selectStyles}
           />
         </QuickFilter>
-        <QuickFilter id='filter-tags' label='Tags'>
+        <QuickFilter id='filter-tags' label='Temas'>
           <AnySelect
             inputId='filter-tags'
             isMulti
             options={tagOptions}
             value={formState.selectedTags}
             onChange={handleMulti('selectedTags')}
-            placeholder='Tag'
+            placeholder='Tema'
             isClearable
             closeMenuOnSelect={false}
             styles={selectStyles}
           />
         </QuickFilter>
-        <QuickFilter id='filter-year' label='Year'>
+        <QuickFilter id='filter-year' label='Ano'>
           <AnySelect
             inputId='filter-year'
             options={yearOptions}
             value={formState.selectedYear}
             onChange={handleSingle('selectedYear', ANY_YEAR)}
-            placeholder='Year'
+            placeholder='Ano'
             styles={selectStyles}
           />
         </QuickFilter>
@@ -961,13 +961,13 @@ export const SearchFilters: React.FC<{
             styles={selectStyles}
           />
         </QuickFilter>
-        <QuickFilter id='filter-format' label='Format'>
+        <QuickFilter id='filter-format' label='Formato'>
           <AnySelect
             inputId='filter-format'
             options={formatOptions}
             value={formState.selectedFormat}
             onChange={handleSingle('selectedFormat', ANY_FORMAT)}
-            placeholder='Format'
+            placeholder='Formato'
             styles={selectStyles}
           />
         </QuickFilter>
@@ -978,7 +978,7 @@ export const SearchFilters: React.FC<{
             type='button'
             className='ghostButton'
             onClick={resetFilters}
-            aria-label='Reset filters'
+            aria-label='Limpar filtros'
           >
             <FaUndo size={14} aria-hidden='true' />
             Reset
@@ -1034,19 +1034,19 @@ export const SearchFilters: React.FC<{
           <PanelHead>
             <div>
               <h3 id='search-extra-filters-title'>Fine-tune the search</h3>
-              <p>Selections apply when you press Apply.</p>
+              <p>As seleções serão aplicadas ao clicar em Aplicar.</p>
             </div>
             <PanelClose
               type='button'
               onClick={closeExtraFilters}
-              aria-label='Close additional filters'
+              aria-label='Fechar filtros adicionais'
             >
               <FiX size={17} aria-hidden='true' />
             </PanelClose>
           </PanelHead>
 
           <PanelField style={{ gridColumn: '1 / -1' }}>
-            <PanelLabel as='span'>Average score</PanelLabel>
+            <PanelLabel as='span'>Nota média</PanelLabel>
             <ScoreControl>
               <input
                 type='range'
@@ -1054,7 +1054,7 @@ export const SearchFilters: React.FC<{
                 max={100}
                 value={formState.averageScoreRange[0]}
                 onChange={(e) => handleScore(0, Number(e.target.value))}
-                aria-label='Minimum average score'
+                aria-label='Nota média mínima'
               />
               <input
                 type='range'
@@ -1062,7 +1062,7 @@ export const SearchFilters: React.FC<{
                 max={100}
                 value={formState.averageScoreRange[1]}
                 onChange={(e) => handleScore(1, Number(e.target.value))}
-                aria-label='Maximum average score'
+                aria-label='Nota média máxima'
               />
               <ScoreRange>
                 <span>
@@ -1076,69 +1076,69 @@ export const SearchFilters: React.FC<{
           </PanelField>
 
           <PanelField>
-            <PanelLabel htmlFor='filter-season'>Season</PanelLabel>
+            <PanelLabel htmlFor='filter-season'>Temporada</PanelLabel>
             <AnySelect
               inputId='filter-season'
               options={seasonOptions}
               value={formState.selectedSeason}
               onChange={handleSingle('selectedSeason', ANY_SEASON)}
-              placeholder='Any season'
+              placeholder='Qualquer temporada'
               styles={selectStyles}
             />
           </PanelField>
           <PanelField>
-            <PanelLabel htmlFor='filter-source'>Source material</PanelLabel>
+            <PanelLabel htmlFor='filter-source'>Material de origem</PanelLabel>
             <AnySelect
               inputId='filter-source'
               options={sourceOptions}
               value={formState.selectedSource}
               onChange={handleSingle('selectedSource', ANY_SOURCE)}
-              placeholder='Any source'
+              placeholder='Qualquer origem'
               styles={selectStyles}
             />
           </PanelField>
           <PanelField>
-            <PanelLabel htmlFor='filter-country'>Country of origin</PanelLabel>
+            <PanelLabel htmlFor='filter-country'>País de origem</PanelLabel>
             <AnySelect
               inputId='filter-country'
               options={countryOptions}
               value={formState.selectedCountry}
               onChange={handleSingle('selectedCountry', ANY_COUNTRY)}
-              placeholder='Any country'
+              placeholder='Qualquer país'
               styles={selectStyles}
             />
           </PanelField>
           <PanelField>
-            <PanelLabel htmlFor='filter-dub'>Dub language</PanelLabel>
+            <PanelLabel htmlFor='filter-dub'>Idioma da dublagem</PanelLabel>
             <AnySelect
               inputId='filter-dub'
               options={dubOptions}
               value={formState.selectedDubLanguage}
               onChange={handleSingle('selectedDubLanguage', ANY_DUB)}
-              placeholder='Any dub'
+              placeholder='Qualquer dublagem'
               styles={selectStyles}
             />
           </PanelField>
           <PanelField>
-            <PanelLabel htmlFor='filter-adult'>Adult content</PanelLabel>
+            <PanelLabel htmlFor='filter-adult'>Conteúdo adulto</PanelLabel>
             <AnySelect
               inputId='filter-adult'
               options={adultOptions}
               value={formState.selectedAdult}
               onChange={handleSingle('selectedAdult', ANY_CONTENT)}
-              placeholder='Any content'
+              placeholder='Qualquer conteúdo'
               styles={selectStyles}
             />
           </PanelField>
           <PanelField>
-            <PanelLabel htmlFor='filter-sort'>Sort by</PanelLabel>
+            <PanelLabel htmlFor='filter-sort'>Ordenar por</PanelLabel>
             <AnySelect
               inputId='filter-sort'
               isMulti
               options={sortOptions}
               value={formState.selectedSort}
               onChange={handleMulti('selectedSort')}
-              placeholder='Popularity'
+              placeholder='Popularidade'
               closeMenuOnSelect={false}
               styles={selectStyles}
             />
