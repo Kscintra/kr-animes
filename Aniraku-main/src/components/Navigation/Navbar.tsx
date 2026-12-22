@@ -29,12 +29,12 @@ import { showToast } from '../Toaster';
 // account state and notification drawer intact.
 
 const PRIMARY_LINKS = [
-  { to: '/', label: 'Home', end: true },
-  { to: '/movies', label: 'Movies' },
-  { to: '/series', label: 'Shows' },
+  { to: '/', label: 'Início', end: true },
+  { to: '/movies', label: 'Filmes' },
+  { to: '/series', label: 'Séries' },
 ];
 
-const LIST_LINK = { to: '/lists', label: 'My List' };
+const LIST_LINK = { to: '/lists', label: 'Minha lista' };
 
 const Navbar = () => {
   const navigate = useNavigate();
@@ -60,7 +60,7 @@ const Navbar = () => {
     supabaseProfile?.display_name ||
     supabaseProfile?.username ||
     userData?.name ||
-    'KR animes member';
+    'Membro do KR animes';
   const displayEmail = supabaseUser?.email || '';
   const avatar =
     (supabaseUser &&
@@ -84,7 +84,7 @@ const Navbar = () => {
     try {
       const anime = await pickRandomAnime();
       if (!anime) {
-        showToast('Could not pick a random title. Try again.', {
+        showToast('Não foi possível escolher um anime aleatório. Tente novamente.', {
           type: 'error',
         });
         return;
@@ -92,7 +92,7 @@ const Navbar = () => {
       setShowSettings(false);
       navigate(infoPathFor(anime));
     } catch {
-      showToast('Could not pick a random title. Try again.', {
+      showToast('Não foi possível escolher um anime aleatório. Tente novamente.', {
         type: 'error',
       });
     } finally {
@@ -151,13 +151,13 @@ const Navbar = () => {
   return (
     <>
       <header className={`topBar${scrolled ? ' scrolled' : ''}`}>
-        <Link to='/' className='brandLockup' aria-label='KR animes home'>
+        <Link to='/' className='brandLockup' aria-label='Página inicial do KR animes'>
           <img src={BRAND_LOGO} alt='' width='35' height='35' />
           <span>KR animes</span>
         </Link>
 
         <div className='navIsland'>
-          <nav className='navPrimary' aria-label='Primary'>
+          <nav className='navPrimary' aria-label='Navegação principal'>
             {PRIMARY_LINKS.map((link) => (
               <NavLink
                 key={link.to}
@@ -177,7 +177,7 @@ const Navbar = () => {
               onPointerEnter={() => void warmRandomPool().catch(() => {})}
               onFocus={() => void warmRandomPool().catch(() => {})}
               disabled={pickingRandom}
-              title='Pick a random anime'
+              title='Escolher um anime aleatório'
             >
               <FiShuffle
                 aria-hidden='true'
@@ -200,8 +200,8 @@ const Navbar = () => {
             <button
               type='button'
               className='navIconButton navRandomMobile'
-              aria-label='Pick a random anime'
-              title='Pick a random anime'
+              aria-label='Escolher um anime aleatório'
+              title='Escolher um anime aleatório'
               onClick={() => void handleRandom()}
               onPointerEnter={() => void warmRandomPool().catch(() => {})}
               onFocus={() => void warmRandomPool().catch(() => {})}
@@ -215,7 +215,7 @@ const Navbar = () => {
             <button
               type='button'
               className='navIconButton'
-              aria-label='Search'
+              aria-label='Buscar'
               onClick={() => navigate('/search')}
             >
               <FiSearch aria-hidden='true' />
@@ -230,7 +230,7 @@ const Navbar = () => {
                     ? `Settings — ${unreadCount} unread notification${
                         unreadCount === 1 ? '' : 's'
                       }`
-                    : 'Settings'
+                    : 'Configurações'
                 }
                 aria-expanded={showSettings}
                 aria-controls='global-settings-menu'
@@ -246,7 +246,7 @@ const Navbar = () => {
                 id='global-settings-menu'
                 className={`settingsMenu${showSettings ? ' show' : ''}`}
                 role='menu'
-                aria-label='Account and site menu'
+                aria-label='Menu da conta e do site'
               >
                 <div className='menuAccount'>
                   {avatar ? (
@@ -262,11 +262,11 @@ const Navbar = () => {
                     </span>
                   )}
                   <div className='menuAccountText'>
-                    <strong>{signedIn ? displayName : 'Welcome to KR animes'}</strong>
+                    <strong>{signedIn ? displayName : 'Bem-vindo ao KR animes'}</strong>
                     <span>
                       {signedIn
-                        ? displayEmail || 'Signed in'
-                        : 'Sign in to sync your list'}
+                        ? displayEmail || 'Conectado'
+                        : 'Entre para sincronizar sua lista'}
                     </span>
                   </div>
                 </div>
