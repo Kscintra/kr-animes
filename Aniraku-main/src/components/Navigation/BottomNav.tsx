@@ -47,15 +47,15 @@ const BottomNav = () => {
   if (hidden) return null;
 
   const items: BottomTab[] = [
-    { key: 'home', label: 'Home', icon: FiHome, to: '/' },
-    { key: 'movies', label: 'Movies', icon: FiFilm, to: '/movies' },
-    { key: 'shows', label: 'Shows', icon: FiTv, to: '/series' },
-    { key: 'list', label: 'My List', icon: FiList, to: '/lists' },
-    { key: 'profile', label: 'Profile', icon: FiUser, to: '/profile' },
+    { key: 'home', label: 'Início', icon: FiHome, to: '/' },
+    { key: 'movies', label: 'Filmes', icon: FiFilm, to: '/movies' },
+    { key: 'shows', label: 'Séries', icon: FiTv, to: '/series' },
+    { key: 'list', label: 'Minha lista', icon: FiList, to: '/lists' },
+    { key: 'profile', label: 'Perfil', icon: FiUser, to: '/profile' },
   ];
 
   return (
-    <nav className='bottomNav' aria-label='Mobile navigation'>
+    <nav className='bottomNav' aria-label='Navegação móvel'>
       {items.map(({ key, label, icon: Icon, to }) => {
         const active = Boolean(
           to === '/'
