@@ -658,8 +658,8 @@ const YES_NO: Option[] = [
 const DISPLAY_LANGUAGE_ROWS: RowConfig[] = [
   {
     key: 'titleLanguage',
-    label: 'Title Language',
-    description: 'Choose the language format for titles.',
+    label: 'Idioma dos títulos',
+    description: 'Escolha o formato de idioma dos títulos.',
     options: [
       {
         value: 'English (Attack on Titan)',
@@ -674,8 +674,8 @@ const DISPLAY_LANGUAGE_ROWS: RowConfig[] = [
   },
   {
     key: 'characterNameLanguage',
-    label: 'Character Name Language',
-    description: 'Select the language format for character names.',
+    label: 'Idioma dos nomes dos personagens',
+    description: 'Escolha o formato de idioma dos nomes dos personagens.',
     options: [
       { value: 'Romaji (Zoldyck Killua)', label: 'Romaji (Zoldyck Killua)' },
       {
@@ -689,8 +689,8 @@ const DISPLAY_LANGUAGE_ROWS: RowConfig[] = [
 const MEDIA_ROWS: RowConfig[] = [
   {
     key: 'defaultLanguage',
-    label: 'Default audio',
-    description: 'Preferred audio when both sub and dub exist.',
+    label: 'Áudio padrão',
+    description: 'Áudio preferido quando houver legendas e dublagem.',
     options: [
       { value: 'sub', label: 'Sub' },
       { value: 'dub', label: 'Dub' },
@@ -698,28 +698,28 @@ const MEDIA_ROWS: RowConfig[] = [
   },
   {
     key: 'spoilerProtection',
-    label: 'Spoiler protection',
+    label: 'Proteção contra spoilers',
     description:
       'Replace episode thumbnails with anime covers and hide episode titles and descriptions.',
     options: YES_NO,
   },
   {
     key: 'comments',
-    label: 'Comments',
-    description: 'Show TheAnimeCommunity comments on title and watch pages.',
+    label: 'Comentários',
+    description: 'Mostrar comentários do TheAnimeCommunity nas páginas dos animes e de reprodução.',
     options: YES_NO,
   },
   {
     key: 'autoSync',
-    label: 'Auto Sync with AniList',
+    label: 'Sincronização automática com AniList',
     description:
       'Automatically sync progress for Watching entries. Embedded players are not supported.',
     options: YES_NO,
   },
   {
     key: 'syncThreshold',
-    label: 'Sync threshold',
-    description: 'Minimum episode progress to update AniList. Default: 80%.',
+    label: 'Limite de sincronização',
+    description: 'Progresso mínimo do episódio para atualizar o AniList. Padrão: 80%.',
     options: [
       { value: '50', label: '50%' },
       { value: '60', label: '60%' },
@@ -731,20 +731,20 @@ const MEDIA_ROWS: RowConfig[] = [
   },
   {
     key: 'autoskipIntroOutro',
-    label: 'Auto-skip intro & outro',
-    description: 'Skip intros and outros when timestamps are available.',
+    label: 'Pular abertura e encerramento automaticamente',
+    description: 'Pular aberturas e encerramentos quando houver marcações de tempo.',
     options: YES_NO,
   },
   {
     key: 'autoPlay',
-    label: 'Autoplay',
-    description: 'Start playing as soon as an episode opens.',
+    label: 'Reprodução automática',
+    description: 'Começar a reprodução assim que um episódio abrir.',
     options: YES_NO,
   },
   {
     key: 'autoNext',
-    label: 'Autoplay next',
-    description: 'Continue to the next episode when one ends.',
+    label: 'Reproduzir próximo episódio automaticamente',
+    description: 'Continuar para o próximo episódio quando o atual terminar.',
     options: YES_NO,
   },
 ];
@@ -780,8 +780,8 @@ const NAV_GROUPS: {
   {
     group: 'Preferences',
     items: [
-      { id: 'general', label: 'General', icon: <FiSettings /> },
-      { id: 'watch', label: 'Watch', icon: <FiYoutube /> },
+      { id: 'general', label: 'Geral', icon: <FiSettings /> },
+      { id: 'watch', label: 'Reprodução', icon: <FiYoutube /> },
     ],
   },
   {
@@ -789,16 +789,16 @@ const NAV_GROUPS: {
     items: [
       {
         id: 'shortcuts-general',
-        label: 'General',
+        label: 'Geral',
         icon: <MdOutlineKeyboard />,
       },
-      { id: 'shortcuts-watching', label: 'Watching', icon: <FiGrid /> },
-      { id: 'shortcuts-player', label: 'Player', icon: <FiSliders /> },
+      { id: 'shortcuts-watching', label: 'Assistindo', icon: <FiGrid /> },
+      { id: 'shortcuts-player', label: 'Reprodutor', icon: <FiSliders /> },
     ],
   },
   {
     group: 'Account',
-    items: [{ id: 'account', label: 'Account & Data', icon: <FiUser /> }],
+    items: [{ id: 'account', label: 'Conta e dados', icon: <FiUser /> }],
   },
 ];
 
@@ -813,27 +813,27 @@ const PaneTitle = styled.h2`
 // Static shortcut reference rows (display-only — bindings live in
 // useGlobalShortcuts).
 const SHORTCUT_GENERAL = [
-  { label: 'Open Shortcuts', keys: ['Shift+?'] },
-  { label: 'Open Settings', keys: ['Shift+,', 'Ctrl+,'] },
-  { label: 'Search', keys: ['/'] },
-  { label: 'Toggle Theme', keys: ['Shift+D'] },
-  { label: 'Toggle Notifications', keys: ['Shift+M'] },
+  { label: 'Abrir atalhos', keys: ['Shift+?'] },
+  { label: 'Abrir configurações', keys: ['Shift+,', 'Ctrl+,'] },
+  { label: 'Buscar', keys: ['/'] },
+  { label: 'Alternar tema', keys: ['Shift+D'] },
+  { label: 'Alternar notificações', keys: ['Shift+M'] },
 ];
 const SHORTCUT_WATCHING = [
-  { label: 'Previous Episode', keys: ['Shift+P or B'] },
-  { label: 'Next Episode', keys: ['Shift+N'] },
+  { label: 'Episódio anterior', keys: ['Shift+P or B'] },
+  { label: 'Próximo episódio', keys: ['Shift+N'] },
 ];
 const SHORTCUT_PLAYER = [
-  { label: 'Play/Pause Toggle', keys: ['K', 'Space'] },
-  { label: 'Seek Backward 10s / 5s', keys: ['J', '\u2190'] },
-  { label: 'Seek Forward 10s / 5s', keys: ['L', '\u2192'] },
-  { label: 'Toggle Fullscreen', keys: ['F'] },
-  { label: 'Toggle Theater Mode', keys: ['T'] },
-  { label: 'Toggle Mute', keys: ['M'] },
-  { label: 'Screenshot Player', keys: ['Shift+S'] },
-  { label: 'Skip Intro/Outro', keys: ['Shift+Enter'] },
-  { label: 'Volume Up', keys: ['\u2191'] },
-  { label: 'Volume Down', keys: ['\u2193'] },
+  { label: 'Reproduzir/Pausar', keys: ['K', 'Space'] },
+  { label: 'Retroceder 10s / 5s', keys: ['J', '\u2190'] },
+  { label: 'Avançar 10s / 5s', keys: ['L', '\u2192'] },
+  { label: 'Alternar tela cheia', keys: ['F'] },
+  { label: 'Alternar modo cinema', keys: ['T'] },
+  { label: 'Ativar/desativar mudo', keys: ['M'] },
+  { label: 'Captura de tela do reprodutor', keys: ['Shift+S'] },
+  { label: 'Pular abertura/encerramento', keys: ['Shift+Enter'] },
+  { label: 'Aumentar volume', keys: ['\u2191'] },
+  { label: 'Diminuir volume', keys: ['\u2193'] },
 ];
 
 // Bumped with each release (package.json version).
@@ -900,7 +900,7 @@ export const Settings: React.FC = () => {
     try {
       const url = await syncAuthorize(provider);
       if (!url) {
-        showToast('Sync is not set up on the server yet', {
+        showToast('A sincronização ainda não está configurada no servidor', {
           type: 'warning',
         });
         return;
@@ -922,7 +922,7 @@ export const Settings: React.FC = () => {
         type: 'success',
       });
     } else {
-      showToast('Could not disconnect — try again', { type: 'error' });
+      showToast('Não foi possível desconectar. Tente novamente.', { type: 'error' });
     }
   };
 
@@ -951,7 +951,7 @@ export const Settings: React.FC = () => {
       setPwOpen(false);
       setPw('');
       setPw2('');
-      showToast('Password updated', { type: 'success' });
+      showToast('Senha atualizada', { type: 'success' });
     } catch (err) {
       console.error('Update password:', err);
       setPwErr(
@@ -974,7 +974,7 @@ export const Settings: React.FC = () => {
       });
     } catch (err) {
       console.error('Save NSFW setting:', err);
-      showToast('Could not save — check your connection and try again', {
+      showToast('Não foi possível salvar. Verifique sua conexão e tente novamente.', {
         type: 'error',
       });
     } finally {
@@ -1110,11 +1110,11 @@ export const Settings: React.FC = () => {
     if (!auth) return;
     try {
       await auth.signOut();
-      showToast('Signed out', { type: 'success' });
+      showToast('Você saiu da sua conta', { type: 'success' });
       navigate('/');
     } catch (err) {
       console.error('Sign out:', err);
-      showToast('Could not sign out — try again', { type: 'error' });
+      showToast('Não foi possível sair da conta. Tente novamente.', { type: 'error' });
     }
   };
 
@@ -1144,11 +1144,11 @@ export const Settings: React.FC = () => {
       } catch {
         // local cleanup is best effort — the session is already revoked
       }
-      showToast('Signed out on all devices', { type: 'success' });
+      showToast('Você saiu da conta em todos os dispositivos', { type: 'success' });
       navigate('/login');
     } catch (err) {
       console.error('Sign out everywhere:', err);
-      showToast('Could not sign out everywhere — try again', {
+      showToast('Não foi possível sair de todos os dispositivos. Tente novamente.', {
         type: 'error',
       });
     } finally {
@@ -1264,10 +1264,10 @@ export const Settings: React.FC = () => {
       if (rows.length > 0) {
         setUndo({ kind: 'history', rows, raw, count: rows.length });
       }
-      showToast('Watch history cleared (Undo available)', { type: 'success' });
+      showToast('Histórico apagado (é possível desfazer)', { type: 'success' });
     } catch (err) {
       console.error('Clear watch history:', err);
-      showToast('Could not clear history — try again', { type: 'error' });
+      showToast('Não foi possível apagar o histórico. Tente novamente.', { type: 'error' });
     } finally {
       setClearing('');
     }
@@ -1303,10 +1303,10 @@ export const Settings: React.FC = () => {
       if (entries.length > 0) {
         setUndo({ kind: 'bookmarks', entries, count: entries.length });
       }
-      showToast('Bookmarks cleared (Undo available)', { type: 'success' });
+      showToast('Favoritos apagados (é possível desfazer)', { type: 'success' });
     } catch (err) {
       console.error('Clear bookmarks:', err);
-      showToast('Could not clear bookmarks — try again', { type: 'error' });
+      showToast('Não foi possível apagar os favoritos. Tente novamente.', { type: 'error' });
     } finally {
       setClearing('');
     }
@@ -1338,10 +1338,10 @@ export const Settings: React.FC = () => {
           );
           if (error) throw error;
         }
-        showToast('Bookmarks restored', { type: 'success' });
+        showToast('Favoritos restaurados', { type: 'success' });
       } catch (err) {
         console.error('Undo bookmarks:', err);
-        showToast('Bookmarks restored on this device only', {
+        showToast('Favoritos restaurados apenas neste dispositivo', {
           type: 'warning',
         });
       }
@@ -1367,7 +1367,7 @@ export const Settings: React.FC = () => {
         // upsertHistoryRows swallows per-chunk failures; local restore stands
       }
     }
-    showToast('Watch history restored', { type: 'success' });
+    showToast('Histórico restaurado', { type: 'success' });
   };
 
   // Danger Zone: delete account
@@ -1469,11 +1469,11 @@ export const Settings: React.FC = () => {
           { type: 'warning', duration: 8000 },
         );
       } else if (!rpcOk) {
-        showToast('Account data removed — you have been signed out', {
+        showToast('Dados da conta removidos. Você saiu da conta.', {
           type: 'success',
         });
       } else {
-        showToast('Account deleted', { type: 'success' });
+        showToast('Conta excluída', { type: 'success' });
       }
       navigate('/');
     } catch (error) {
@@ -1525,7 +1525,7 @@ export const Settings: React.FC = () => {
 
   const renderContentCard = () => (
     <PreferencesTable>
-      <SectionTitle>Content</SectionTitle>
+      <SectionTitle>Conteúdo</SectionTitle>
       <Row>
         <RowLabel>
           <RowTitle>
@@ -1559,7 +1559,7 @@ export const Settings: React.FC = () => {
 
   const renderSyncCard = () => (
     <PreferencesTable>
-      <SectionTitle>Library Sync</SectionTitle>
+      <SectionTitle>Sincronização da biblioteca</SectionTitle>
       <Row>
         <RowLabel>
           <RowDescription>
@@ -1580,7 +1580,7 @@ export const Settings: React.FC = () => {
               automatically.
             </RowDescription>
           </RowLabel>
-          <StyledButton onClick={() => navigate('/login')}>Log in</StyledButton>
+          <StyledButton onClick={() => navigate('/login')}>Entrar</StyledButton>
         </Row>
       ) : (
         <>
@@ -1674,7 +1674,7 @@ export const Settings: React.FC = () => {
     if (!user) {
       return (
         <PreferencesTable>
-          <SectionTitle>Account</SectionTitle>
+          <SectionTitle>Conta</SectionTitle>
           <Row>
             <RowLabel>
               <RowTitle>
@@ -1695,7 +1695,7 @@ export const Settings: React.FC = () => {
 
     return (
       <PreferencesTable>
-        <SectionTitle>Account</SectionTitle>
+        <SectionTitle>Conta</SectionTitle>
         <Row>
           <RowLabel>
             <RowTitle>Email</RowTitle>
@@ -1709,14 +1709,14 @@ export const Settings: React.FC = () => {
         </Row>
         <Row>
           <RowLabel>
-            <RowTitle>Email verified</RowTitle>
+            <RowTitle>E-mail verificado</RowTitle>
             <RowDescription>{emailVerified ? 'Yes' : 'No'}</RowDescription>
           </RowLabel>
         </Row>
         {memberSince && (
           <Row>
             <RowLabel>
-              <RowTitle>Member since</RowTitle>
+              <RowTitle>Membro desde</RowTitle>
               <RowDescription>
                 {new Date(memberSince).toLocaleDateString(undefined, {
                   year: 'numeric',
@@ -1752,16 +1752,16 @@ export const Settings: React.FC = () => {
               >
                 <StyledInput
                   type='password'
-                  aria-label='New password'
-                  placeholder='New password'
+                  aria-label='Nova senha'
+                  placeholder='Nova senha'
                   value={pw}
                   onChange={(event) => setPw(event.target.value)}
                   autoComplete='new-password'
                 />
                 <StyledInput
                   type='password'
-                  aria-label='Confirm new password'
-                  placeholder='Confirm new password'
+                  aria-label='Confirme a nova senha'
+                  placeholder='Confirme a nova senha'
                   value={pw2}
                   onChange={(event) => setPw2(event.target.value)}
                   autoComplete='new-password'
@@ -1779,8 +1779,8 @@ export const Settings: React.FC = () => {
         )}
         <Row>
           <RowLabel>
-            <RowTitle>Sign out</RowTitle>
-            <RowDescription>End this session on this device.</RowDescription>
+            <RowTitle>Sair da conta</RowTitle>
+            <RowDescription>Encerrar esta sessão neste dispositivo.</RowDescription>
           </RowLabel>
           <StyledButton onClick={handleSignOut}>
             <FaSignOutAlt size={11} aria-hidden='true' /> Sign Out
@@ -1793,7 +1793,7 @@ export const Settings: React.FC = () => {
   // Data card: Clear Watch History (two-step) + Clear Bookmarks
   const renderDataCard = () => (
     <PreferencesTable>
-      <SectionTitle>Data</SectionTitle>
+      <SectionTitle>Dados</SectionTitle>
       <Row>
         <RowLabel>
           <RowDescription>
