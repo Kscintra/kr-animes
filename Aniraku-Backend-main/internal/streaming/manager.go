@@ -195,7 +195,6 @@ func NewManager(log zerolog.Logger) *Manager {
 			NewNovuscloudProvider(log, "", "hd-4", "Lyra"),
 			NewAnvProvider(log),
 			NewAnixoProvider(log),
-			NewAniPMProvider(log, "", ""),
 			NewMiruroProvider(log),
 		},
 		httpClient:      &http.Client{Timeout: 45 * time.Second, Transport: netguard.NewTransport()},
