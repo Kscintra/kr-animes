@@ -16,32 +16,31 @@ const Footer = () => {
 
   return (
     <footer className='siteFooter'>
-      <Link to='/' className='footerBrand' aria-label='KR animes home'>
+      <Link to='/' className='footerBrand' aria-label='Página inicial do KR animes'>
         <img src={BRAND_LOGO} alt='' width='40' height='40' />
         <span>KR animes</span>
       </Link>
 
       <p className='footerDisclaimer'>
-        KR animes does not host, store, or distribute media files. All content is
-        linked from third-party providers. Open-source anime catalog and watch
-        client.
+        O KR animes não hospeda, armazena nem distribui arquivos de mídia. Todo o conteúdo é
+        fornecido por serviços de terceiros. Catálogo de animes e plataforma de reprodução de código aberto.
       </p>
 
-      <nav className='footerNav' aria-label='Footer'>
-        <Link to='/about'>About</Link>
+      <nav className='footerNav' aria-label='Rodapé'>
+        <Link to='/about'>Sobre</Link>
         <Link to='/faq'>FAQ</Link>
-        <Link to='/privacy'>Privacy</Link>
+        <Link to='/privacy'>Privacidade</Link>
         <Link to='/cookies'>Cookies</Link>
-        <Link to='/terms'>Terms</Link>
+        <Link to='/terms'>Termos</Link>
         <Link to='/dmca'>DMCA</Link>
         <Link to='/license'>AGPL License</Link>
-        <Link to='/community-guidelines'>Community Guidelines</Link>
+        <Link to='/community-guidelines'>Diretrizes da comunidade</Link>
       </nav>
 
       <div className='footerMeta'>
         <span>© 2026 KR animes · AGPL-3.0 · v2.1.0</span>
         <details className='footerTheme'>
-          <summary>Theme</summary>
+          <summary>Tema</summary>
           <div className='footerThemeOptions'>
             {THEMES.map((name) => (
               <button
@@ -59,9 +58,9 @@ const Footer = () => {
       </div>
 
       <p className='footerAttribution'>
-        This product uses TMDB and the TMDB APIs but is not endorsed, certified,
-        or otherwise approved by TMDB. Not affiliated with AniList or any
-        studio.
+        Este produto utiliza o TMDB e suas APIs, mas não é endossado, certificado
+        nem aprovado pelo TMDB. Não possui afiliação com o AniList ou qualquer
+        estúdio.
       </p>
     </footer>
   );
