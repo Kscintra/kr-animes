@@ -21,6 +21,7 @@ import {
   SkeletonCard,
 } from '../components/Skeletons/Skeletons';
 import { EpisodeCard } from '../components/Home/EpisodeCard';
+import TodayReleases from '../components/Home/TodayReleases';
 import { BrowseStrip } from '../components/Home/BrowseStrip';
 import { HomeTabs } from '../components/Home/HomeTabs';
 import { SidePanel } from '../components/Home/SidePanels';
@@ -479,6 +480,8 @@ const Home = () => {
         )}
 
         <BrowseStrip />
+
+        <TodayReleases />
 
         {/* Live gates this on settings.watchOnHome === 'Show' (setting not
             available locally — always rendered, reported). */}
