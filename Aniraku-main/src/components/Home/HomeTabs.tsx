@@ -203,21 +203,21 @@ export const HomeTabs: React.FC<{
           <Tab
             $isActive={activeTab === 'newest'}
             onClick={() => onTabChange('newest')}
-            title='Newest Tab'
+            title='Aba de lançamentos recentes'
           >
             Newest
           </Tab>
           <Tab
             $isActive={activeTab === 'popular'}
             onClick={() => onTabChange('popular')}
-            title='Popular Tab'
+            title='Aba de populares'
           >
             Popular
           </Tab>
           <Tab
             $isActive={activeTab === 'topRated'}
             onClick={() => onTabChange('topRated')}
-            title='Top Rated Tab'
+            title='Aba de melhor avaliação'
           >
             Top Rated
           </Tab>
@@ -229,7 +229,7 @@ export const HomeTabs: React.FC<{
             type='button'
             onClick={() => onPageChange(Math.max(1, page - 1))}
             disabled={page <= 1}
-            title='Previous Page'
+            title='Página anterior'
           >
             <IoChevronBack />
           </PageButton>
@@ -237,8 +237,8 @@ export const HomeTabs: React.FC<{
             type='text'
             inputMode='numeric'
             value={inputValue}
-            title='Go to page'
-            aria-label='Go to page'
+            title='Ir para a página'
+            aria-label='Ir para a página'
             style={{ width: `${Math.max(1, inputValue.length)}ch` }}
             onChange={(e) => {
               const v = e.target.value.replace(/\D/g, '');
@@ -259,7 +259,7 @@ export const HomeTabs: React.FC<{
             type='button'
             onClick={() => onPageChange(page + 1)}
             disabled={!hasNextPage}
-            title='Next Page'
+            title='Próxima página'
           >
             <IoChevronForward />
           </PageButton>
