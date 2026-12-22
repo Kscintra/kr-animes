@@ -487,13 +487,13 @@ const Home = () => {
         <ContentSidebarLayout>
           <Side>
             <SidePanel
-              title='Top Airing'
+              title='Em exibição'
               animeData={heroList}
               loading={heroLoading}
               listPath='/search?status=RELEASING&sort=POPULARITY_DESC'
             />
             <SidePanel
-              title='Upcoming'
+              title='Em breve'
               animeData={upcomingList}
               loading={upcomingPanelLoading}
               icon={<MegaPhone />}
@@ -504,7 +504,7 @@ const Home = () => {
           <MainContent>
             <TabsRoot>
               <TabsHeader>
-                <h2 className='railTitle'>Explore the catalog</h2>
+                <h2 className='railTitle'>Explore o catálogo</h2>
                 <HomeTabs
                   activeTab={activeTab}
                   onTabChange={handleTabChange}
@@ -534,13 +534,13 @@ const Home = () => {
 
             <SideListRow>
               <SidePanel
-                title='Just Finished'
+                title='Concluídos recentemente'
                 animeData={finishedList}
                 loading={finishedPanelLoading}
                 listPath={justFinishedPath}
               />
               <SidePanel
-                title='Top Movies'
+                title='Melhores filmes'
                 animeData={moviesList}
                 loading={moviesPanelLoading}
                 listPath='/search?format=MOVIE&sort=SCORE_DESC'
