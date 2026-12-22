@@ -22,10 +22,10 @@ const THEME_LABELS: Record<ThemeName, string> = {
 };
 
 const NAV_ITEMS = [
-  { name: 'Home', path: '/', icon: FiHome },
-  { name: 'Trending', path: '/trending', icon: FiTrendingUp },
-  { name: 'Schedule', path: '/schedule', icon: FiCalendar },
-  { name: 'History', path: '/history', icon: FiClock },
+  { name: 'Início', path: '/', icon: FiHome },
+  { name: 'Em alta', path: '/trending', icon: FiTrendingUp },
+  { name: 'Programação', path: '/schedule', icon: FiCalendar },
+  { name: 'Histórico', path: '/history', icon: FiClock },
 ];
 
 const SideMenu = ({ isOpen, onClose }: SideMenuProps) => {
@@ -87,8 +87,8 @@ const SideMenu = ({ isOpen, onClose }: SideMenuProps) => {
               ? NAV_ITEMS
               : [
                   ...NAV_ITEMS,
-                  { name: 'Login', path: '/login', icon: FiLogIn },
-                  { name: 'Sign-up', path: '/signup', icon: FiUserPlus },
+                  { name: 'Entrar', path: '/login', icon: FiLogIn },
+                  { name: 'Cadastrar-se', path: '/signup', icon: FiUserPlus },
                 ]
             ).map((item) => {
               const Icon = item.icon;
@@ -139,7 +139,7 @@ const SideMenu = ({ isOpen, onClose }: SideMenuProps) => {
                   alt={
                     supabaseProfile?.display_name ||
                     supabaseProfile?.username ||
-                    'Profile'
+                    'Perfil'
                   }
                   className="profileAvatar"
                   referrerPolicy="no-referrer"
@@ -147,7 +147,7 @@ const SideMenu = ({ isOpen, onClose }: SideMenuProps) => {
               ) : isLoggedIn && userData?.avatar ? (
                 <img
                   src={userData.avatar.large}
-                  alt={userData.name || 'Profile'}
+                  alt={userData.name || 'Perfil'}
                   className="profileAvatar"
                   referrerPolicy="no-referrer"
                 />
@@ -159,8 +159,8 @@ const SideMenu = ({ isOpen, onClose }: SideMenuProps) => {
                   {supabaseUser
                     ? supabaseProfile?.display_name ||
                       supabaseProfile?.username ||
-                      'Profile'
-                    : userData?.name || 'Profile'}
+                      'Perfil'
+                    : userData?.name || 'Perfil'}
                 </span>
                 {supabaseUser && (
                   <span className="profileMeta">Signed in to KR animes</span>
