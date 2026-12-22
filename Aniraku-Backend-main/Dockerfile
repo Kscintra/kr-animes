@@ -1,8 +1,8 @@
-# Build stage: pinned Go builder matching go.mod's toolchain (go1.26.x).
+# Build stage: pinned Go builder matching go.mod's toolchain (go1.27.x).
 # The toolchain directive can auto-upgrade a base image, but the official
 # alpine images ship GOTOOLCHAIN=local, which refuses — so the base must
 # satisfy go.mod on its own. Pinned for CVE fixes (GO-2026-66xx series).
-FROM golang:1.26-alpine AS gobuild
+FROM golang:1.27-alpine AS gobuild
 WORKDIR /src
 COPY go.mod go.sum ./
 RUN go mod download
