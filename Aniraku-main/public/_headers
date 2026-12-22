@@ -1,0 +1,11 @@
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-3WPtrkcZnjd2HXRNZaXmNUKQA1UKqwPDFIlmPmmIsDo=' 'sha256-UUAsrPsuCXKya1pLkEs9TburmEg/8uulZKyguodBTv4=' 'sha256-sr9xbEMfbX6EjWJVXqBqFp/SJ4qAQn78Bm9hJ2F9XzI=' 'sha256-V09suJF90YOBnd4AuDm/dqRRmFsnqM92p+sF5UjoohI=' https://www.googletagmanager.com https://static.cloudflareinsights.com https://theanimecommunity.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://theanimecommunity.com; font-src 'self' https://fonts.gstatic.com https://theanimecommunity.com data:; img-src 'self' data: https:; media-src 'self' blob: data: https:; connect-src 'self' https: data: blob: wss://*.supabase.co; frame-src 'self' https:; worker-src 'self' blob:; frame-ancestors 'none'; form-action 'self'
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+/.well-known/assetlinks.json
+  Content-Type: application/json
+  Access-Control-Allow-Origin: *
+  Cache-Control: max-age=3600

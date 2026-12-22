@@ -1,0 +1,52 @@
+[
+  {
+    "id": "what-is-kr-animes",
+    "question": "What is KR animes?",
+    "answer": "KR animes is a free anime streaming website where you can watch subtitled and dubbed (sub and dub) anime online in HD. It uses AniList for titles, cover art, scores and airing schedules."
+  },
+  {
+    "id": "is-kr-animes-free",
+    "question": "Is KR animes free to use?",
+    "answer": "Yes. KR animes is completely free — there is no subscription and no payment required to browse the catalog or watch episodes. An optional free account only exists for syncing watch history, bookmarks, ratings and comments across devices."
+  },
+  {
+    "id": "do-i-need-an-account",
+    "question": "Do I need an account to watch anime on KR animes?",
+    "answer": "No. You can search the catalog, open any title and play episodes as a guest. An account is only needed for account-backed features such as cloud sync, ratings, comments and your profile."
+  },
+  {
+    "id": "sub-and-dub",
+    "question": "Does KR animes have English subtitles and English dubs?",
+    "answer": "Yes. KR animes lists both subtitled and English-dubbed versions whenever a source provides them, and Settings lets you choose your preferred title and character language. Availability still differs between titles and between episodes of the same title."
+  },
+  {
+    "id": "new-episodes",
+    "question": "How often are new episodes added?",
+    "answer": "Catalog and metadata refresh continuously from AniList, so newly released episodes normally appear shortly after they air. The homepage rails and the schedule page are the fastest way to see the latest additions."
+  },
+  {
+    "id": "is-kr-animes-safe",
+    "question": "Is KR animes safe?",
+    "answer": "KR animes does not ask for payment details or identity documents, browsing works without signing in, and the site runs no advertising."
+  },
+  {
+    "id": "where-does-data-come-from",
+    "question": "Where does KR animes get its anime data?",
+    "answer": "Titles, images, descriptions, scores, genres and airing information are requested from AniList, with TMDB-backed enrichment for some episode details. Playback resolution may use public third-party sources whose availability KR animes does not control."
+  },
+  {
+    "id": "does-kr-animes-host-video",
+    "question": "Does KR animes host the video files itself?",
+    "answer": "No. KR animes is a discovery and playback client: it does not intentionally host or maintain a permanent library of episode files on its own servers, which is why the DMCA page explains exactly what the site can and cannot remove."
+  },
+  {
+    "id": "devices",
+    "question": "Can I watch KR animes on my phone, tablet or TV?",
+    "answer": "Yes. KR animes runs in any modern browser on phones, tablets, desktops and most TV browsers, and it can be installed as a Progressive Web App without going through an app store."
+  },
+  {
+    "id": "does-kr-animes-track-me",
+    "question": "Does KR animes track my watch history?",
+    "answer": "KR animes does not share or sell your personal information with anyone for marketing, advertising, or data-broker purposes. Guest watch history and bookmarks are stored in your own browser’s local storage, the site runs no advertising, and metadata requests go directly from your browser to AniList."
+  }
+]

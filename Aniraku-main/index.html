@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en" style="background-color: #070812">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- Mobile baseline: zoom stays enabled (a11y), viewport-fit=cover feeds
+         env(safe-area-inset-*), and interactive-widget=resizes-content lets
+         the Android keyboard shrink the layout so 100svh heroes + bottom UI
+         react to it (mobile-native baseline). -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover, interactive-widget=resizes-content" />
+    <meta http-equiv="x-ua-compatible" content="ie=edge" />
+    <meta name="color-scheme" content="dark light" />
+
+    <!-- ================================================================
+         SEO HEAD — replaceable region.
+
+         scripts/prerender.mjs regenerates everything between these markers
+         for every static route and every anime page, so each URL gets its
+         own title, description, canonical, Open Graph and JSON-LD before
+         React boots. Do not add per-route tags outside this region: the
+         prerenderer would leave them on every page.
+
+         The inline resolver below keeps fallback documents (Vercel's
+         app.html shell) self-canonical instead of inheriting the homepage
+         canonical (the bug that made Google treat ~20k URLs as duplicates
+         of `/`). It is a no-op on prerendered pages, and the 404 document
+         opts out of it. It is hashed into the CSP by scripts/sync-csp.mjs.
+         ================================================================ -->
+    <!--seo:start-->
+    <title>KR animes — Free Anime Streaming | Watch Sub &amp; Dub Online</title>
+    <meta name="title" content="KR animes — Free Anime Streaming | Watch Sub &amp; Dub Online" />
+    <meta name="description" content="Watch anime online for free on KR animes. Stream the latest anime episodes in HD with subtitles and dubs. Browse top airing, most popular, and trending anime series and movies." />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="author" content="KR animes" />
+    <meta name="application-name" content="KR animes" />
+    <meta name="generator" content="Vite + React" />
+    <meta name="referrer" content="origin-when-cross-origin" />
+    <meta name="format-detection" content="telephone=no, email=no, address=no" />
+    <meta name="theme-color" content="#070812" />
+    <link rel="canonical" href="https://kr-animes.vercel.app/" id="canonical-link" />
+    <link rel="alternate" hreflang="en" href="https://kr-animes.vercel.app/" />
+    <link rel="alternate" hreflang="x-default" href="https://kr-animes.vercel.app/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="KR animes — Free Anime Streaming | Watch Sub &amp; Dub Online" />
+    <meta property="og:description" content="Watch anime online for free on KR animes. Stream the latest anime episodes in HD with subtitles and dubs. Browse top airing, most popular, and trending anime series and movies." />
+    <meta property="og:image" content="https://kr-animes.vercel.app/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:alt" content="KR animes — Free Anime Streaming Platform" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:site_name" content="KR animes" />
+    <meta property="og:url" content="https://kr-animes.vercel.app/" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="KR animes — Free Anime Streaming | Watch Sub &amp; Dub Online" />
+    <meta name="twitter:description" content="Watch anime online for free on KR animes. Stream the latest anime episodes in HD with subtitles and dubs." />
+    <meta name="twitter:image" content="https://kr-animes.vercel.app/og-image.png" />
+    <meta name="twitter:image:alt" content="KR animes — Free Anime Streaming Platform" />
+
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://kr-animes.vercel.app/#organization","name":"KR animes","alternateName":["KR animes"],"url":"https://kr-animes.vercel.app/","logo":{"@type":"ImageObject","url":"https://kr-animes.vercel.app/icons/icon-512.png","width":512,"height":512},"description":"KR animes is a free anime streaming client. Watch anime online in HD with subtitles and dubs."}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://kr-animes.vercel.app/#website","name":"KR animes","url":"https://kr-animes.vercel.app/","description":"Free anime streaming platform. Watch anime online in HD with subtitles and dubs. Browse top airing, most popular, and trending anime.","inLanguage":"en-US","publisher":{"@id":"https://kr-animes.vercel.app/#organization"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://kr-animes.vercel.app/search?query={search_term_string}"},"query-input":"required name=search_term_string"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"KR animes","url":"https://kr-animes.vercel.app/","applicationCategory":"EntertainmentApplication","operatingSystem":"Web Browser","browserRequirements":"Requires JavaScript. Requires HTML5.","isAccessibleForFree":true,"description":"Anime media client for streaming anime online. Watch sub and dub anime, browse by genre, check the airing schedule and build a catalog.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD","description":"Free to use"},"provider":{"@id":"https://kr-animes.vercel.app/#organization"},"featureList":["Watch anime online in HD","Subtitles and dub support","Browse by genre","Airing schedule","Top rated anime","Most popular anime","Anime movies","TV series catalog","A-Z anime list","Search anime"]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://kr-animes.vercel.app/#webpage","url":"https://kr-animes.vercel.app/","name":"KR animes — Free Anime Streaming | Watch Sub & Dub Online","description":"Watch anime online for free on KR animes. Stream the latest anime episodes in HD with subtitles and dubs.","isPartOf":{"@id":"https://kr-animes.vercel.app/#website"},"about":{"@id":"https://kr-animes.vercel.app/#organization"},"inLanguage":"en-US"}</script>
+
+    <script>(function(){try{var p=location.pathname.replace(/\/+$/,"")||"/";var u=location.origin+(p==="/"?"/":p);var h=document.head;var c=document.getElementById("canonical-link");if(!c){c=document.createElement("link");c.id="canonical-link";c.rel="canonical";h.appendChild(c);}if(c.getAttribute("href")!==u)c.setAttribute("href",u);var o=document.querySelector('meta[property="og:url"]');if(!o){o=document.createElement("meta");o.setAttribute("property","og:url");h.appendChild(o);}o.setAttribute("content",u);}catch(e){}})();</script>
+    <!--seo:end-->
+
+    <!-- PWA / Apple -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="KR animes" />
+    <link rel="apple-touch-icon" href="/icons/icon-180.png" />
+
+    <!-- Icons / manifest — SVG favicon (modern browsers) with an ICO +
+         PNG fallback chain for older clients and OS integrations -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" type="image/png" href="/icons/icon-192.png" sizes="192x192" />
+    <link rel="manifest" href="/manifest.json" />
+
+    <!-- Performance hints (streaming server config — provenance: live site) -->
+    <link rel="dns-prefetch" href="https://graphql.anilist.co" />
+    <link rel="preconnect" href="https://graphql.anilist.co" crossorigin />
+    <link rel="dns-prefetch" href="https://sbjdrjaovcgvttfnpfsz.supabase.co" />
+    <link rel="preconnect" href="https://sbjdrjaovcgvttfnpfsz.supabase.co" crossorigin />
+    <link rel="dns-prefetch" href="https://api.aniskip.com" />
+    <link rel="dns-prefetch" href="https://s4.anilist.co" />
+    <link rel="preconnect" href="https://s4.anilist.co" crossorigin />
+    <link rel="dns-prefetch" href="https://image.tmdb.org" />
+    <link rel="preconnect" href="https://image.tmdb.org" crossorigin />
+    <!-- Fonts: Inter (variable 100–900) is the single family — one async
+         request covers every weight via the variable axis. The stylesheet
+         loads ASYNC via a tiny inline loader so the render is never blocked
+         on fonts.googleapis.com; sync-csp.mjs hashes this script
+         automatically. font-display:swap hides the swap. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <script>
+      (function () {
+        var l = document.createElement('link');
+        l.rel = 'stylesheet';
+        l.href =
+          'https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap';
+        document.head.appendChild(l);
+      })();
+    </script>
+
+    <!-- Font tokens -->
+    <link rel="stylesheet" href="/src/styles/fonts.css" />
+    <!-- Internal styles -->
+    <link rel="stylesheet" href="/src/styles/globals.css" />
+    <!-- Animations -->
+    <link rel="stylesheet" href="/src/styles/animations.css" />
+    <!-- Dark/Light themes -->
+    <link rel="stylesheet" href="/src/styles/themes.css" />
+    <!-- Public redesign layer — cinematic shell, nav island, rails -->
+    <link rel="stylesheet" href="/src/styles/nocturne.css" />
+    <!-- Interaction layer (press/press-release/focus rings) -->
+    <link rel="stylesheet" href="/src/styles/interactions.css" />
+
+    <script>
+      // One-time pre-swap migration (mirrors src/lib/storageMigration.ts):
+      // copy legacy theme keys forward so returning users keep their theme
+      // on first paint, before the bundle boots.
+      try {
+        if (
+          localStorage.getItem('aniraku:settings') == null &&
+          localStorage.getItem('miruro:settings') != null
+        ) {
+          localStorage.setItem(
+            'aniraku:settings',
+            localStorage.getItem('miruro:settings'),
+          );
+        }
+        if (
+          localStorage.getItem('aniraku:settings:theme') == null &&
+          localStorage.getItem('miruro:settings:theme') != null
+        ) {
+          localStorage.setItem(
+            'aniraku:settings:theme',
+            localStorage.getItem('miruro:settings:theme'),
+          );
+        }
+      } catch (e2) {}
+      var t = "dark";
+      try {
+        var s = JSON.parse(localStorage.getItem("aniraku:settings") || "null");
+        t = (s && s.theme) || JSON.parse(localStorage.getItem("aniraku:settings:theme")) || null;
+      } catch (e) {}
+      if (!t) {
+        /* local legacy fallback: pre-migration installs stored the theme here
+           (ThemeContext's read chain mirrors this exact order) */
+        try {
+          var p = localStorage.getItem("themePreference");
+          if (p) t = p === "dark" ? p : (JSON.parse(p) || {}).mode;
+        } catch (e) {}
+      }
+      if (!["dark", "anilist", "catppuccin"].includes(t)) t = "dark";
+      var h = document.documentElement;
+      h.classList.add(t + "-mode");
+      h.style.backgroundColor =
+        {
+          dark: "#070812",
+          anilist: "#0b1622",
+          catppuccin: "#1e1e2e",
+        }[t] || "#070812";
+      /* local-only: themes.css selects palettes via [data-theme] (live selects
+         its palettes via the t-mode classes above) — same resolved value */
+      h.setAttribute("data-theme", t);
+    </script>
+
+    <!-- Speculative navigation for info/watch -->
+    <script type="speculationrules">
+      {
+        "prefetch": [
+          {
+            "where": { "href_matches": ["/info/*", "/watch/*"] },
+            "eagerness": "moderate"
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <!-- Root element for the React app -->
+    <div id="root"></div>
+    <noscript>
+      <p>
+        KR animes uses JavaScript for the video player. The catalog, synopses
+        and links on this page still work.
+        <a href="/">Continue browsing</a>.
+      </p>
+    </noscript>
+    <!-- Main JavaScript file -->
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

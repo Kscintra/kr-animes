@@ -1,0 +1,32 @@
+# KR animes
+
+> KR animes (https://kr-animes.vercel.app) is a free anime streaming website
+> where you can watch anime online in HD with subtitles and English dubs. The
+> catalog, scores and airing schedules come from AniList. No account and no
+> payment are required to browse or watch; an optional free account syncs
+> bookmarks, watch history, ratings and comments across devices.
+
+KR animes is a media client: video is resolved from third-party providers, and
+catalog metadata comes from AniList (graphql.anilist.co). It is not affiliated
+with AniList, TMDB, any studio, or any streaming service.
+
+## Key pages
+
+- Home — https://kr-animes.vercel.app/
+- Series — https://kr-animes.vercel.app/series
+- Movies — https://kr-animes.vercel.app/movies
+- Trending — https://kr-animes.vercel.app/trending
+- Schedule — https://kr-animes.vercel.app/schedule
+- Shorts — https://kr-animes.vercel.app/shorts
+- Anime detail — https://kr-animes.vercel.app/info/{anilist-id}/{slug}
+- Watch — https://kr-animes.vercel.app/watch/{anilist-id}/{slug}
+- Search — https://kr-animes.vercel.app/search?query={term}
+- FAQ — https://kr-animes.vercel.app/faq
+- About — https://kr-animes.vercel.app/about
+- Terms — https://kr-animes.vercel.app/terms
+- Privacy — https://kr-animes.vercel.app/privacy
+- Cookies — https://kr-animes.vercel.app/cookies
+- DMCA — https://kr-animes.vercel.app/dmca
+- License (AGPL-3.0) — https://kr-animes.vercel.app/license
+- Community guidelines — https://kr-animes.vercel.app/community-guidelines
+- Sitemap — https://kr-animes.vercel.app/sitemap.xml
