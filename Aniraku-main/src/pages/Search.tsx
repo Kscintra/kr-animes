@@ -428,14 +428,14 @@ const Search = () => {
             type='search'
             value={inputValue}
             onChange={(e) => setInputValue(e.target.value)}
-            placeholder='Search anime…'
-            aria-label='Search anime'
+            placeholder='Buscar anime…'
+            aria-label='Buscar anime'
           />
           {inputValue && (
             <ClearSearchButton
               type='button'
               onClick={() => setInputValue('')}
-              aria-label='Clear search text'
+              aria-label='Limpar texto da busca'
             >
               <FiX size={18} aria-hidden='true' />
             </ClearSearchButton>
@@ -455,19 +455,19 @@ const Search = () => {
 
       <ResultsGrid>
         {isInitialLoading ? (
-          <div className='cinemaGrid' aria-label='Loading search results'>
+          <div className='cinemaGrid' aria-label='Carregando resultados da busca'>
             {Array.from({ length: 15 }).map((_, index) => (
               <SkeletonCard key={index} />
             ))}
           </div>
         ) : showErrorState ? (
           <div className='emptyState'>
-            <h2>Search is taking a break</h2>
-            <p>Please refresh, or try again in a moment.</p>
+            <h2>A busca está temporariamente indisponível</h2>
+            <p>Atualize a página ou tente novamente em instantes.</p>
           </div>
         ) : showEmptyState ? (
           <div className='emptyState'>
-            <h2>No titles found</h2>
+            <h2>Nenhum título encontrado</h2>
             <p>
               {query
                 ? `Nothing matched “${query}” with these filters. Try another spelling or a broader search.`
@@ -490,14 +490,14 @@ const Search = () => {
         )}
         {hasNextPage && <LoadMoreSentinel id='load-more' />}
         {isFetchingNextPage && (
-          <LoadingMore aria-live='polite'>Loading more titles…</LoadingMore>
+          <LoadingMore aria-live='polite'>Carregando mais títulos…</LoadingMore>
         )}
       </ResultsGrid>
 
       {error && (
         <ErrorToast role='alert'>
           <strong>{error}</strong>
-          <span>Please try again later.</span>
+          <span>Tente novamente mais tarde.</span>
         </ErrorToast>
       )}
     </Page>
