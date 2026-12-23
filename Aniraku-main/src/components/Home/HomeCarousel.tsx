@@ -519,17 +519,17 @@ export const HomeCarousel: FC<HomeCarouselProps> = ({ data = [] }) => {
           <ActionButton
             data-variant='primary'
             to={watchPathFor(active)}
-            title={`Watch ${resolveDisplayTitle(active.title)}`}
+            title={`Assistir ${resolveDisplayTitle(active.title)}`}
           >
             <FaRegCirclePlay size={18} />
-            <span>Play</span>
+            <span>Assistir</span>
           </ActionButton>
           <ActionButton
             to={infoPathFor(active)}
-            title={`Details ${resolveDisplayTitle(active.title)}`}
+            title={`Detalhes ${resolveDisplayTitle(active.title)}`}
           >
             <MdInfoOutline size={20} />
-            <span>More Info</span>
+            <span>Mais informações</span>
           </ActionButton>
         </ActionButtons>
       )}
