@@ -897,16 +897,16 @@ interface BookmarkEntry {
 type ProfileTab = 'profile' | 'avatars' | 'bookmarks' | 'library';
 
 const TABS: Array<{ id: ProfileTab; label: string; authedOnly?: boolean }> = [
-  { id: 'profile', label: 'Profile' },
-  { id: 'avatars', label: 'Avatars', authedOnly: true },
-  { id: 'library', label: 'Library' },
+  { id: 'profile', label: 'Perfil' },
+  { id: 'avatars', label: 'Avatares', authedOnly: true },
+  { id: 'library', label: 'Biblioteca' },
 ];
 
 // Profile component
 export const Profile: React.FC = () => {
   // User-specific / transient route — keep crawlers out so the index
   // stays free of per-account duplicates.
-  useSeo({ title: 'Profile — KR animes', noindex: true });
+  useSeo({ title: 'Perfil — KR Animes', noindex: true });
   const navigate = useNavigate();
   const auth = useAuth();
   const user = auth?.user ?? null;
@@ -1362,12 +1362,12 @@ export const Profile: React.FC = () => {
 
   return (
     <PreferencesContainer>
-      <VisuallyHidden>Profile</VisuallyHidden>
+      <VisuallyHidden>Perfil</VisuallyHidden>
       <ProfileShell>
         <ProfileHeader>
           <HeaderCopy>
-            <p className='pageKicker'>Account</p>
-            <h2 className='pageTitle'>Your profile</h2>
+            <p className='pageKicker'>Conta</p>
+            <h2 className='pageTitle'>Seu perfil</h2>
             <p className='pageLede'>
               {guest
                 ? 'Sign in to keep your list, watch history and ratings in sync on every device. Your shelves stay yours.'
@@ -1381,7 +1381,7 @@ export const Profile: React.FC = () => {
             <SettingsPill
               type='button'
               onClick={openSettings}
-              aria-label='Open settings'
+              aria-label='Abrir configurações'
             >
               <FiSettings size={16} aria-hidden='true' />
               Settings
@@ -1391,7 +1391,7 @@ export const Profile: React.FC = () => {
 
         {/* Section tabs (Aniraku Profile.jsx:353-371). Guests only get
             Profile + Library — Library renders the account-needed row. */}
-        <TabBar role='tablist' aria-label='Profile sections'>
+        <TabBar role='tablist' aria-label='Seções do perfil'>
           {TABS.filter((tab) => !tab.authedOnly || !guest).map((tab) => (
             <TabButton
               key={tab.id}
@@ -1415,7 +1415,7 @@ export const Profile: React.FC = () => {
 
         {activeTab === 'profile' &&
           (loading ? (
-          <LoadingDots aria-label='Loading profile'>
+          <LoadingDots aria-label='Carregando perfil'>
             <span />
             <span />
             <span />
@@ -1423,12 +1423,12 @@ export const Profile: React.FC = () => {
         ) : guest ? (
           <GuestPrompt>
             <CgProfile size={'3rem'} aria-hidden='true' />
-            <h2>You are not logged in</h2>
+            <h2>Você não está conectado</h2>
             <p>
               Sign in to keep your library, history, and ratings in sync on
               every device.
             </p>
-            <Link to='/login'>Log In</Link>
+            <Link to='/login'>Entrar</Link>
           </GuestPrompt>
         ) : (
           <TopContainer>
@@ -1443,7 +1443,7 @@ export const Profile: React.FC = () => {
                   <NameRow>
                     <Username>{resolvedDisplayName}</Username>
                     {user.email_confirmed_at && (
-                      <VerifiedBadge>Verified</VerifiedBadge>
+                      <VerifiedBadge>Verificado</VerifiedBadge>
                     )}
                   </NameRow>
                   <IdentityLine>@{resolvedUsername}</IdentityLine>
@@ -1453,11 +1453,11 @@ export const Profile: React.FC = () => {
               <StatRow>
                 <StatCell>
                   <strong>{bookmarks.length}</strong>
-                  <span>Saved titles</span>
+                  <span>Títulos salvos</span>
                 </StatCell>
                 <StatCell>
                   <strong>{memberSince ?? '—'}</strong>
-                  <span>Member since</span>
+                  <span>Membro desde</span>
                 </StatCell>
               </StatRow>
               <ActionsRow>
@@ -1474,7 +1474,7 @@ export const Profile: React.FC = () => {
             </ProfileContainer>
 
             <EditCard>
-              <h3>Edit profile</h3>
+              <h3>Editar perfil</h3>
               <p className='profileFormHint'>
                 This is how your name and bio appear across Aniraku.
               </p>
@@ -1497,7 +1497,7 @@ export const Profile: React.FC = () => {
               </div>
               <div className='profileFormGrid'>
                 <label className='profileField' htmlFor='profile-username'>
-                  <span>Username</span>
+                  <span>Nome de usuário</span>
                   <input
                     id='profile-username'
                     type='text'
@@ -1507,7 +1507,7 @@ export const Profile: React.FC = () => {
                   />
                 </label>
                 <label className='profileField' htmlFor='profile-display-name'>
-                  <span>Display name</span>
+                  <span>Nome de exibição</span>
                   <input
                     id='profile-display-name'
                     type='text'
@@ -1519,7 +1519,7 @@ export const Profile: React.FC = () => {
                   className='profileField profileField--wide'
                   htmlFor='profile-bio'
                 >
-                  <span>Bio</span>
+                  <span>Biografia</span>
                   <textarea
                     id='profile-bio'
                     value={bio}
@@ -1543,7 +1543,7 @@ export const Profile: React.FC = () => {
             app's contract (512px JPEG, signed URLs). */}
         {activeTab === 'avatars' && !guest && (
           <ListSection>
-            <h3>Choose an avatar</h3>
+            <h3>Escolha um avatar</h3>
             <p style={avatarDescStyle}>
               Community presets from the KR animes avatar library — or upload
               your own photo, visible only to your account.
@@ -1593,7 +1593,7 @@ export const Profile: React.FC = () => {
             </UploadRow>
             {avatarLibraryReady && avatars.length === 0 ? (
               <EmptyState>
-                <p>No avatars are currently available.</p>
+                <p>Nenhum avatar está disponível no momento.</p>
               </EmptyState>
             ) : (
               <AvatarGrid>
@@ -1635,7 +1635,7 @@ export const Profile: React.FC = () => {
         {activeTab === 'library' &&
           (guest ? (
             <ListSection>
-              <h3>Library</h3>
+              <h3>Biblioteca</h3>
               <p style={{ ...libraryDescStyle, marginBottom: 8 }}>
                 Keep KR animes in step with your MyAnimeList and AniList
                 libraries. When you finish an episode here, your progress is
@@ -1652,12 +1652,12 @@ export const Profile: React.FC = () => {
                     automatically.
                   </p>
                 </div>
-                <GhostLink to='/login'>Log in</GhostLink>
+                <GhostLink to='/login'>Entrar</GhostLink>
               </AccountNeededRow>
             </ListSection>
           ) : (
             <ListSection>
-              <h3>Library</h3>
+              <h3>Biblioteca</h3>
               <p style={libraryDescStyle}>
                 Move your list between KR animes and your streaming accounts.
                 Import pulls a provider's library into KR animes — favorites
@@ -1824,7 +1824,7 @@ export const Profile: React.FC = () => {
                   </ProviderGlyphBox>
                   <ProviderInfo>
                     <ProviderHead>
-                      <ProviderName>Download my data</ProviderName>
+                      <ProviderName>Baixar meus dados</ProviderName>
                     </ProviderHead>
                     <ProviderMeta>
                       One JSON file with your bookmarks, watch history and
