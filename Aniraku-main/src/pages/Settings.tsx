@@ -45,13 +45,13 @@ import {
   EPISODE_TRACK_KEY,
   PROVIDER_LABELS,
   getSyncStatus,
-  readLocalFavoritos,
+  readLocalBookmarks,
   syncAuthorize,
   syncDisconnect,
   syncProviderStatus,
   tokenHealth,
   upsertHistoryRows,
-  writeLocalFavoritos,
+  writeLocalBookmarks,
   type BookmarkEntry,
   type SyncStatus,
 } from '../lib/sync';
@@ -1279,7 +1279,7 @@ export const Settings: React.FC = () => {
     try {
       // Union of both local keys — this is exactly what every bookmark
       // reader (cards, Info sidebar, merge-on-login) sees.
-      const entries = readLocalFavoritos();
+      const entries = readLocalBookmarks();
       const userId = user?.id ?? null;
       if (userId) {
         // Server-first, mirroring old Aniraku handleClearFavoritos — a failed
@@ -1290,7 +1290,7 @@ export const Settings: React.FC = () => {
           .eq('user_id', userId);
         if (error) throw error;
       }
-      writeLocalFavoritos([]);
+      writeLocalBookmarks([]);
       try {
         // Legacy import key too, or the next merge-on-login resurrects rows.
         localStorage.removeItem(ANIRAKU_BOOKMARKS_KEY);
@@ -1319,7 +1319,7 @@ export const Settings: React.FC = () => {
 
     if (snapshot.kind === 'bookmarks') {
       try {
-        writeLocalFavoritos(snapshot.entries);
+        writeLocalBookmarks(snapshot.entries);
         broadcastFavoritos();
         const userId = user?.id ?? null;
         if (userId) {
