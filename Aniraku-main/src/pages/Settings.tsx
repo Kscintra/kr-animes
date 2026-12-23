@@ -793,7 +793,7 @@ const NAV_GROUPS: {
         icon: <MdOutlineKeyboard />,
       },
       { id: 'shortcuts-watching', label: 'Assistindo', icon: <FiGrid /> },
-      { id: 'shortcuts-player', label: 'Player', icon: <FiSliders /> },
+      { id: 'shortcuts-player', label: 'Reprodutor', icon: <FiSliders /> },
     ],
   },
   {
