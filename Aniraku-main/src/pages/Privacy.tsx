@@ -3,28 +3,28 @@ import { useSeo, breadcrumbLd } from '../utils/seo';
 import LegalPage from '../components/LegalPage';
 
 const sections = [
-  { id: 'summary', label: 'At a glance' },
-  { id: 'data', label: 'Data we handle' },
-  { id: 'use', label: 'How we use it' },
-  { id: 'storage', label: 'Storage & providers' },
-  { id: 'choices', label: 'Your choices' },
-  { id: 'retention', label: 'Retention & deletion' },
-  { id: 'contact', label: 'Contact' },
+  { id: 'summary', label: 'Resumo' },
+  { id: 'data', label: 'Dados que tratamos' },
+  { id: 'use', label: 'Como usamos os dados' },
+  { id: 'storage', label: 'Armazenamento e serviços' },
+  { id: 'choices', label: 'Suas opções' },
+  { id: 'retention', label: 'Retenção e exclusão' },
+  { id: 'contact', label: 'Contato' },
 ];
 
 const Privacy = () => {
   useSeo({
-    title: 'Privacy Policy | KR animes',
+    title: 'Política de privacidade | KR Animes',
     description:
       'Privacy policy for KR animes — what information the client may handle, why it is needed, which parts stay in your browser, and the choices you have.',
     canonicalPath: '/privacy',
-    jsonLd: breadcrumbLd('Privacy Policy', '/privacy'),
+    jsonLd: breadcrumbLd('Política de privacidade', '/privacy'),
   });
 
   return (
     <LegalPage
       title='Privacy Policy'
-      eyebrow='Privacy & data controls'
+      eyebrow='Privacidade e controle de dados'
       revision='August 29, 2026'
       intro='This policy describes the information KR animes’s hosted client may handle, why it is needed, which parts stay in your browser, and which parts are processed by providers. It is intentionally specific about the difference between guest use and account-backed sync.'
       sections={sections}
