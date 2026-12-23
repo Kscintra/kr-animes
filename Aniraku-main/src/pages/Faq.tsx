@@ -163,7 +163,7 @@ const Support = styled.footer`
 
 const Faq = () => {
   useSeo({
-    title: 'Frequently Asked Questions — KR animes',
+    title: 'Perguntas frequentes — KR Animes',
     description:
       'Answers to common questions about KR animes: what it is, whether it is free and safe, sub and dub support, where the data comes from, devices and privacy.',
     canonicalPath: '/faq',
@@ -187,14 +187,14 @@ const Faq = () => {
   return (
     <Page>
       <HeaderCard>
-        <h1>Frequently Asked Questions</h1>
+        <h1>Perguntas frequentes</h1>
         <p>
           Quick answers about KR animes — what the site is, how it stays free,
           which languages it streams, where the data comes from and how it works.
           Everything below applies to the whole site; the
-          <Link to='/about'> About page</Link> has the longer version.
+          <Link to='/about'> Página Sobre</Link> tem a explicação completa.
         </p>
-        <Contents aria-label='FAQ contents'>
+        <Contents aria-label='Conteúdo das perguntas frequentes'>
           {FAQS.map((item) => (
             <a key={item.id} href={`#${item.id}`}>
               {item.question}
