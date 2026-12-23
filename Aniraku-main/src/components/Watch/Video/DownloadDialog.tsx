@@ -228,19 +228,19 @@ const DownloadDialog: React.FC<DownloadDialogProps> = ({
       <Panel
         role='dialog'
         aria-modal='true'
-        aria-label='Download episode'
+        aria-label='Baixar episódio'
         onClick={(e) => e.stopPropagation()}
       >
         <Header>
           <FaDownload aria-hidden='true' />
           <span>Download Episode {ep}</span>
-          <CloseButton onClick={onClose} aria-label='Close'>
+          <CloseButton onClick={onClose} aria-label='Fechar'>
             <FaTimes />
           </CloseButton>
         </Header>
         <Body>
           <div>
-            <GroupLabel>Audio</GroupLabel>
+            <GroupLabel>Áudio</GroupLabel>
             <ChipRow>
               <Chip
                 $active={lang === 'sub'}
@@ -259,7 +259,7 @@ const DownloadDialog: React.FC<DownloadDialogProps> = ({
             </ChipRow>
           </div>
           <div>
-            <GroupLabel>Quality</GroupLabel>
+            <GroupLabel>Qualidade</GroupLabel>
             <ChipRow>
               {!!preferredSource[lang] && (
                 <Chip
@@ -268,7 +268,7 @@ const DownloadDialog: React.FC<DownloadDialogProps> = ({
                     setSelectedUrl(null);
                     setSelectedHeight(null);
                   }}
-                  title="The server you're watching right now"
+                  title="O servidor que você está usando no momento"
                   aria-pressed={!selectedUrl && !selectedHeight}
                 >
                   Current
