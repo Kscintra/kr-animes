@@ -346,19 +346,19 @@ export const InstallPrompt = () => {
   if (!visible) return null;
 
   return (
-    <Card role='dialog' aria-label='Install KR animes'>
+    <Card role='dialog' aria-label='Instalar KR Animes'>
       <CardHead>
         <AppIcon>
           <img src={BRAND_LOGO} alt='KR animes' width='44' height='44' />
         </AppIcon>
         <CardText>
-          <strong>Install KR animes</strong>
-          <span>One tap from your home screen, full-screen app experience.</span>
+          <strong>Instalar KR Animes</strong>
+          <span>Acesse com um toque pela tela inicial e aproveite a experiência em tela cheia.</span>
         </CardText>
         <CloseButton
           type='button'
           onClick={dismiss}
-          aria-label='Dismiss install prompt'
+          aria-label='Fechar aviso de instalação'
         >
           <FiX size={16} aria-hidden='true' />
         </CloseButton>
