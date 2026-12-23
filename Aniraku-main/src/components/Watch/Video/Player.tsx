@@ -482,7 +482,7 @@ export function getDefaultSubtitleTrack(tracks: SubtitleTrack[]): SubtitleTrack 
   const portuguese = tracks.find(
     (track) =>
       /^(pt|pt-br|pt_br|por|pob|ptb)(?:[-_].*)?$/i.test(track.lang) ||
-      /portugu[eê]s|brazilian|portuguese (br/i.test(track.label),
+      /portugu[eê]s|brazilian|portuguese.*br/i.test(track.label),
   );
   if (portuguese) return portuguese;
 
