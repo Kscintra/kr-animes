@@ -70,7 +70,7 @@ const SYNC_CONNECTED_KEY = 'aniraku-sync-connected';
 const SyncCallback: React.FC = () => {
   // User-specific / transient route — keep crawlers out so the index
   // stays free of per-account duplicates.
-  useSeo({ title: 'Connecting… — KR animes', noindex: true });
+  useSeo({ title: 'Conectando… — KR Animes', noindex: true });
   const [params] = useSearchParams();
   const code = params.get('code');
   const state = params.get('state');
@@ -134,8 +134,8 @@ const SyncCallback: React.FC = () => {
         {!done && !error && (
           <>
             <FaSpinner size={40} color='var(--primary-accent)' className='sync-spin' />
-            <State>Connecting your library…</State>
-            <Detail>Finishing the handshake. This only takes a moment.</Detail>
+            <State>Conectando sua biblioteca…</State>
+            <Detail>Finalizando a conexão. Isso levará apenas alguns instantes.</Detail>
           </>
         )}
         {done && (
@@ -170,7 +170,7 @@ const SyncCallback: React.FC = () => {
         {error && (
           <>
             <FaExclamationTriangle size={44} color='#fbbf24' />
-            <State>Connection failed</State>
+            <State>Falha na conexão</State>
             <Detail>{error}</Detail>
           </>
         )}
