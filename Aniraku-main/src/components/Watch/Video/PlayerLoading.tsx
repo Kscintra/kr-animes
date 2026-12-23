@@ -6,9 +6,9 @@ import { useEffect, useState } from 'react';
 export type PlayerLoadingPhase = 'episodes' | 'sources' | 'playback';
 
 const PHASE_HINT: Record<PlayerLoadingPhase, string> = {
-  episodes: 'Loading episodes…',
-  sources: 'Connecting to a source…',
-  playback: 'Preparing playback…',
+  episodes: 'Carregando episódios…',
+  sources: 'Conectando à fonte…',
+  playback: 'Preparando reprodução…',
 };
 
 /**
