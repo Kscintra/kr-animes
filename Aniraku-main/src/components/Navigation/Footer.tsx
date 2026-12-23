@@ -33,7 +33,7 @@ const Footer = () => {
         <Link to='/cookies'>Cookies</Link>
         <Link to='/terms'>Termos</Link>
         <Link to='/dmca'>DMCA</Link>
-        <Link to='/license'>AGPL License</Link>
+        <Link to='/license'>Licença AGPL</Link>
         <Link to='/community-guidelines'>Diretrizes da comunidade</Link>
       </nav>
 
