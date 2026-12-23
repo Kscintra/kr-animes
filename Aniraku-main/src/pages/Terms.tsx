@@ -26,7 +26,7 @@ const Terms = () => {
     <LegalPage
       title='Termos de uso'
       revision='August 29, 2026'
-      intro='These terms explain how KR animes’s hosted web experience, account features, community tools, and third-party data sources fit together. They are written to be readable; please review them before using an account or posting content.'
+      intro='Estes termos explicam como funcionam o site do KR Animes, os recursos de conta, as ferramentas da comunidade e as fontes de dados de terceiros. Leia estas condições antes de criar uma conta ou publicar conteúdo.'
       sections={sections}
     >
       <h2 id='service'>1. O que é o KR Animes</h2>
