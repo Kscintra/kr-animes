@@ -148,7 +148,7 @@ interface AuthErrorLike {
 const NewPassword = () => {
   // User-specific / transient route — keep crawlers out so the index
   // stays free of per-account duplicates.
-  useSeo({ title: 'Reset Password — KR animes', noindex: true });
+  useSeo({ title: 'Redefinir senha — KR Animes', noindex: true });
   const navigate = useNavigate();
   const [phase, setPhase] = useState<'verifying' | 'ready' | 'invalid' | 'complete'>('verifying');
   const [password, setPassword] = useState('');
@@ -261,7 +261,7 @@ const NewPassword = () => {
     <>
       <Wrapper id='main'>
         <Box>
-        <Back to={complete ? '/login' : '/auth/forgot-password'}>&larr; Back to sign in</Back>
+        <Back to={complete ? '/login' : '/auth/forgot-password'}>&larr; Voltar para entrar</Back>
         <Card aria-live='polite'>
           <Mark aria-hidden='true'>A</Mark>
           <Title>{complete ? 'Password updated' : phase === 'verifying' ? 'Verifying reset link' : isReady ? 'Choose a new password' : 'Reset link unavailable'}</Title>
@@ -276,25 +276,25 @@ const NewPassword = () => {
           </Subtitle>
 
           {error && <Message $tone='error' role='alert'>{error}</Message>}
-          {complete && <Message $tone='success'>You can now sign in with your new password.</Message>}
+          {complete && <Message $tone='success'>Agora você pode entrar com sua nova senha.</Message>}
 
           {isReady && (
             <form onSubmit={handleSubmit} noValidate>
               <Field>
-                <Label htmlFor='new-password'>New password</Label>
+                <Label htmlFor='new-password'>Nova senha</Label>
                 <Input id='new-password' type='password' autoComplete='new-password' value={password} onChange={event => setPassword(event.target.value)} autoFocus required />
               </Field>
               <Field>
-                <Label htmlFor='confirm-new-password'>Confirm new password</Label>
+                <Label htmlFor='confirm-new-password'>Confirme a nova senha</Label>
                 <Input id='confirm-new-password' type='password' autoComplete='new-password' value={confirmPassword} onChange={event => setConfirmPassword(event.target.value)} required />
               </Field>
-              <PasswordHint>Use at least 8 characters, including one uppercase letter and one number.</PasswordHint>
+              <PasswordHint>Use pelo menos 8 caracteres, incluindo uma letra maiúscula e um número.</PasswordHint>
               <Button type='submit' $loading={loading} disabled={loading}>{loading ? 'Updating password…' : 'Set new password'}</Button>
             </form>
           )}
 
           {phase === 'invalid' && (
-            <Button type='button' $loading={false} onClick={() => navigate('/auth/forgot-password', { replace: true })}>Request a new link</Button>
+            <Button type='button' $loading={false} onClick={() => navigate('/auth/forgot-password', { replace: true })}>Solicitar um novo link</Button>
           )}
         </Card>
         </Box>
