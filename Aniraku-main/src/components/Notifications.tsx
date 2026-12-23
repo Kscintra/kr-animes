@@ -246,7 +246,7 @@ const Notifications = ({ isOpen, onClose }: NotificationsProps) => {
               type="button"
               className="_iconButton_fb11q_52"
               onClick={handleReload}
-              aria-label="Reload Notifications"
+              aria-label="Atualizar notificações"
               aria-busy={isRefreshing}
               data-busy={String(isRefreshing)}
               tabIndex={-1}
@@ -272,7 +272,7 @@ const Notifications = ({ isOpen, onClose }: NotificationsProps) => {
               type="button"
               className="_iconButton_fb11q_52"
               onClick={onClose}
-              aria-label="Close Menu"
+              aria-label="Fechar menu"
               tabIndex={-1}
             >
               <FiX size={14} aria-hidden="true" />
@@ -342,7 +342,7 @@ const Notifications = ({ isOpen, onClose }: NotificationsProps) => {
                   <strong className="notifEmptyTitle">
                     No notifications yet
                   </strong>
-                  <span className="notifEmptySub">You&apos;re all caught up.</span>
+                  <span className="notifEmptySub">Você está em dia com todas as notificações.</span>
                 </div>
               ) : (
                 items.map((item) => (
@@ -356,7 +356,7 @@ const Notifications = ({ isOpen, onClose }: NotificationsProps) => {
                     <span className="notifRowMsg">
                       {item.message}
                       {!item.read && (
-                        <span className="notifNew">NEW</span>
+                        <span className="notifNew">NOVA</span>
                       )}
                     </span>
                     {item.createdAt && (
