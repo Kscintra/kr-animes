@@ -671,14 +671,14 @@ export const EpisodeList: React.FC<Props> = ({
           </Icon>
           <SearchInput
             type='text'
-            placeholder='Filter episodes...'
+            placeholder='Filtrar episódios...'
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
           />
         </SearchContainer>
         <LayoutToggle
           onClick={toggleHideSpoiler}
-          title='Toggle Spoilers'
+          title='Mostrar/ocultar spoilers'
           aria-label={hideSpoiler ? 'Show spoilers' : 'Hide spoilers'}
         >
           <FontAwesomeIcon icon={hideSpoiler ? faEyeSlash : faEye} />
