@@ -477,6 +477,16 @@ export function normalizeSubtitleTracks(subtitles: any): SubtitleTrack[] {
 }
 
 export function getDefaultSubtitleTrack(tracks: SubtitleTrack[]): SubtitleTrack | null {
+  // Prefer Brazilian Portuguese whenever the source provides it. Providers
+  // use several language codes/labels for the same track.
+  const portuguese = tracks.find(
+    (track) =>
+      /^(pt|pt-br|pt_br|por|pob|ptb)(?:[-_].*)?$/i.test(track.lang) ||
+      /portugu[eê]s|brazilian|portuguese (br/i.test(track.label),
+  );
+  if (portuguese) return portuguese;
+
+  // If PT-BR is unavailable, use English, then the first available track.
   return (
     tracks.find(
       (track) => /^(en|eng|english)(?:[-_].*)?$/i.test(track.lang) || /english/i.test(track.label),
@@ -2840,13 +2850,16 @@ export function Player({
       });
       const subtitleTracks = normalizeSubtitleTracks(numberedTracks);
       const savedSubtitleTrack = subtitlePreferencesRef.current.track;
-      // Subtitles are ON by default (English or the first track) until the
-      // user picks Off; a persisted 'off' hides them right after mount while
-      // the source stays mounted so Off → On keeps working.
+      // For non-dubbed episodes, start with Brazilian Portuguese whenever
+      // the provider offers it. A previously saved language/Off choice must
+      // not suppress this automatic PT-BR default on a newly opened episode.
+      // If PT-BR is absent, fall back to English or the first available track.
       const preferredSubtitleTrack =
+        getDefaultSubtitleTrack(subtitleTracks) ||
         subtitleTracks.find((track) => track.url === savedSubtitleTrack) ||
-        getDefaultSubtitleTrack(subtitleTracks);
-      const captionsDisabled = savedSubtitleTrack === 'off';
+        subtitleTracks[0] ||
+        null;
+      const captionsDisabled = subtitleTracks.length === 0;
       const initialSubtitleTrack =
         preferredSubtitleTrack || subtitleTracks[0] || null;
       // Kick off format detection now so it overlaps player setup.
