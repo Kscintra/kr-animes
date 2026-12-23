@@ -18,7 +18,7 @@ const MyList = () => {
   const [statusFilter, setStatusFilter] = useState<ListStatus | 'ALL'>('ALL');
 
   useSeo({
-    title: 'My List — Saved Anime | KR animes',
+    title: 'Minha lista — Animes salvos | KR Animes',
     description:
       'Your saved anime, films and series on Aniraku. Keep a watchlist and pick up where you left off.',
     canonicalPath: '/lists',
@@ -64,8 +64,8 @@ const MyList = () => {
   return (
     <div className='pageShell'>
       <header className='pageIntro'>
-        <p className='pageKicker'>Your library</p>
-        <h1 className='pageTitle'>My List</h1>
+        <p className='pageKicker'>Sua biblioteca</p>
+        <h1 className='pageTitle'>Minha lista</h1>
         <p className='pageLede'>
           Everything you saved, in one place. Add titles from any poster or
           detail page; your list follows you when you sign in.
@@ -80,7 +80,7 @@ const MyList = () => {
       {sorted.length === 0 ? (
         <div className='emptyState'>
           <FaBookmark size={26} aria-hidden='true' style={{ color: 'var(--primary-accent)' }} />
-          <h2>Your list is waiting</h2>
+          <h2>Sua lista está esperando por você</h2>
           <p>
             Save a title with the bookmark control on any poster. It will stay
             here across visits and sync to your account.
@@ -96,7 +96,7 @@ const MyList = () => {
       ) : (
         <>
         <div className='collectionBar' style={{ paddingTop: 0 }}>
-          <div className='collectionFilters' role='group' aria-label='Filter by list status'>
+          <div className='collectionFilters' role='group' aria-label='Filtrar por status da lista'>
             {(['ALL', ...LIST_STATUSES] as const).map((status) => {
               const count =
                 status === 'ALL'
@@ -141,7 +141,7 @@ const MyList = () => {
                 type='button'
                 className='libraryRemove'
                 aria-label={`Remove ${item.title || 'title'} from My List`}
-                title='Remove from My List'
+                title='Remover da minha lista'
                 onClick={() => {
                   void toggleBookmark({
                     id: item.id,
