@@ -661,9 +661,9 @@ interface EmailCheck {
 }
 
 const BENEFITS = [
-  { icon: faClockRotateLeft, text: 'Watch history that follows you to every device' },
-  { icon: faBookmark, text: 'Bookmarks kept in sync, everywhere you sign in' },
-  { icon: faStar, text: 'Rate and track everything you have seen' },
+  { icon: faClockRotateLeft, text: 'Histórico de reprodução sincronizado em todos os seus dispositivos' },
+  { icon: faBookmark, text: 'Favoritos sincronizados em todos os lugares em que você entrar' },
+  { icon: faStar, text: 'Avalie e acompanhe tudo o que você já assistiu' },
 ];
 
 const Auth = ({ mode }: { mode: 'login' | 'signup' | 'forgot' }) => {
@@ -1057,7 +1057,7 @@ const Auth = ({ mode }: { mode: 'login' | 'signup' | 'forgot' }) => {
               {sentKind === 'passwordUpdated' && (
                 <Message $tone='success'>
                   <FontAwesomeIcon icon={faCircleCheck} aria-hidden='true' />
-                  <span>Your password was updated. Sign in with your new password.</span>
+                  <span>Sua senha foi atualizada. Entre com a nova senha.</span>
                 </Message>
               )}
 
@@ -1069,10 +1069,10 @@ const Auth = ({ mode }: { mode: 'login' | 'signup' | 'forgot' }) => {
                   </VerificationHeading>
                   <PendingAddress>{verificationPending.email}</PendingAddress>
                   <VerificationSteps>
-                    <li>Open that inbox — the KR animes mail usually arrives within a minute.</li>
-                    <li>Select “Confirm email address” inside the email.</li>
-                    <li>Nothing there? Check Spam/Junk and the Promotions or Updates tabs.</li>
-                    <li>Come back here and sign in below. Newer links replace older ones; links expire after 24 hours.</li>
+                    <li>Abra sua caixa de entrada — o e-mail do KR Animes costuma chegar em até um minuto.</li>
+                    <li>Toque em “Confirmar endereço de e-mail” dentro da mensagem.</li>
+                    <li>Não encontrou? Confira as pastas de spam, lixo eletrônico, promoções ou atualizações.</li>
+                    <li>Volte aqui e entre na sua conta. Os links mais recentes substituem os anteriores e expiram após 24 horas.</li>
                   </VerificationSteps>
                   {error && (
                     <Message $tone='error' role='alert'>
@@ -1107,17 +1107,17 @@ const Auth = ({ mode }: { mode: 'login' | 'signup' | 'forgot' }) => {
                 <Notice>
                   <FontAwesomeIcon icon={faEnvelopeOpenText} aria-hidden='true' />
                   <span>
-                    <strong>Recovery link sent</strong><br />
-                    If a KR animes account exists for <strong>{email}</strong>, a secure password-reset link is on its way.<br />
+                    <strong>Link de recuperação enviado</strong><br />
+                    Se existir uma conta KR Animes para <strong>{email}</strong>, um link seguro para redefinir a senha será enviado.<br />
                     The link opens the dedicated new-password screen and can be used once.
                   </span>
                 </Notice>
               ) : isForgot ? (
                 <form onSubmit={handleRecoveryRequest} noValidate>
                   <Field>
-                    <Label htmlFor='recovery-email'>Email address</Label>
+                    <Label htmlFor='recovery-email'>Endereço de e-mail</Label>
                     <InputWrap>
-                      <Input id='recovery-email' type='email' autoComplete='email' value={email} onChange={event => setEmail(event.target.value)} placeholder='you@example.com' required />
+                      <Input id='recovery-email' type='email' autoComplete='email' value={email} onChange={event => setEmail(event.target.value)} placeholder='voce@exemplo.com' required />
                     </InputWrap>
                   </Field>
                   <Submit type='submit' $loading={loading} disabled={loading}>
@@ -1130,11 +1130,11 @@ const Auth = ({ mode }: { mode: 'login' | 'signup' | 'forgot' }) => {
                   {isSignup && (
                     <Field>
                       <LabelRow>
-                        <Label htmlFor='signup-username'>Username</Label>
+                        <Label htmlFor='signup-username'>Nome de usuário</Label>
                       </LabelRow>
                       <InputWrap>
-                        <Input id='signup-username' type='text' value={username} onChange={event => setUsername(event.target.value)} required placeholder='Choose a username' autoComplete='username' autoCapitalize='none' autoCorrect='off' spellCheck={false} $state={usernameState} aria-describedby='username-status' />
-                        {usernameState === 'checking' && <InputStatus $state='checking'>checking…</InputStatus>}
+                        <Input id='signup-username' type='text' value={username} onChange={event => setUsername(event.target.value)} required placeholder='Escolha um nome de usuário' autoComplete='username' autoCapitalize='none' autoCorrect='off' spellCheck={false} $state={usernameState} aria-describedby='username-status' />
+                        {usernameState === 'checking' && <InputStatus $state='checking'>verificando…</InputStatus>}
                         {usernameState === 'available' && <InputStatus $state='available'>✓</InputStatus>}
                         {usernameState === 'taken' && <InputStatus $state='taken'>×</InputStatus>}
                       </InputWrap>
@@ -1148,9 +1148,9 @@ const Auth = ({ mode }: { mode: 'login' | 'signup' | 'forgot' }) => {
                   )}
 
                   <Field>
-                    <Label htmlFor='auth-email'>Email address</Label>
+                    <Label htmlFor='auth-email'>Endereço de e-mail</Label>
                     <InputWrap>
-                      <Input id='auth-email' type='email' autoComplete='email' value={email} onChange={event => setEmail(event.target.value)} required placeholder='you@example.com' />
+                      <Input id='auth-email' type='email' autoComplete='email' value={email} onChange={event => setEmail(event.target.value)} required placeholder='voce@exemplo.com' />
                     </InputWrap>
                     {isSignup && emailCheck && emailCheck.state !== 'ok' && emailCheck.state !== 'checking' ? (
                       emailCheck.state === 'exists' ? (
@@ -1164,7 +1164,7 @@ const Auth = ({ mode }: { mode: 'login' | 'signup' | 'forgot' }) => {
                         </HintActionRow>
                       ) : emailCheck.suggestion ? (
                         <HintActionRow>
-                          <LiveHint $tone='muted'>Did you mean</LiveHint>
+                          <LiveHint $tone='muted'>Você quis dizer</LiveHint>
                           <SuggestionButton
                             type='button'
                             onClick={() => {
@@ -1183,8 +1183,8 @@ const Auth = ({ mode }: { mode: 'login' | 'signup' | 'forgot' }) => {
 
                   <Field>
                     <LabelRow>
-                      <Label htmlFor='auth-password'>Password</Label>
-                      {isLogin && <ForgotLink to='/auth/forgot-password'>Forgot password?</ForgotLink>}
+                      <Label htmlFor='auth-password'>Senha</Label>
+                      {isLogin && <ForgotLink to='/auth/forgot-password'>Esqueceu a senha?</ForgotLink>}
                     </LabelRow>
                     <InputWrap>
                       <PasswordInput id='auth-password' type={showPassword ? 'text' : 'password'} autoComplete={isLogin ? 'current-password' : 'new-password'} value={password} onChange={event => setPassword(event.target.value)} required placeholder={isSignup ? 'Create a password' : 'Your password'} />
@@ -1236,7 +1236,7 @@ const Auth = ({ mode }: { mode: 'login' | 'signup' | 'forgot' }) => {
                   {isSignup && (
                     <Field>
                       <LabelRow>
-                        <Label htmlFor='auth-confirm-password'>Confirm password</Label>
+                        <Label htmlFor='auth-confirm-password'>Confirme a senha</Label>
                       </LabelRow>
                       <InputWrap>
                         <PasswordInput
@@ -1251,9 +1251,9 @@ const Auth = ({ mode }: { mode: 'login' | 'signup' | 'forgot' }) => {
                       </InputWrap>
                       {confirmPassword ? (
                         confirmPassword === password ? (
-                          <LiveHint $tone='ok'>Passwords match.</LiveHint>
+                          <LiveHint $tone='ok'>As senhas coincidem.</LiveHint>
                         ) : (
-                          <LiveHint $tone='error' role='alert'>Passwords don’t match yet.</LiveHint>
+                          <LiveHint $tone='error' role='alert'>As senhas ainda não coincidem.</LiveHint>
                         )
                       ) : null}
                     </Field>
@@ -1283,9 +1283,9 @@ const Auth = ({ mode }: { mode: 'login' | 'signup' | 'forgot' }) => {
                       </TermsBox>
                       <TermsText>
                         I agree to the{' '}
-                        <Link to='/terms' target='_blank' rel='noopener noreferrer'>Terms</Link>
+                        <Link to='/terms' target='_blank' rel='noopener noreferrer' >Termos</Link>
                         {' '}and the{' '}
-                        <Link to='/privacy' target='_blank' rel='noopener noreferrer'>Privacy Policy</Link>.
+                        <Link to='/privacy' target='_blank' rel='noopener noreferrer'>Política de privacidade</Link>.
                       </TermsText>
                     </TermsRow>
                   )}
