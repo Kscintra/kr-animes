@@ -305,11 +305,11 @@ const CompactCommentsButton: React.FC<{
     type='button'
     className={H.commentsButton}
     onClick={onOpen}
-    aria-label='Open comments'
+    aria-label='Abrir comentários'
   >
     <div className={H.commentsButtonHeader}>
       <FaTv className={H.commentsButtonIcon} aria-hidden='true' />
-      <span className={H.commentsButtonTitle}>Comments</span>
+      <span className={H.commentsButtonTitle}>Comentários</span>
     </div>
     <p className={H.commentsButtonSubtitle}>
       {subtitle ?? `Tap to join the discussion`}
@@ -509,7 +509,7 @@ const CommentsSheet: React.FC<SheetProps> = ({
       style={{ height: `${height}px`, transform }}
       role='dialog'
       aria-modal='true'
-      aria-label='Comments'
+      aria-label='Comentários'
     >
       <header
         className={H.sheetHeader}
@@ -525,7 +525,7 @@ const CommentsSheet: React.FC<SheetProps> = ({
             type='button'
             className={H.closeBtn}
             onClick={close}
-            aria-label='Close comments'
+            aria-label='Fechar comentários'
           >
             <FaTimes aria-hidden='true' />
           </button>
@@ -791,7 +791,7 @@ export const Comments: React.FC<CommentsProps> = ({
       >
         <div className={z.titleWrapper}>
           <div>
-            <p className={z.label}>The Anime Community</p>
+            <p className={z.label}>A comunidade de animes</p>
             Comments
           </div>
         </div>
