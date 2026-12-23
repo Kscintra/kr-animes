@@ -23,9 +23,9 @@ const stripHtml = (value: string): string =>
     .trim();
 
 const SORTS: Record<SortMode, { label: string; value: string }> = {
-  popular: { label: 'Popular', value: 'POPULARITY_DESC' },
-  top: { label: 'Top rated', value: 'SCORE_DESC' },
-  newest: { label: 'Newest', value: 'START_DATE_DESC' },
+  popular: { label: 'Populares', value: 'POPULARITY_DESC' },
+  top: { label: 'Mais bem avaliados', value: 'SCORE_DESC' },
+  newest: { label: 'Mais recentes', value: 'START_DATE_DESC' },
 };
 
 interface BrowseCollectionProps {
@@ -228,7 +228,7 @@ const BrowseCollection = ({ mode }: BrowseCollectionProps) => {
                   to={infoPathFor(hero)}
                   className='iconButton'
                   aria-label={`More information about ${heroTitle}`}
-                  title='More info'
+                  title='Mais informações'
                 >
                   <FiInfo aria-hidden='true' />
                 </Link>
@@ -256,7 +256,7 @@ const BrowseCollection = ({ mode }: BrowseCollectionProps) => {
       <main className='collectionGrid'>
         <div className='collectionBar'>
           <h2>{sortMode === 'top' ? `Top rated ${pageTitle.toLowerCase()}` : `All ${pageTitle.toLowerCase()}`}</h2>
-          <div className='collectionFilters' role='group' aria-label='Sort results'>
+          <div className='collectionFilters' role='group' aria-label='Ordenar resultados'>
             {(Object.keys(SORTS) as SortMode[]).map((key) => (
               <button
                 key={key}
@@ -272,15 +272,15 @@ const BrowseCollection = ({ mode }: BrowseCollectionProps) => {
         </div>
 
         {loading ? (
-          <div className='cinemaGrid' aria-label='Loading titles'>
+          <div className='cinemaGrid' aria-label='Carregando títulos'>
             {Array.from({ length: 18 }, (_, index) => (
               <SkeletonCard key={index} />
             ))}
           </div>
         ) : error ? (
           <div className='emptyState' style={{ marginTop: '1.5rem' }}>
-            <h2>Couldn’t load this shelf</h2>
-            <p>The AniList catalog did not answer. Try again in a moment.</p>
+            <h2>Não foi possível carregar esta seleção</h2>
+            <p>O catálogo do AniList não respondeu. Tente novamente em instantes.</p>
             <button
               type='button'
               className='primaryButton'
@@ -291,8 +291,8 @@ const BrowseCollection = ({ mode }: BrowseCollectionProps) => {
           </div>
         ) : visible.length === 0 ? (
           <div className='emptyState' style={{ marginTop: '1.5rem' }}>
-            <h2>No titles here yet</h2>
-            <p>Try another sort or explore the full catalog.</p>
+            <h2>Ainda não há títulos aqui</h2>
+            <p>Tente outra ordenação ou explore o catálogo completo.</p>
           </div>
         ) : (
           <>
