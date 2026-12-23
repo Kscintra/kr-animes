@@ -138,7 +138,7 @@ const DropSearch = ({
     if (error) {
       showToast('Failed to load search results', {
         type: 'error',
-        description: 'Please try again later.',
+        description: 'Tente novamente mais tarde.',
       });
     }
   }, [error]);
@@ -148,7 +148,7 @@ const DropSearch = ({
       ref={containerRef}
       className={`dropSearchContainer ${isVisible ? 'visible' : ''}`}
       role="listbox"
-      aria-label="Search results"
+      aria-label="Resultados da busca"
     >
       <ul className="searchResults" ref={listRef}>
         {isLoading || error ? (
@@ -156,7 +156,7 @@ const DropSearch = ({
             <div className="searchLoadingWrapper">
               {/* CSS dots (globals.css) instead of the 22KB GIF — the
                  spinner renders on every keystroke-triggered load. */}
-              <div className="loadingDots" role="status" aria-label="Searching">
+              <div className="loadingDots" role="status" aria-label="Buscando">
                 <span className="loadingDot" />
                 <span className="loadingDot" />
                 <span className="loadingDot" />
@@ -195,13 +195,13 @@ const DropSearch = ({
                       </div>
                       <div className="detail">
                         {anime.subOrDub && /dub/i.test(anime.subOrDub) && (
-                          <MdRecordVoiceOver aria-label="Dub" />
+                          <MdRecordVoiceOver aria-label="Dublado" />
                         )}
-                        <FaClosedCaptioning aria-label="Sub" />
+                        <FaClosedCaptioning aria-label="Legendado" />
                         {anime.totalEpisodes || '?'}
                       </div>
                       <div className="detail">
-                        <FaStar aria-label="Score" />
+                        <FaStar aria-label="Nota" />
                         {(anime.rating && Math.round(anime.rating * 10)) || '?'}
                       </div>
                     </div>
@@ -216,32 +216,32 @@ const DropSearch = ({
                   onClose();
                   onClear();
                 }}
-                aria-label="View all search results"
+                aria-label="Ver todos os resultados da busca"
               >
                 <div className="searchViewAll">
-                  <div className="searchViewAllTitle">VIEW ALL</div>
+                  <div className="searchViewAllTitle">VER TUDO</div>
                   <FaArrowRight />
                 </div>
                 <div className="shortcutContainer">
                   <div className="shortcut">
-                    <FaAngleUp aria-label="Arrow Up" />
-                    <FaAngleDown aria-label="Arrow Down" />
-                    <span>to navigate</span>
+                    <FaAngleUp aria-label="Seta para cima" />
+                    <FaAngleDown aria-label="Seta para baixo" />
+                    <span>para navegar</span>
                   </div>
                   <div className="shortcut">
                     <PiKeyReturn aria-label="Enter" />
-                    <span>to select</span>
+                    <span>para selecionar</span>
                   </div>
                   <div className="shortcut">
                     <FiX aria-label="Esc" />
-                    <span>Esc to exit</span>
+                    <span>Esc para sair</span>
                   </div>
                 </div>
               </Link>
             </li>
           </>
         ) : (
-          query && <li className="noResults">No results found</li>
+          query && <li className="noResults">Nenhum resultado encontrado</li>
         )}
       </ul>
     </div>
