@@ -29,10 +29,10 @@ const DAY_MS = 864e5;
 type SortDirection = 'asc' | 'desc';
 
 const SORT_OPTIONS: { label: string; value: SortValue }[] = [
-  { label: 'Last watched', value: 'last-watched' },
+  { label: 'Assistidos recentemente', value: 'last-watched' },
   { label: 'A-Z', value: 'a-z' },
-  { label: 'Progress', value: 'episode' },
-  { label: 'Air date', value: 'air-date' },
+  { label: 'Progresso', value: 'episode' },
+  { label: 'Data de lançamento', value: 'air-date' },
 ];
 
 function startOfDay(time: number): number {
@@ -803,7 +803,7 @@ const HistoryCard = ({
 }: HistoryCardProps) => {
   // User-specific / transient route — keep crawlers out so the index
   // stays free of per-account duplicates.
-  useSeo({ title: 'Watch History — KR animes', noindex: true });
+  useSeo({ title: 'Histórico de reprodução — KR Animes', noindex: true });
   const [expanded, setExpanded] = useState(false);
   const handleRemove = (event: MouseEvent<HTMLButtonElement>) => {
     event.preventDefault();
@@ -827,7 +827,7 @@ const HistoryCard = ({
     <VerticalCardShell $selected={selected}>
       <WrapperWithHover to={entry.watchPath} title={entry.displayTitle}>
         <CardImage src={entry.poster} alt={`Cover for ${entry.displayTitle}`} />
-        <PlayButton aria-label='Play Episode'>
+        <PlayButton aria-label='Reproduzir episódio'>
           <FaPlay />
         </PlayButton>
         <CardProgressBar>
@@ -838,8 +838,8 @@ const HistoryCard = ({
           <CardRemoveButton
             type='button'
             onClick={handleRemove}
-            title='Remove anime from history'
-            aria-label='Remove anime from history'
+            title='Remover anime do histórico'
+            aria-label='Remover anime do histórico'
           >
             <CardRemoveIcon aria-hidden={true} />
           </CardRemoveButton>
@@ -1110,7 +1110,7 @@ const History = () => {
       removeEpisode(animeId, episodeNumber);
       setToast({
         id: Date.now(),
-        message: `Removed episode ${episodeNumber}`,
+        message: `Episódio ${episodeNumber} removido`,
       });
     },
     [removeEpisode],
@@ -1344,9 +1344,9 @@ const History = () => {
 
   return (
     <PageContainer>
-      <VisuallyHiddenHeading>Watch History</VisuallyHiddenHeading>
+      <VisuallyHiddenHeading>Histórico de reprodução</VisuallyHiddenHeading>
       <PageHero
-        title='Watch History'
+        title='Histórico de reprodução'
         sub='Pick up where you left off — progress is saved on this device the moment an episode plays.'
       />
       <TwoColumnLayout>
@@ -1369,12 +1369,12 @@ const History = () => {
                 </DirectionButton>
               </SortRow>
               <PauseRow>
-                <PauseLabel>Pause history</PauseLabel>
+                <PauseLabel>Pausar histórico</PauseLabel>
                 <SwitchButton
                   type='button'
                   role='switch'
                   aria-checked={historyPaused}
-                  aria-label='Pause history'
+                  aria-label='Pausar histórico'
                   onClick={handlePauseChange}
                 >
                   <SwitchTrack $checked={historyPaused}>
@@ -1384,7 +1384,7 @@ const History = () => {
           </PauseRow>
           <SearchInput
             type='text'
-            placeholder='Search history'
+            placeholder='Buscar no histórico'
             value={filter}
             onChange={handleFilterChange}
           />
@@ -1416,9 +1416,9 @@ const History = () => {
                     type='checkbox'
                     checked={allSelected}
                     onChange={handleSelectAllToggle}
-                    aria-label='Select all Watch History entries'
+                    aria-label='Selecionar todos os itens do histórico'
                   />
-                  <span>Select all</span>
+                  <span>Selecionar tudo</span>
                 </BulkSelectLabel>
                 <BulkActions>
                   {selectedCount > 0 ? (
@@ -1441,7 +1441,7 @@ const History = () => {
                     $armed={clearArmed}
                     onClick={handleClear}
                     disabled={clearing}
-                    aria-label='Clear History'
+                    aria-label='Limpar histórico'
                   >
                     {clearArmed
                       ? 'Yes, clear everything — click again'
@@ -1452,7 +1452,7 @@ const History = () => {
             ) : null}
             {allItems.length === 0 ? (
               <div className='emptyState'>
-                <h2>No watch history yet</h2>
+                <h2>Seu histórico está vazio</h2>
                 <p>
                   Start an episode and it will appear here with your progress.
                 </p>
