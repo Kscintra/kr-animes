@@ -17,8 +17,8 @@ const AuthConfirm: React.FC = () => {
   // One-time auth relay: no content, no index, correct canonical even when
   // reached through client-side navigation.
   useSeo({
-    title: 'Confirming account — KR animes',
-    description: 'Confirming your KR animes account.',
+    title: 'Confirmando conta — KR Animes',
+    description: 'Confirmando sua conta do KR Animes.',
     canonicalPath: '/auth/confirm',
     noindex: true,
   });
