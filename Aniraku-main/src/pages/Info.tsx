@@ -4651,7 +4651,7 @@ const Info: React.FC = () => {
 
         {/* main column — tab bar + active panel */}
         <MainColumn ref={mainColRef} className='infoMainColumn'>
-          <TabBar className='infoTabBar' role='tablist' aria-label='Anime info sections'>
+          <TabBar className='infoTabBar' role='tablist' aria-label='Seções de informações do anime'>
             {INFO_TABS.map((tab) => (
               <Tab
                 key={tab}
@@ -4991,7 +4991,7 @@ const Info: React.FC = () => {
                   </EpisodesHeader>
                   <EpToolbar>
                     {intervalOptions.length > 1 ? (
-                      <EpRangeNav role='group' aria-label='Episode range'>
+                      <EpRangeNav role='group' aria-label='Faixa de episódios'>
                         <EpRangeBtn
                           type='button'
                           aria-label='Episódios anteriores'
@@ -5295,7 +5295,7 @@ const Info: React.FC = () => {
                 <DragListScrollBtn
                   $side='left'
                   type='button'
-                  aria-label='Scroll related backwards'
+                  aria-label='Rolar relacionados para trás'
                   data-visible={relatedVis[0] ? 'true' : 'false'}
                   onClick={() =>
                     relatedScrollRef.current?.scrollBy({
@@ -5311,7 +5311,7 @@ const Info: React.FC = () => {
                 <DragListScrollBtn
                   $side='right'
                   type='button'
-                  aria-label='Scroll related forwards'
+                  aria-label='Rolar relacionados para frente'
                   data-visible={relatedVis[1] ? 'true' : 'false'}
                   onClick={() =>
                     relatedScrollRef.current?.scrollBy({
@@ -5330,7 +5330,7 @@ const Info: React.FC = () => {
 
           {recsList.length > 0 && (
             <DragListBox>
-              <DragListTitle>Recommendations</DragListTitle>
+              <DragListTitle>Recomendações</DragListTitle>
               <DragListRelative>
                 <DragListWrapper
                   ref={recsScrollRef}
@@ -5353,7 +5353,7 @@ const Info: React.FC = () => {
                 <DragListScrollBtn
                   $side='left'
                   type='button'
-                  aria-label='Scroll recommendations backwards'
+                  aria-label='Rolar recomendações para trás'
                   data-visible={recsVis[0] ? 'true' : 'false'}
                   onClick={() =>
                     recsScrollRef.current?.scrollBy({
@@ -5369,7 +5369,7 @@ const Info: React.FC = () => {
                 <DragListScrollBtn
                   $side='right'
                   type='button'
-                  aria-label='Scroll recommendations forwards'
+                  aria-label='Rolar recomendações para frente'
                   data-visible={recsVis[1] ? 'true' : 'false'}
                   onClick={() =>
                     recsScrollRef.current?.scrollBy({
@@ -5394,7 +5394,7 @@ const Info: React.FC = () => {
         <Lightbox
           role='dialog'
           aria-modal='true'
-          aria-label='Artwork preview'
+          aria-label='Prévia das artes'
           onClick={() => setArtIndex(null)}
         >
           <LightboxContent onClick={(event) => event.stopPropagation()}>
@@ -5403,7 +5403,7 @@ const Info: React.FC = () => {
           <LightboxNav>
             <LightboxBtn
               type='button'
-              aria-label='Previous artwork'
+              aria-label='Arte anterior'
               onClick={(event) => {
                 event.stopPropagation();
                 setArtIndex(
@@ -5416,7 +5416,7 @@ const Info: React.FC = () => {
             </LightboxBtn>
             <LightboxBtn
               type='button'
-              aria-label='Next artwork'
+              aria-label='Próxima arte'
               onClick={(event) => {
                 event.stopPropagation();
                 setArtIndex(((artIndex ?? 0) + 1) % filteredArtwork.length);
