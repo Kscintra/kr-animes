@@ -74,7 +74,7 @@ const Shorts = () => {
   }, [activeId]);
 
   useSeo({
-    title: 'Shorts — Anime Trailers | KR animes',
+    title: 'Clipes — Trailers de animes | KR Animes',
     description:
       'Watch anime trailers and teasers in a fast vertical feed on Aniraku. Swipe through upcoming and airing series, then open the full title page to watch.',
     canonicalPath: '/shorts',
@@ -86,21 +86,21 @@ const Shorts = () => {
       <header className='shortsHead'>
         <div>
           <p className='pageKicker'>Trailers</p>
-          <h1>Shorts</h1>
+          <h1>Clipes</h1>
         </div>
-        <p>Scroll to autoplay the next trailer.</p>
+        <p>Role a tela para reproduzir automaticamente o próximo trailer.</p>
       </header>
 
       {loading ? (
-        <div className='shortsFeed' aria-label='Loading trailers'>
+        <div className='shortsFeed' aria-label='Carregando trailers'>
           {Array.from({ length: 2 }, (_, index) => (
             <div key={index} className='shortFeedItem shortFeedSkeleton' />
           ))}
         </div>
       ) : trailers.length === 0 ? (
         <div className='emptyState'>
-          <h2>No trailers in this frame</h2>
-          <p>Trailer data is unavailable right now. Try again shortly.</p>
+          <h2>Nenhum trailer disponível no momento</h2>
+          <p>Os dados dos trailers estão indisponíveis no momento. Tente novamente em instantes.</p>
         </div>
       ) : (
         <div className='shortsFeed'>
@@ -130,7 +130,7 @@ const Shorts = () => {
                       type='button'
                       className='shortInlineClose'
                       onClick={() => setActiveId(null)}
-                      aria-label='Pause trailer'
+                      aria-label='Pausar trailer'
                     >
                       <FaTimes />
                     </button>
