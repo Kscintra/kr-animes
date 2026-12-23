@@ -345,9 +345,9 @@ const titleVariantRows = (
   const excluded =
     preferred === 'Romaji' ? 'romaji' : preferred === 'Native' ? 'native' : 'english';
   return [
-    { key: 'english', label: 'English', value: title.english },
-    { key: 'romaji', label: 'Romaji', value: title.romaji },
-    { key: 'native', label: 'Native', value: title.native },
+    { key: 'english', label: 'Inglês', value: title.english },
+    { key: 'romaji', label: 'Romanização', value: title.romaji },
+    { key: 'native', label: 'Original', value: title.native },
   ]
     .filter((row) => row.key !== excluded && !!row.value)
     .map((row) => ({ label: row.label, value: row.value }));
@@ -3476,7 +3476,7 @@ const Info: React.FC = () => {
           setError('Something went wrong');
           // Failure toast; the inline error message still renders below.
           showToast('Failed to load anime info', {
-            description: 'Please try again later.',
+            description: 'Tente novamente mais tarde.',
             type: 'error',
           });
         }
@@ -3725,7 +3725,7 @@ const Info: React.FC = () => {
       percent,
       completed,
       kicker: completed ? 'Up next' : 'Continue watching',
-      label: `Episode ${target}`,
+      label: `Episódio ${target}`,
       path: watchPathFor(animeInfo, target),
     };
   }, [animeInfo, animeId, episodes.length, watchHistoryEntries]);
@@ -3758,14 +3758,14 @@ const Info: React.FC = () => {
       <InfoContainer>
         <NsfwCard>
           <div style={{ fontSize: 48, marginBottom: 16 }}>18+</div>
-          <NsfwTitle>Mature Content</NsfwTitle>
+          <NsfwTitle>Conteúdo adulto</NsfwTitle>
           <NsfwText>
             This title contains adult content. Enable NSFW content in your
             settings to view it.
           </NsfwText>
           <NsfwActions>
-            <NsfwBtn to='/profile/settings'>Open Settings</NsfwBtn>
-            <NsfwOutline to='/'>Go Back</NsfwOutline>
+            <NsfwBtn to='/profile/settings'>Abrir configurações</NsfwBtn>
+            <NsfwOutline to='/'>Voltar</NsfwOutline>
           </NsfwActions>
         </NsfwCard>
       </InfoContainer>
@@ -4164,7 +4164,7 @@ const Info: React.FC = () => {
                 {chipList(false)}
               </TitleBlock>
               {genres.length > 0 && (
-                <GenreLine className='infoGenreLine' aria-label='Genres'>
+                <GenreLine className='infoGenreLine' aria-label='Gêneros'>
                   {genres.map((genre, index) => (
                     <React.Fragment key={genre}>
                       {index > 0 && <span aria-hidden='true'>·</span>}
@@ -4212,8 +4212,8 @@ const Info: React.FC = () => {
                   ) : (
                     <WatchNow to={watchPath} title={`Watch ${title} Now`}>
                       <FaPlay />
-                      <WatchLabelWide>WATCH NOW</WatchLabelWide>
-                      <WatchLabelNarrow>WATCH</WatchLabelNarrow>
+                      <WatchLabelWide>ASSISTIR AGORA</WatchLabelWide>
+                      <WatchLabelNarrow>ASSISTIR</WatchLabelNarrow>
                     </WatchNow>
                   )}
                   {hasBookmarkId && (
@@ -4381,7 +4381,7 @@ const Info: React.FC = () => {
                   {heroDetailsOpen && (
                     <HeroDetailsList>
                       <HeroDetailRow>
-                        <span>Format:</span>
+                        <span>Formato:</span>
                         {animeInfo.type ? (
                           <Link
                             to={`/search?format=${encodeURIComponent(
@@ -4399,21 +4399,21 @@ const Info: React.FC = () => {
                         {displayStatus(animeInfo.status)}
                       </HeroDetailRow>
                       <HeroDetailRow>
-                        <span>Episodes:</span>
+                        <span>Episódios:</span>
                         {animeInfo.totalEpisodes || episodes.length || 'Unknown'}
                       </HeroDetailRow>
                       <HeroDetailRow>
-                        <span>Rating:</span>
+                        <span>Classificação:</span>
                         {score ? `${score}/100` : 'Unknown'}
                       </HeroDetailRow>
                       <HeroDetailRow>
-                        <span>Duration:</span>
+                        <span>Duração:</span>
                         {animeInfo.duration
                           ? `${animeInfo.duration} min`
                           : 'Unknown'}
                       </HeroDetailRow>
                       <HeroDetailRow>
-                        <span>Season:</span>
+                        <span>Temporada:</span>
                         {animeInfo.season && animeInfo.releaseDate ? (
                           <Link
                             to={`/search?season=${encodeURIComponent(
@@ -4448,7 +4448,7 @@ const Info: React.FC = () => {
                       </HeroDetailRow>
                       {!sameDate && (
                         <HeroDetailRow>
-                          <span>End Date:</span>
+                          <span>Data de término:</span>
                           {endText ? (
                             animeInfo.endDate?.year ? (
                               <Link
@@ -4465,7 +4465,7 @@ const Info: React.FC = () => {
                         </HeroDetailRow>
                       )}
                       <HeroDetailRow>
-                        <span>Country:</span>
+                        <span>País:</span>
                         {animeInfo.countryOfOrigin ? (
                           <Link
                             to={`/search?countryOfOrigin=${encodeURIComponent(
@@ -4479,11 +4479,11 @@ const Info: React.FC = () => {
                         )}
                       </HeroDetailRow>
                       <HeroDetailRow>
-                        <span>Adult:</span>
+                        <span>Conteúdo adulto:</span>
                         {animeInfo.isAdult ? 'Yes' : 'No'}
                       </HeroDetailRow>
                       <HeroDetailRow>
-                        <span>Studios:</span>
+                        <span>Estúdios:</span>
                         {studioNames}
                       </HeroDetailRow>
                       {variantRows.map((row) => (
@@ -4494,13 +4494,13 @@ const Info: React.FC = () => {
                       ))}
                       {lastUpdate && (
                         <HeroDetailRow>
-                          <span>Last Update:</span>
+                          <span>Última atualização:</span>
                           {lastUpdate}
                         </HeroDetailRow>
                       )}
                       {officialSite && (
                         <HeroDetailRow>
-                          <span>Official Site:</span>
+                          <span>Site oficial:</span>
                           <a
                             href={officialSite.url}
                             target='_blank'
@@ -4513,7 +4513,7 @@ const Info: React.FC = () => {
                         </HeroDetailRow>
                       )}
                       <HeroDetailRow>
-                        <span>Source:</span>
+                        <span>Origem:</span>
                         {source ? (
                           <Link
                             to={`/search?source=${encodeURIComponent(source)}`}
@@ -4749,7 +4749,7 @@ const Info: React.FC = () => {
                     main-column space freed by the compacted details */}
                 {seasonList.length > 0 && (
                   <SeasonsBox>
-                    <SeasonsTitle>Seasons</SeasonsTitle>
+                    <SeasonsTitle>Temporadas</SeasonsTitle>
                     <SeasonsRow>
                       {seasonList.map((rel) => {
                         const kind =
@@ -4901,13 +4901,13 @@ const Info: React.FC = () => {
               ) : supplementaryLoading ? (
                 <TabScroll>
                   <SectionEmpty role='status' aria-live='polite'>
-                    <p>Loading characters…</p>
+                    <p>Carregando personagens…</p>
                   </SectionEmpty>
                 </TabScroll>
               ) : (
                 <TabScroll>
                   <SectionEmpty>
-                    <p>Characters not found</p>
+                    <p>Nenhum personagem encontrado</p>
                   </SectionEmpty>
                 </TabScroll>
               ))}
@@ -4964,7 +4964,7 @@ const Info: React.FC = () => {
               ) : (
                 <TabScroll>
                   <SectionEmpty>
-                    <p>Artwork not found</p>
+                    <p>Nenhuma arte encontrada</p>
                   </SectionEmpty>
                 </TabScroll>
               ))}
@@ -4973,7 +4973,7 @@ const Info: React.FC = () => {
               (episodesLoading && episodes.length === 0 ? (
                 <TabScroll>
                   <SectionEmpty>
-                    <p>Loading episodes…</p>
+                    <p>Carregando episódios…</p>
                   </SectionEmpty>
                 </TabScroll>
               ) : episodes.length > 0 ? (
@@ -4994,7 +4994,7 @@ const Info: React.FC = () => {
                       <EpRangeNav role='group' aria-label='Episode range'>
                         <EpRangeBtn
                           type='button'
-                          aria-label='Previous episodes'
+                          aria-label='Episódios anteriores'
                           disabled={episodeInterval[0] === 0}
                           onClick={() => stepEpisodeInterval(-1)}
                         >
@@ -5008,7 +5008,7 @@ const Info: React.FC = () => {
                         </EpRangeLabel>
                         <EpRangeBtn
                           type='button'
-                          aria-label='Next episodes'
+                          aria-label='Próximos episódios'
                           disabled={
                             episodeInterval[1] >= episodes.length - 1
                           }
@@ -5030,15 +5030,15 @@ const Info: React.FC = () => {
                       </EpFilterIcon>
                       <EpFilterInput
                         type='text'
-                        placeholder='Filter episodes...'
-                        aria-label='Filter episodes'
+                        placeholder='Filtrar episódios...'
+                        aria-label='Filtrar episódios'
                         value={episodeSearch}
                         onChange={(event) => setEpisodeSearch(event.target.value)}
                       />
                     </EpFilter>
                     <EpToolBtn
                       type='button'
-                      title='Toggle Spoilers'
+                      title='Mostrar/ocultar spoilers'
                       onClick={toggleSpoilers}
                     >
                       {hideSpoiler ? <FaEyeSlash /> : <FaEye />}
@@ -5141,8 +5141,8 @@ const Info: React.FC = () => {
                                         ep.number <= dubCount && (
                                           <DubMark
                                             role='img'
-                                            title='Dub audio available'
-                                            aria-label='Dub audio available'
+                                            title='Áudio dublado disponível'
+                                            aria-label='Áudio dublado disponível'
                                           >
                                             <FaMicrophone
                                               size='0.75rem'
@@ -5197,8 +5197,8 @@ const Info: React.FC = () => {
                                   {dubCount !== null && ep.number <= dubCount && (
                                     <DubMark
                                       role='img'
-                                      title='Dub audio available'
-                                      aria-label='Dub audio available'
+                                      title='Áudio dublado disponível'
+                                      aria-label='Áudio dublado disponível'
                                     >
                                       <FaMicrophone
                                         size='0.75rem'
@@ -5227,7 +5227,7 @@ const Info: React.FC = () => {
               ) : (
                 <TabScroll>
                   <EmptyState>
-                    <p>Episodes not found</p>
+                    <p>Nenhum episódio encontrado</p>
                   </EmptyState>
                 </TabScroll>
               ))}
@@ -5272,7 +5272,7 @@ const Info: React.FC = () => {
         <RelatedContent>
           {relatedList.length > 0 && (
             <DragListBox>
-              <DragListTitle>Related</DragListTitle>
+              <DragListTitle>Relacionados</DragListTitle>
               <DragListRelative>
                 <DragListWrapper
                   ref={relatedScrollRef}
