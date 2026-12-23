@@ -4,28 +4,28 @@ import { useSeo, breadcrumbLd } from '../utils/seo';
 import LegalPage from '../components/LegalPage';
 
 const sections = [
-  { id: 'summary', label: 'At a glance' },
-  { id: 'cookie', label: 'The cookie we set' },
-  { id: 'storage', label: 'Browser storage' },
-  { id: 'third-party', label: 'Third-party services' },
-  { id: 'no-tracking', label: 'No ads, no tracking' },
-  { id: 'choices', label: 'Your choices' },
-  { id: 'contact', label: 'Contact & changes' },
+  { id: 'summary', label: 'Resumo' },
+  { id: 'cookie', label: 'O cookie utilizado' },
+  { id: 'storage', label: 'Armazenamento do navegador' },
+  { id: 'third-party', label: 'Serviços de terceiros' },
+  { id: 'no-tracking', label: 'Sem anúncios e rastreamento' },
+  { id: 'choices', label: 'Suas opções' },
+  { id: 'contact', label: 'Contato e alterações' },
 ];
 
 const Cookies = () => {
   useSeo({
-    title: 'Cookie Policy | KR animes',
+    title: 'Política de cookies | KR Animes',
     description:
       'What KR animes stores in your browser: one cookie for player preferences, local storage for your library and settings, no advertising or tracking cookies, and how to clear it.',
     canonicalPath: '/cookies',
-    jsonLd: breadcrumbLd('Cookie Policy', '/cookies'),
+    jsonLd: breadcrumbLd('Política de cookies', '/cookies'),
   });
 
   return (
     <LegalPage
-      title='Cookie Policy'
-      eyebrow='Cookies & browser storage'
+      title='Política de cookies'
+      eyebrow='Cookies e armazenamento do navegador'
       revision='December 13, 2026'
       intro='This page lists what KR animes itself stores in your browser, why it is there, and how long it stays. In short: KR animes sets a single cookie, it only remembers your player settings, and nothing on the site advertises to you or follows you around the web.'
       sections={sections}
@@ -33,23 +33,23 @@ const Cookies = () => {
       <h2 id='summary'>1. At a glance</h2>
       <ul>
         <li>
-          <strong>One cookie, and it is necessary.</strong> KR animes’s own code
+          <strong>Um único cookie, e ele é necessário.</strong> KR animes’s own code
           sets a single cookie. It remembers player settings such as volume and
           playback speed.
         </li>
         <li>
-          <strong>The rest is browser storage, not cookies.</strong> Bookmarks,
+          <strong>O restante fica no armazenamento do navegador, não em cookies.</strong> Bookmarks,
           watch history, episode progress, ratings and preferences are kept in
           your browser’s local storage. They stay on your device unless you sign
           in and sync.
         </li>
         <li>
-          <strong>No ads and no tracking.</strong> KR animes does not use
+          <strong>Sem anúncios e sem rastreamento.</strong> KR animes does not use
           advertising cookies, analytics cookies, cross-site trackers or
           fingerprinting.
         </li>
         <li>
-          <strong>So there is no consent banner.</strong> Everything KR animes
+          <strong>Por isso, não há aviso de consentimento.</strong> Everything KR animes
           itself stores is needed for a feature you are using. There is nothing
           optional to opt out of.
         </li>
