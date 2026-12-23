@@ -66,7 +66,7 @@ const SideMenu = ({ isOpen, onClose }: SideMenuProps) => {
           aria-hidden="true"
         />
       )}
-      <div className={`sideMenu ${isOpen ? 'open' : ''}`} role="dialog" aria-label="Side Menu">
+      <div className={`sideMenu ${isOpen ? 'open' : ''}`} role="dialog" aria-label="Menu lateral">
         <div className="sideMenuHeader">
           <Link to="/" className="sideMenuLogo" onClick={onClose} title="KR animes">
             <img src={BRAND_LOGO} alt="KR animes" />
@@ -74,7 +74,7 @@ const SideMenu = ({ isOpen, onClose }: SideMenuProps) => {
           <button
             className="sideMenuClose"
             onClick={onClose}
-            aria-label="Close Menu"
+            aria-label="Fechar menu"
             tabIndex={-1}
           >
             <FiX />
@@ -131,7 +131,7 @@ const SideMenu = ({ isOpen, onClose }: SideMenuProps) => {
               to="/profile"
               className="profileLink"
               onClick={onClose}
-              aria-label="Profile"
+              aria-label="Perfil"
             >
               {supabaseAvatar ? (
                 <img
@@ -163,7 +163,7 @@ const SideMenu = ({ isOpen, onClose }: SideMenuProps) => {
                     : userData?.name || 'Perfil'}
                 </span>
                 {supabaseUser && (
-                  <span className="profileMeta">Signed in to KR animes</span>
+                  <span className="profileMeta">Conectado ao KR Animes</span>
                 )}
               </div>
             </Link>
@@ -171,8 +171,8 @@ const SideMenu = ({ isOpen, onClose }: SideMenuProps) => {
               to="/profile/settings"
               className="settingsBtn"
               onClick={onClose}
-              aria-label="Settings"
-              title="Settings"
+              aria-label="Configurações"
+              title="Configurações"
             >
               <FiSettings />
             </Link>
