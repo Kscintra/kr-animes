@@ -645,14 +645,14 @@ const THEME_CARDS: {
   icon: React.ReactNode;
   label: string;
 }[] = [
-  { mode: 'dark', icon: <FaMoon />, label: 'Dark' },
+  { mode: 'dark', icon: <FaMoon />, label: 'Escuro' },
   { mode: 'anilist', icon: <FaLeaf />, label: 'AniList' },
   { mode: 'catppuccin', icon: <FaCat />, label: 'Catppuccin' },
 ];
 
 const YES_NO: Option[] = [
-  { value: 'Disabled', label: 'No' },
-  { value: 'Enabled', label: 'Yes' },
+  { value: 'Disabled', label: 'Não' },
+  { value: 'Enabled', label: 'Sim' },
 ];
 
 const DISPLAY_LANGUAGE_ROWS: RowConfig[] = [
@@ -663,13 +663,13 @@ const DISPLAY_LANGUAGE_ROWS: RowConfig[] = [
     options: [
       {
         value: 'English (Attack on Titan)',
-        label: 'English (Attack on Titan)',
+        label: 'Inglês (Attack on Titan)',
       },
       {
         value: 'Romaji (Shingeki no Kyojin)',
-        label: 'Romaji (Shingeki no Kyojin)',
+        label: 'Romanização (Shingeki no Kyojin)',
       },
-      { value: 'Native (進撃の巨人)', label: 'Native (進撃の巨人)' },
+      { value: 'Native (進撃の巨人)', label: 'Original (進撃の巨人)' },
     ],
   },
   {
@@ -677,10 +677,10 @@ const DISPLAY_LANGUAGE_ROWS: RowConfig[] = [
     label: 'Idioma dos nomes dos personagens',
     description: 'Escolha o formato de idioma dos nomes dos personagens.',
     options: [
-      { value: 'Romaji (Zoldyck Killua)', label: 'Romaji (Zoldyck Killua)' },
+      { value: 'Romaji (Zoldyck Killua)', label: 'Romanização (Zoldyck Killua)' },
       {
         value: 'Native (キルア=ゾルディック)',
-        label: 'Native (キルア=ゾルディック)',
+        label: 'Original (キルア=ゾルディック)',
       },
     ],
   },
@@ -844,8 +844,8 @@ export const Settings: React.FC = () => {
   // Settings is account-only state: never a search result, and never left
   // holding the previous page's canonical after a client-side navigation.
   useSeo({
-    title: 'Settings — KR animes',
-    description: 'Player, subtitle, theme and account settings for Aniraku.',
+    title: 'Configurações — KR Animes',
+    description: 'Configurações do reprodutor, legendas, tema e conta do KR Animes.',
     canonicalPath: '/settings',
     noindex: true,
   });
@@ -1481,7 +1481,7 @@ export const Settings: React.FC = () => {
       setDeleteErr(
         error instanceof Error && error.message
           ? error.message
-          : 'We could not delete your account. Please try again.',
+          : 'Não foi possível excluir sua conta. Tente novamente.',
       );
       setDeleting(false);
     }
@@ -1509,7 +1509,7 @@ export const Settings: React.FC = () => {
             )
           }
         >
-          {row.options?.[0]?.label ?? 'Open'}
+          {row.options?.[0]?.label ?? 'Abrir'}
         </StyledButton>
       ) : (
         <ThemedSelect
@@ -1529,28 +1529,28 @@ export const Settings: React.FC = () => {
       <Row>
         <RowLabel>
           <RowTitle>
-            {nsfwEnabled ? 'NSFW content shown' : 'NSFW content hidden'}
+            {nsfwEnabled ? 'Conteúdo adulto ativado' : 'Conteúdo adulto oculto'}
           </RowTitle>
           <RowDescription>
-            Show adult-rated titles in browsing, search and recommendations.
+            Mostrar títulos com classificação adulta na navegação, busca e recomendações.
           </RowDescription>
           <RowDescription>
-            When disabled, adult titles are filtered from lists and their pages
-            show a block screen. You can change this at any time.
+            Quando desativado, títulos adultos são ocultados das listas e suas páginas
+            exibem um aviso de bloqueio. Você pode alterar isso quando quiser.
           </RowDescription>
         </RowLabel>
         <ThemedSelect
           value={nsfwEnabled ? 'Enabled' : 'Disabled'}
           disabled={nsfwSaving}
           onChange={(value) => handleNsfwToggle(value === 'Enabled')}
-          ariaLabel='NSFW content'
+          ariaLabel='Conteúdo adulto'
           options={YES_NO}
         />
       </Row>
       {nsfwSaving && (
         <Row>
           <RowLabel>
-            <RowDescription>Saving to your account…</RowDescription>
+            <RowDescription>Salvando na sua conta…</RowDescription>
           </RowLabel>
         </Row>
       )}
@@ -1563,9 +1563,9 @@ export const Settings: React.FC = () => {
       <Row>
         <RowLabel>
           <RowDescription>
-            Keep KR animes in step with your MyAnimeList and AniList libraries.
-            When you finish an episode here, your progress is pushed to every
-            connected service automatically.
+            Mantenha o KR Animes sincronizado com suas bibliotecas do MyAnimeList e AniList.
+            Ao terminar um episódio aqui, seu progresso será enviado automaticamente
+            para todos os serviços conectados.
           </RowDescription>
         </RowLabel>
       </Row>
@@ -1573,11 +1573,11 @@ export const Settings: React.FC = () => {
         <Row>
           <RowLabel>
             <RowTitle>
-              <FaLock size={12} aria-hidden='true' /> Sync needs an account
+              <FaLock size={12} aria-hidden='true' /> A sincronização exige uma conta
             </RowTitle>
             <RowDescription>
-              Log in to connect your library and push watch progress
-              automatically.
+              Entre na sua conta para conectar sua biblioteca e sincronizar
+              seu progresso automaticamente.
             </RowDescription>
           </RowLabel>
           <StyledButton onClick={() => navigate('/login')}>Entrar</StyledButton>
@@ -1622,14 +1622,14 @@ export const Settings: React.FC = () => {
                     onClick={() => handleDisconnect(provider)}
                   >
                     <FaUnlink size={11} aria-hidden='true' />{' '}
-                    {busy ? 'Desconectando…' : 'Disconnect'}
+                    {busy ? 'Desconectando…' : 'Desconectar'}
                   </StyledButton>
                 ) : (
                   <StyledButton
                     disabled={busy}
                     onClick={() => handleConnect(provider)}
                   >
-                    <FaLink size={11} aria-hidden='true' /> Connect
+                    <FaLink size={11} aria-hidden='true' /> Conectar
                   </StyledButton>
                 )}
               </Row>
@@ -1639,19 +1639,19 @@ export const Settings: React.FC = () => {
             <RowLabel>
               <RowTitle>
                 {connectedProviders.length
-                  ? `${connectedProviders.length} service${connectedProviders.length > 1 ? 's' : ''} connected`
+                  ? `${connectedProviders.length} serviço(s) conectado(s)`
                   : 'Nenhum serviço conectado'}
               </RowTitle>
               <RowDescription>
                 {syncCheckedAt
-                  ? `Checked ${new Date(syncCheckedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`
+                  ? `Verificado às ${new Date(syncCheckedAt).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}`
                   : 'Verificando status…'}
               </RowDescription>
             </RowLabel>
             <StyledButton
               onClick={() => setSyncVersion((version) => version + 1)}
             >
-              <FaSync size={11} aria-hidden='true' /> Refresh
+              <FaSync size={11} aria-hidden='true' /> Atualizar
             </StyledButton>
           </Row>
         </>
@@ -1659,9 +1659,9 @@ export const Settings: React.FC = () => {
       <Row>
         <RowLabel>
           <RowDescription>
-            Connecting opens {PROVIDER_LABELS.mal} / {PROVIDER_LABELS.anilist}{' '}
-            and asks only for permission to update your library list — no
-            password is ever shared with Aniraku.
+            Ao conectar, você será direcionado ao {PROVIDER_LABELS.mal} / {PROVIDER_LABELS.anilist}{' '}
+            para autorizar apenas a atualização da sua lista. Sua senha nunca
+            será compartilhada com o KR Animes.
           </RowDescription>
         </RowLabel>
       </Row>
@@ -1682,7 +1682,7 @@ export const Settings: React.FC = () => {
                 session
               </RowTitle>
               <RowDescription>
-                Log in to see your email, verification status and member date.
+                Entre para ver seu e-mail, o status de verificação e a data de cadastro.
               </RowDescription>
             </RowLabel>
             <StyledButton onClick={() => navigate('/login')}>
@@ -1700,7 +1700,7 @@ export const Settings: React.FC = () => {
           <RowLabel>
             <RowTitle>E-mail</RowTitle>
             <RowDescription>
-              {user.email || 'No email on this account'}
+              {user.email || 'Nenhum e-mail nesta conta'}
             </RowDescription>
           </RowLabel>
           <Badge $ok={emailVerified}>
@@ -1798,8 +1798,8 @@ export const Settings: React.FC = () => {
         <RowLabel>
           <RowDescription>
             {user
-              ? 'Clearing removes this data from your account everywhere you are signed in.'
-              : 'Clearing removes this data from this device only. Log in to manage account-wide data.'}
+              ? 'A limpeza remove esses dados da sua conta em todos os dispositivos conectados.'
+              : 'A limpeza remove esses dados apenas deste dispositivo. Entre na conta para gerenciar todos os seus dados.'}
           </RowDescription>
         </RowLabel>
       </Row>
@@ -1860,18 +1860,16 @@ export const Settings: React.FC = () => {
       <Row>
         <RowLabel>
           <RowDescription>
-            Clearing takes effect immediately. An inline Undo appears below for{' '}
-            {UNDO_WINDOW_MS / 1000} seconds afterwards; after that the removal
-            is final.
+            A limpeza acontece imediatamente. Você poderá desfazer a ação abaixo por
+            {UNDO_WINDOW_MS / 1000} segundos. Depois desse prazo, a remoção será definitiva.
           </RowDescription>
         </RowLabel>
       </Row>
       {undo && (
         <UndoBar role='status' aria-live='polite'>
           <UndoText>
-            {undo.kind === 'bookmarks' ? 'Bookmarks' : 'Watch history'} cleared
-            — {undo.count} item{undo.count === 1 ? '' : 's'} removed. Changed
-            your mind?
+            {undo.kind === 'bookmarks' ? 'Favoritos' : 'Histórico de reprodução'} limpo
+            — {undo.count} item(ns) removido(s). Mudou de ideia?
           </UndoText>
           <StyledButton onClick={() => void handleUndo()}>
             Desfazer — restaurar {undo.count} item{undo.count === 1 ? '' : 's'}
@@ -1891,10 +1889,9 @@ export const Settings: React.FC = () => {
           <RowLabel>
             <RowTitle>Sair de todos os dispositivos</RowTitle>
             <RowDescription>
-              Ends this account&apos;s sessions on every device and browser —
-              phones, tablets, computers — not just this one. You stay signed
-              in on this device only until you click; then you&apos;ll sign in
-              again everywhere.
+              Encerra as sessões desta conta em todos os dispositivos e navegadores —
+              celulares, tablets e computadores. Ao confirmar, você também
+              sairá deste dispositivo e precisará entrar novamente.
             </RowDescription>
           </RowLabel>
           {!signOutEverywhereArmed ? (
