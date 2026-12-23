@@ -256,7 +256,7 @@ const Note = styled.p`
 const NotFound = () => {
   // User-specific / transient route — keep crawlers out so the index
   // stays free of per-account duplicates.
-  useSeo({ title: 'Page Not Found — KR animes', noindex: true });
+  useSeo({ title: 'Página não encontrada — KR Animes', noindex: true });
   const location = useLocation();
 
   useEffect(() => {
@@ -282,13 +282,13 @@ const NotFound = () => {
           <Status>
             <FaCompass size={12} /> Route unavailable
           </Status>
-          <Code aria-label='Error code 404'>404</Code>
-          <Title>Page not found.</Title>
+          <Code aria-label='Código de erro 404'>404</Code>
+          <Title>Página não encontrada.</Title>
           <Text>
             This story is off the map — the page you requested is not part of
             Aniraku. Return home or keep exploring the catalog.
           </Text>
-          <Path aria-label='Unavailable route'>
+          <Path aria-label='Endereço indisponível'>
             <FaSearch size={11} /> {location.pathname || '/'}
           </Path>
           <Actions>
