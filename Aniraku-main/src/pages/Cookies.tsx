@@ -27,10 +27,10 @@ const Cookies = () => {
       title='Política de cookies'
       eyebrow='Cookies e armazenamento do navegador'
       revision='December 13, 2026'
-      intro='This page lists what KR animes itself stores in your browser, why it is there, and how long it stays. In short: KR animes sets a single cookie, it only remembers your player settings, and nothing on the site advertises to you or follows you around the web.'
+      intro='Esta página explica o que o KR Animes armazena no seu navegador, por que esses dados são necessários e por quanto tempo permanecem. Em resumo: usamos apenas um cookie para lembrar as configurações do reprodutor e não exibimos anúncios nem rastreamos sua navegação.'
       sections={sections}
     >
-      <h2 id='summary'>1. At a glance</h2>
+      <h2 id='summary'>1. Resumo</h2>
       <ul>
         <li>
           <strong>Um único cookie, e ele é necessário.</strong> KR animes’s own code
@@ -60,7 +60,7 @@ const Cookies = () => {
         </li>
       </ul>
 
-      <h2 id='cookie'>2. The cookie KR animes sets</h2>
+      <h2 id='cookie'>2. O cookie utilizado pelo KR Animes</h2>
       <ul>
         <li>
           <strong>Name:</strong> <code>aniraku-player-preferences-v1</code>
@@ -89,7 +89,7 @@ const Cookies = () => {
         about a title set no cookie at all.
       </p>
 
-      <h2 id='storage'>3. Browser storage</h2>
+      <h2 id='storage'>3. Armazenamento do navegador</h2>
       <p>
         Local storage, session storage and the browser’s cache hold more than
         any cookie could, and are never sent with requests the way cookies are.
@@ -125,7 +125,7 @@ const Cookies = () => {
         Clearing site data removes all of it at once.
       </p>
 
-      <h2 id='third-party'>4. Third-party services</h2>
+      <h2 id='third-party'>4. Serviços de terceiros</h2>
       <p>
         KR animes does not set third-party cookies itself. The services below are
         contacted by your browser or device, and each applies its own privacy
@@ -165,7 +165,7 @@ const Cookies = () => {
         </li>
       </ul>
 
-      <h2 id='no-tracking'>5. No ads, no tracking</h2>
+      <h2 id='no-tracking'>5. Sem anúncios e rastreamento</h2>
       <p>
         As of this revision, the site’s own code loads no advertising scripts,
         no analytics scripts and no trackers. KR animes does not sell data, build
@@ -178,7 +178,7 @@ const Cookies = () => {
         necessary is loaded.
       </p>
 
-      <h2 id='choices'>6. Your choices</h2>
+      <h2 id='choices'>6. Suas opções</h2>
       <p>
         Your browser can show, block and delete cookies and site data for{' '}
         KR animes at any time, and private or incognito windows
@@ -201,7 +201,7 @@ const Cookies = () => {
         </li>
       </ul>
 
-      <h2 id='contact'>7. Changes</h2>
+      <h2 id='contact'>7. Alterações</h2>
       <p>
         The wider picture, including account data and retention, is in the{' '}
         <Link to='/privacy'>Privacy Policy</Link>.
