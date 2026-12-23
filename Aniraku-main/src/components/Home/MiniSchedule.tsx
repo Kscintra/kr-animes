@@ -354,15 +354,15 @@ export const MiniSchedule: React.FC = () => {
   const visible = dayEntries.slice(0, MAX_ROWS);
 
   return (
-    <Section aria-label='Airing schedule'>
+    <Section aria-label='Programação de lançamentos'>
       <TitleBlock>
-        <HeaderLink to='/schedule' aria-label='Airing schedule — open the full calendar'>
+        <HeaderLink to='/schedule' aria-label='Programação de lançamentos — abrir calendário completo'>
           <IoIosArrowForward aria-hidden='true' />
           Airing Schedule
         </HeaderLink>
       </TitleBlock>
       <DayScroll>
-        <DayWrapper role='tablist' aria-label='Schedule day'>
+        <DayWrapper role='tablist' aria-label='Dia da programação'>
           {weekDays.map((d) => {
             const active = sameDay(d.getTime() / 1000, selectedDay);
             const label = DAY_NAMES[d.getDay()];
@@ -403,7 +403,7 @@ export const MiniSchedule: React.FC = () => {
           key={selectedDay.toDateString()}
         >
           {dayEntries.length === 0 ? (
-            <Empty>No anime airing on this day.</Empty>
+            <Empty>Nenhum anime será lançado neste dia.</Empty>
           ) : (
             <>
               {visible.map((e, i) => {
@@ -452,7 +452,7 @@ export const MiniSchedule: React.FC = () => {
                 );
               })}
               {dayEntries.length > MAX_ROWS && (
-                <ViewMore to='/schedule'>View More</ViewMore>
+                <ViewMore to='/schedule'>Ver mais</ViewMore>
               )}
             </>
           )}
