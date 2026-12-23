@@ -494,6 +494,74 @@ export function getDefaultSubtitleTrack(tracks: SubtitleTrack[]): SubtitleTrack 
   );
 }
 
+// Best-effort live subtitle translation. The provider track stays mounted;
+// only visible cue text changes, so timing and video playback are preserved.
+// The public Google Translate web endpoint may be rate-limited or unavailable.
+const translatedSubtitleCache = new Map<string, Promise<string>>();
+
+async function translateSubtitleLineToPtBr(value: string): Promise<string> {
+  const text = String(value || '').trim();
+  if (!text) return text;
+  let pending = translatedSubtitleCache.get(text);
+  if (!pending) {
+    const url = 'https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=pt&dt=t&q=' + encodeURIComponent(text);
+    pending = fetch(url)
+      .then(async (response) => {
+        if (!response.ok) throw new Error('Subtitle translation unavailable');
+        const data = await response.json();
+        const translated = Array.isArray(data?.[0])
+          ? data[0].map((part: any) => String(part?.[0] || '')).join('')
+          : '';
+        if (!translated.trim()) throw new Error('Empty subtitle translation');
+        return translated;
+      })
+      .catch((error) => {
+        translatedSubtitleCache.delete(text);
+        throw error;
+      });
+    translatedSubtitleCache.set(text, pending);
+    if (translatedSubtitleCache.size > 1200) {
+      const oldest = translatedSubtitleCache.keys().next().value;
+      if (oldest) translatedSubtitleCache.delete(oldest);
+    }
+  }
+  return pending;
+}
+
+function translateVisibleSubtitleLinesToPtBr(art: any, flags: Record<string, any>): void {
+  const activeUrl = flags._anirakuActiveSubtitleUrl;
+  const tracks = Array.isArray(flags._anirakuSubtitles) ? flags._anirakuSubtitles : [];
+  const activeTrack = tracks.find((track: any) => track.url === activeUrl);
+  if (!activeTrack) return;
+  const language = String(activeTrack.lang || '').toLowerCase();
+  const label = String(activeTrack.label || '').toLowerCase();
+  if (/^(pt|pt-br|pt_br|por|pob|ptb)(?:[-_].*)?$/.test(language) || /portugu[eê]s|brazilian|portuguese.*br/.test(label)) return;
+
+  const container = art?.template?.$subtitle as HTMLElement | undefined;
+  if (!container) return;
+  container.querySelectorAll<HTMLElement>('.art-subtitle-line').forEach((line) => {
+    const visibleText = (line.textContent || '').trim();
+    if (!visibleText) return;
+    const previousOriginal = line.dataset.krOriginalSubtitle;
+    const previousTranslation = line.dataset.krTranslatedSubtitle;
+    const original = previousOriginal && visibleText === previousTranslation
+      ? previousOriginal
+      : visibleText;
+    if (original !== previousOriginal) {
+      line.dataset.krOriginalSubtitle = original;
+      delete line.dataset.krTranslatedSubtitle;
+    }
+    if (line.dataset.krTranslatedSubtitle === original) return;
+    void translateSubtitleLineToPtBr(original).then((translated) => {
+      if (!line.isConnected || line.dataset.krOriginalSubtitle !== original) return;
+      line.textContent = translated;
+      line.dataset.krTranslatedSubtitle = original;
+    }).catch(() => {
+      // Keep the original caption if the translation service is unavailable.
+    });
+  });
+}
+
 /**
  * The CSS for the live player. A set scaled to the device is first fitted to
  * the player's current height and published on its root, which is why the
@@ -4387,6 +4455,8 @@ export function Player({
           return;
         }
         applySubtitleStyle(art, subtitlePreferencesRef.current);
+        // Translate visible cues when the provider has no Portuguese track.
+        translateVisibleSubtitleLinesToPtBr(art, artFlags);
       });
       // Captions scaled to the device are sized for the player from the very
       // first cue, and follow it through fullscreen and relayouts.
