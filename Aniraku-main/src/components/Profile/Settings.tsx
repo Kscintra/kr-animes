@@ -271,15 +271,15 @@ const THEME_CARDS: {
   icon: React.ReactNode;
   label: string;
 }[] = [
-  { mode: 'dark', icon: <FaMoon />, label: 'Dark' },
+  { mode: 'dark', icon: <FaMoon />, label: 'Escuro' },
   { mode: 'anilist', icon: <FaLeaf />, label: 'AniList' },
   { mode: 'catppuccin', icon: <FaCat />, label: 'Catppuccin' },
 ];
 
 // Yes/No toggle labels with Enabled/Disabled values
 const YES_NO: Option[] = [
-  { value: 'Disabled', label: 'No' },
-  { value: 'Enabled', label: 'Yes' },
+  { value: 'Disabled', label: 'Não' },
+  { value: 'Enabled', label: 'Sim' },
 ];
 
 // Labels and descriptions for the settings modal
@@ -289,26 +289,26 @@ const YES_NO: Option[] = [
 const DISPLAY_LANGUAGE_ROWS: RowConfig[] = [
   {
     key: 'titleLanguage',
-    label: 'Title Language',
-    description: 'Choose the language format for titles.',
+    label: 'Idioma dos títulos',
+    description: 'Escolha o formato de idioma dos títulos.',
     options: [
-      { value: 'English (Attack on Titan)', label: 'English (Attack on Titan)' },
+      { value: 'English (Attack on Titan)', label: 'Inglês (Attack on Titan)' },
       {
         value: 'Romaji (Shingeki no Kyojin)',
-        label: 'Romaji (Shingeki no Kyojin)',
+        label: 'Romanização (Shingeki no Kyojin)',
       },
-      { value: 'Native (進撃の巨人)', label: 'Native (進撃の巨人)' },
+      { value: 'Native (進撃の巨人)', label: 'Original (進撃の巨人)' },
     ],
   },
   {
     key: 'characterNameLanguage',
-    label: 'Character Name Language',
-    description: 'Select the language format for character names.',
+    label: 'Idioma dos nomes dos personagens',
+    description: 'Escolha o idioma dos nomes dos personagens.',
     options: [
-      { value: 'Romaji (Zoldyck Killua)', label: 'Romaji (Zoldyck Killua)' },
+      { value: 'Romaji (Zoldyck Killua)', label: 'Romanização (Zoldyck Killua)' },
       {
         value: 'Native (キルア=ゾルディック)',
-        label: 'Native (キルア=ゾルディック)',
+        label: 'Original (キルア=ゾルディック)',
       },
     ],
   },
@@ -317,30 +317,30 @@ const DISPLAY_LANGUAGE_ROWS: RowConfig[] = [
 const MEDIA_ROWS: RowConfig[] = [
   {
     key: 'defaultLanguage',
-    label: 'Default Language',
-    description: 'Set the default language for media playback.',
+    label: 'Idioma padrão',
+    description: 'Defina o idioma padrão da reprodução.',
     options: [
-      { value: 'sub', label: 'Subtitles' },
-      { value: 'dub', label: 'Dubbing' },
+      { value: 'sub', label: 'Legendado' },
+      { value: 'dub', label: 'Dublado' },
     ],
   },
   {
     key: 'autoskipIntroOutro',
-    label: 'Auto Skip Intro/Outro',
-    description: 'Automatically skip intros and outros.',
+    label: 'Pular abertura e encerramento automaticamente',
+    description: 'Pular aberturas e encerramentos automaticamente.',
     options: YES_NO,
   },
   {
     key: 'autoPlay',
-    label: 'Auto Play',
-    description: 'Enable auto play for media.',
+    label: 'Reprodução automática',
+    description: 'Ativar a reprodução automática.',
     options: YES_NO,
   },
   {
     key: 'autoNext',
-    label: 'Auto Next Episode',
+    label: 'Próximo episódio automático',
     description:
-      'Automatically advance to the next episode when the current one ends.',
+      'Avançar automaticamente para o próximo episódio quando o atual terminar.',
     options: YES_NO,
   },
 ];
@@ -348,10 +348,10 @@ const MEDIA_ROWS: RowConfig[] = [
 const OTHER_ROWS: RowConfig[] = [
   {
     key: 'openKeyboardShortcuts',
-    label: 'Keyboard Shortcuts',
-    description: 'Configure keyboard shortcuts for the application.',
+    label: 'Atalhos do teclado',
+    description: 'Configure os atalhos de teclado do aplicativo.',
     action: 'shortcuts',
-    options: [{ value: 'Open', label: 'Open' }],
+    options: [{ value: 'Open', label: 'Abrir' }],
   },
 ];
 
@@ -505,7 +505,7 @@ export const Settings: React.FC = () => {
     setNsfwSaving(true);
     try {
       await updateNsfw(next);
-      showToast(next ? 'NSFW content enabled' : 'NSFW content hidden', {
+      showToast(next ? 'NSFW content enabled' : 'Conteúdo adulto oculto', {
         type: 'success',
       });
     } catch (err) {
@@ -653,14 +653,14 @@ export const Settings: React.FC = () => {
         <Goback onClick={handleGoback}>
           <IoArrowBack />
         </Goback>
-        Settings
+        Configurações
       </Title>
       <PreferencesTable>
-        <SectionTitle>Appearance</SectionTitle>
+        <SectionTitle>Aparência</SectionTitle>
         <Row>
           <RowLabel>
-            <RowTitle>Theme</RowTitle>
-            <RowDescription>Choose your preferred color scheme.</RowDescription>
+            <RowTitle>Tema</RowTitle>
+            <RowDescription>Escolha seu esquema de cores preferido.</RowDescription>
           </RowLabel>
         </Row>
         <ThemeGrid>
@@ -679,26 +679,26 @@ export const Settings: React.FC = () => {
       </PreferencesTable>
 
       <PreferencesTable>
-        <SectionTitle>Display Language</SectionTitle>
+        <SectionTitle>Idioma de exibição</SectionTitle>
         {DISPLAY_LANGUAGE_ROWS.map(renderRow)}
       </PreferencesTable>
 
       <PreferencesTable>
-        <SectionTitle>Media Settings</SectionTitle>
+        <SectionTitle>Configurações de reprodução</SectionTitle>
         {MEDIA_ROWS.map(renderRow)}
       </PreferencesTable>
 
       {/* Mission 2 — Content card (Aniraku Settings.jsx:611-634): NSFW toggle
           over user_settings `nsfw_enabled`, default hidden/off */}
       <PreferencesTable>
-        <SectionTitle>Content</SectionTitle>
+        <SectionTitle>Conteúdo</SectionTitle>
         <Row>
           <RowLabel>
             <RowTitle>
-              {nsfwEnabled ? 'NSFW content shown' : 'NSFW content hidden'}
+              {nsfwEnabled ? 'Conteúdo adulto ativado' : 'Conteúdo adulto oculto'}
             </RowTitle>
             <RowDescription>
-              Show adult-rated titles in browsing, search and recommendations.
+              Mostrar títulos com classificação adulta na navegação, busca e recomendações.
             </RowDescription>
             <RowDescription>
               When disabled, adult titles are filtered from lists and their
@@ -709,14 +709,14 @@ export const Settings: React.FC = () => {
             value={nsfwEnabled ? 'Enabled' : 'Disabled'}
             disabled={nsfwSaving}
             onChange={(value) => handleNsfwToggle(value === 'Enabled')}
-            ariaLabel="NSFW content"
+            ariaLabel="Conteúdo adulto"
             options={YES_NO}
           />
         </Row>
         {nsfwSaving && (
           <Row>
             <RowLabel>
-              <RowDescription>Saving to your account…</RowDescription>
+              <RowDescription>Salvando na sua conta…</RowDescription>
             </RowLabel>
           </Row>
         )}
@@ -724,13 +724,13 @@ export const Settings: React.FC = () => {
 
       {/* Mission 2 — Library Sync card (Aniraku Settings.jsx:636-731):
           connect/disconnect/status/refresh over /api/v1/sync*; guests get the
-          login pointer instead of dead Connect buttons */}
+          login pointer instead of dead Conectar buttons */}
       <PreferencesTable>
-        <SectionTitle>Library Sync</SectionTitle>
+        <SectionTitle>Sincronização da biblioteca</SectionTitle>
         <Row>
           <RowLabel>
             <RowDescription>
-              Keep KR animes in step with your MyAnimeList and AniList libraries.
+              Mantenha o KR Animes sincronizado com suas listas do MyAnimeList e AniList.
               When you finish an episode here, your progress is pushed to every
               connected service automatically.
             </RowDescription>
@@ -740,7 +740,7 @@ export const Settings: React.FC = () => {
           <Row>
             <RowLabel>
               <RowTitle>
-                <FaLock size={12} aria-hidden="true" /> Sync needs an account
+                <FaLock size={12} aria-hidden="true" /> A sincronização exige uma conta
               </RowTitle>
               <RowDescription>
                 Log in to connect your library and push watch progress
@@ -748,7 +748,7 @@ export const Settings: React.FC = () => {
               </RowDescription>
             </RowLabel>
             <StyledButton onClick={() => navigate('/login')}>
-              Log in
+              Entrar
             </StyledButton>
           </Row>
         ) : (
@@ -770,11 +770,11 @@ export const Settings: React.FC = () => {
                       <ProviderIcon provider={provider} size={16} />
                       <span>{PROVIDER_LABELS[provider]}</span>
                       <Badge $ok={connected}>
-                        {connected ? 'Connected' : 'Off'}
+                        {connected ? 'Conectado' : 'Desconectado'}
                       </Badge>
                     </RowTitle>
                     {connected && username && (
-                      <RowDescription>Syncing as {username}</RowDescription>
+                      <RowDescription>Sincronizando como {username}</RowDescription>
                     )}
                     {connected && (
                       <RowDescription>{tokenHealth(expiresAt)}</RowDescription>
@@ -791,14 +791,14 @@ export const Settings: React.FC = () => {
                       onClick={() => handleDisconnect(provider)}
                     >
                       <FaUnlink size={11} aria-hidden="true" />{' '}
-                      {busy ? 'Disconnecting…' : 'Disconnect'}
+                      {busy ? 'Desconectando…' : 'Desconectar'}
                     </StyledButton>
                   ) : (
                     <StyledButton
                       disabled={busy}
                       onClick={() => handleConnect(provider)}
                     >
-                      <FaLink size={11} aria-hidden="true" /> Connect
+                      <FaLink size={11} aria-hidden="true" /> Conectar
                     </StyledButton>
                   )}
                 </Row>
@@ -809,12 +809,12 @@ export const Settings: React.FC = () => {
                 <RowTitle>
                   {connectedProviders.length
                     ? `${connectedProviders.length} service${connectedProviders.length > 1 ? 's' : ''} connected`
-                    : 'No services connected yet'}
+                    : 'Nenhum serviço conectado'}
                 </RowTitle>
                 <RowDescription>
                   {syncCheckedAt
                     ? `Checked ${new Date(syncCheckedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`
-                    : 'Checking status…'}
+                    : 'Verificando status…'}
                 </RowDescription>
               </RowLabel>
               <StyledButton onClick={() => setSyncVersion((v) => v + 1)}>
@@ -826,7 +826,7 @@ export const Settings: React.FC = () => {
         <Row>
           <RowLabel>
             <RowDescription>
-              Connecting opens {PROVIDER_LABELS.mal} /{' '}
+              Conectaring opens {PROVIDER_LABELS.mal} /{' '}
               {PROVIDER_LABELS.anilist} and asks only for permission to update
               your library list — no password is ever shared with KR animes.
             </RowDescription>
@@ -839,17 +839,17 @@ export const Settings: React.FC = () => {
           session carries an email */}
       {canChangePassword && (
         <PreferencesTable>
-          <SectionTitle>Account</SectionTitle>
+          <SectionTitle>Conta</SectionTitle>
           <Row>
             <RowLabel>
-              <RowTitle>Password</RowTitle>
+              <RowTitle>Senha</RowTitle>
               <RowDescription>
-                Update the password you use to sign in.
+                Atualize a senha usada para entrar na sua conta.
               </RowDescription>
             </RowLabel>
             <StyledButton onClick={() => setPwOpen((open) => !open)}>
               <FaKey size={11} aria-hidden="true" />{' '}
-              {pwOpen ? 'Cancel' : 'Change'}
+              {pwOpen ? 'Cancelar' : 'Alterar'}
             </StyledButton>
           </Row>
           {pwOpen && (
@@ -863,16 +863,16 @@ export const Settings: React.FC = () => {
             >
               <StyledInput
                 type="password"
-                aria-label="New password"
-                placeholder="New password"
+                aria-label="Nova senha"
+                placeholder="Nova senha"
                 value={pw}
                 onChange={(event) => setPw(event.target.value)}
                 autoComplete="new-password"
               />
               <StyledInput
                 type="password"
-                aria-label="Confirm new password"
-                placeholder="Confirm new password"
+                aria-label="Confirme a nova senha"
+                placeholder="Confirme a nova senha"
                 value={pw2}
                 onChange={(event) => setPw2(event.target.value)}
                 autoComplete="new-password"
@@ -885,7 +885,7 @@ export const Settings: React.FC = () => {
               <div>
                 <StyledButton disabled={pwBusy} onClick={handlePassword}>
                   <FaCheck size={11} aria-hidden="true" />{' '}
-                  {pwBusy ? 'Saving…' : 'Update Password'}
+                  {pwBusy ? 'Salvando…' : 'Atualizar senha'}
                 </StyledButton>
               </div>
             </div>
@@ -894,7 +894,7 @@ export const Settings: React.FC = () => {
       )}
 
       <PreferencesTable>
-        <SectionTitle>Other Settings</SectionTitle>
+        <SectionTitle>Outras configurações</SectionTitle>
         {OTHER_ROWS.map(renderRow)}
         <Row>
           <RowLabel>
