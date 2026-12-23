@@ -202,7 +202,7 @@ export const GenreRail: React.FC = () => {
         $side='left'
         $visible={canLeft}
         onClick={() => scroll('left')}
-        aria-label='Scroll genres left'
+        aria-label='Rolar gêneros para a esquerda'
       >
         <TbCircleChevronLeft />
       </ScrollButton>
@@ -211,7 +211,7 @@ export const GenreRail: React.FC = () => {
         style={{ ['--genre-mask' as string]: mask } as React.CSSProperties}
         onScroll={update}
         role='region'
-        aria-label='Scrollable genres list'
+        aria-label='Lista de gêneros'
       >
         <InnerContainer>
           <Rail role='list'>
@@ -237,7 +237,7 @@ export const GenreRail: React.FC = () => {
         $side='right'
         $visible={canRight}
         onClick={() => scroll('right')}
-        aria-label='Scroll genres right'
+        aria-label='Rolar gêneros para a direita'
       >
         <FaChevronRight />
       </ScrollButton>
