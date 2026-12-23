@@ -715,7 +715,7 @@ class WatchErrorBoundary extends React.Component<
     if (this.state.hasError) {
       return (
         <BoundaryBox>
-          <h2>Playback unavailable</h2>
+          <h2>Reprodução indisponível</h2>
           <BoundaryButtons>
             <BoundaryButton onClick={() => this.setState({ hasError: false })}>
               Retry
@@ -1076,7 +1076,7 @@ const WatchInner: React.FC = () => {
     };
 
     return (
-      <StyledHomeButton onClick={handleClick}>Go back Home</StyledHomeButton>
+      <StyledHomeButton onClick={handleClick}>Voltar ao início</StyledHomeButton>
     );
   };
   // Stable genre key — the effect must not refire on every animeInfo update.
@@ -2238,14 +2238,14 @@ const WatchInner: React.FC = () => {
       <WatchContainer className='nsfw-gate' style={{ padding: '80px 20px' }}>
         <NsfwGateCard>
           <div style={{ fontSize: 48, marginBottom: 16 }}>18+</div>
-          <NsfwTitle>Mature Content</NsfwTitle>
+          <NsfwTitle>Conteúdo adulto</NsfwTitle>
           <NsfwText>
             This anime contains adult content. Enable NSFW content in your
             settings to view it.
           </NsfwText>
           <NsfwActions>
-            <NsfwBtn to='/profile/settings'>Open Settings</NsfwBtn>
-            <NsfwOutline to='/'>Go Back</NsfwOutline>
+            <NsfwBtn to='/profile/settings'>Abrir configurações</NsfwBtn>
+            <NsfwOutline to='/'>Voltar</NsfwOutline>
           </NsfwActions>
         </NsfwGateCard>
       </WatchContainer>
@@ -2366,7 +2366,7 @@ const WatchInner: React.FC = () => {
       </span>
       {epRatingSaving && <RatingSpinner size={12} />}
       {epRatingSaved && (
-        <span style={{ fontSize: 12, color: '#86efac' }}>Saved</span>
+        <span style={{ fontSize: 12, color: '#86efac' }}>Salvo</span>
       )}
     </WatchRatingRow>
   ) : null;
@@ -2515,7 +2515,7 @@ const WatchInner: React.FC = () => {
           then forced srcOverride onto it — the reported restart bug. */}
       {!playerGateOpen ? (
         playerBootTimedOut ? (
-          <section className='watchErrorStage' aria-label='Playback starting slowly'>
+          <section className='watchErrorStage' aria-label='A reprodução está demorando para começar'>
             {selectedBackgroundImage ? (
               <img
                 className='watchErrorArt'
@@ -2525,7 +2525,7 @@ const WatchInner: React.FC = () => {
             ) : null}
             <div className='watchErrorShade' />
             <div className='watchErrorContent'>
-              <p className='watchErrorKicker'>Player</p>
+              <p className='watchErrorKicker'>Reprodutor</p>
               <h1>
                 {animeInfo
                   ? resolveDisplayTitle(animeInfo.title)
@@ -2573,7 +2573,7 @@ const WatchInner: React.FC = () => {
       ) : serversEmptyForEpisode ? (
         // Released episode whose server pools settled empty. Keep the
         // player-sized stage and give the viewer a clear retry.
-        <section className='watchErrorStage' aria-label='Playback unavailable'>
+        <section className='watchErrorStage' aria-label='Reprodução indisponível'>
           {selectedBackgroundImage ? (
             <img className='watchErrorArt' src={selectedBackgroundImage} alt='' />
           ) : null}
@@ -2669,7 +2669,7 @@ const WatchInner: React.FC = () => {
       animeInfo.trailer ? (
         <div style={{ textAlign: 'center' }}>
           <strong>
-            <h2>Time Remaining:</h2>
+            <h2>Tempo restante:</h2>
           </strong>
           {animeInfo &&
           animeInfo.nextAiringEpisode &&
@@ -2678,7 +2678,7 @@ const WatchInner: React.FC = () => {
               <FaBell /> {countdown}
             </p>
           ) : (
-            <p>Unknown</p>
+            <p>Desconhecido</p>
           )}
           {animeInfo.trailer && (
             <IframeTrailer
@@ -2689,7 +2689,7 @@ const WatchInner: React.FC = () => {
           )}
         </div>
       ) : episodesFailed ? (
-        <section className='watchErrorStage' aria-label='Playback unavailable'>
+        <section className='watchErrorStage' aria-label='Reprodução indisponível'>
           <img
             className='watchErrorArt'
             src={
