@@ -381,7 +381,7 @@ const Home = () => {
   }, [activeTab, page, perPage]);
 
   useSeo({
-    title: 'KR animes — Free Anime Streaming | Watch Sub & Dub Online',
+    title: 'KR Animes — Streaming de animes grátis | Assista legendado e dublado',
     description:
       'Watch anime online for free on KR animes. Stream the latest anime episodes in HD with subtitles and dubs. Browse top airing, most popular, and trending anime series and movies.',
     canonicalPath: '/',
@@ -469,7 +469,7 @@ const Home = () => {
 
   return (
     <>
-      <VisuallyHidden>KR animes - Watch Anime Online Free</VisuallyHidden>
+      <VisuallyHidden>KR Animes - Assista animes online</VisuallyHidden>
       {/* One container entrance (same utility Trending/Schedule use) so the
           skeleton→content swap isn't a hard cut on the most-visited page. */}
       <SimpleLayout className='animFadeIn'>
