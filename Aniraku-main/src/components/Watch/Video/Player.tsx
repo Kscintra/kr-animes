@@ -1711,6 +1711,9 @@ export function Player({
     }
     const art = artInstanceRef.current;
     if (art) {
+      const artFlags = art as unknown as Record<string, any>;
+      artFlags._anirakuSubtitleTranslationObserver?.disconnect?.();
+      artFlags._anirakuSubtitleTranslationObserver = null;
       try {
         art.video?.pause?.();
       } catch {
@@ -4463,9 +4466,28 @@ export function Player({
           return;
         }
         applySubtitleStyle(art, subtitlePreferencesRef.current);
-        // Translate visible cues when the provider has no Portuguese track.
         translateVisibleSubtitleLinesToPtBr(art, artFlags);
       });
+
+      // Some ArtPlayer/provider builds update the caption DOM after
+      // subtitleAfterUpdate has fired. Observe the rendered caption layer too,
+      // so every newly inserted English cue gets translated as it appears.
+      const subtitleContainer = art.template.$subtitle as HTMLElement | undefined;
+      if (subtitleContainer && typeof MutationObserver !== 'undefined') {
+        const translationObserver = new MutationObserver(() => {
+          if (artFlags._anirakuSubtitleEnabled === true) {
+            translateVisibleSubtitleLinesToPtBr(art, artFlags);
+          }
+        });
+        translationObserver.observe(subtitleContainer, {
+          childList: true,
+          characterData: true,
+          subtree: true,
+        });
+        artFlags._anirakuSubtitleTranslationObserver = translationObserver;
+        translateVisibleSubtitleLinesToPtBr(art, artFlags);
+      }
+
       // Captions scaled to the device are sized for the player from the very
       // first cue, and follow it through fullscreen and relayouts.
       applySubtitleStyle(art, subtitlePreferencesRef.current);
