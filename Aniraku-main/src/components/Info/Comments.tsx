@@ -347,7 +347,7 @@ const InfoComments: React.FC<InfoCommentsProps> = ({ media, loading = false }) =
         <TitleBar onClick={() => setShowFrame((v) => !v)}>
           <TitleWrapper>
             <div>
-              <Label>The Anime Community</Label>
+              <Label>A comunidade de animes</Label>
               Comments
             </div>
             <ButtonWrapper>
