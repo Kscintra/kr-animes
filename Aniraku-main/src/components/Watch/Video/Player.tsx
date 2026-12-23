@@ -3003,7 +3003,7 @@ export function Player({
       const createScreenshotCapture = async () => {
         const video = artInstanceRef.current?.video;
         if (!video || !video.videoWidth) {
-          showToast('Play the video a moment before capturing a frame', {
+          showToast('Reproduza o vídeo por um momento antes de capturar um quadro', {
             type: 'warning',
           });
           return;
@@ -3137,7 +3137,7 @@ export function Player({
           en: {
             'Show Setting': 'Settings',
             'PIP Mode': 'Miniplayer',
-            Rate: 'Play Speed',
+            Rate: 'Velocidade de reprodução',
           },
         },
         moreVideoAttr: {
@@ -3152,7 +3152,7 @@ export function Player({
             position: 'left',
             index: 15,
             html: prevEpisodeControlHtml(),
-            tooltip: 'Previous Episode',
+            tooltip: 'Episódio anterior',
             style: { width: '36px', margin: '0' },
             click: function () {
               if (hasPrev) {
@@ -3169,7 +3169,7 @@ export function Player({
                   position: 'left',
                   index: 16,
                   html: nextEpisodeControlHtml(),
-                  tooltip: 'Next Episode',
+                  tooltip: 'Próximo episódio',
                   style: { width: '36px', margin: '0' },
                   click: function () {
                     onNextEpisodeRef.current();
@@ -3239,7 +3239,7 @@ export function Player({
           {
             name: 'playSpeed',
             width: 280,
-            html: 'Play Speed',
+            html: 'Velocidade de reprodução',
             icon: SETTING_ICON_PLAY_SPEED,
             tooltip: playSpeedSettingLabel(
               playerPreferencesRef.current.playbackRate,
@@ -4959,7 +4959,7 @@ export function Player({
           color: '#0f172a',
         }}
       >
-        <FaRedo /> Retry
+        <FaRedo /> Tentar novamente
       </button>
     </div>
   ) : null;
@@ -4986,14 +4986,14 @@ export function Player({
           <Button
             className='epNav'
             onClick={onPrevEpisode}
-            title='Previous Episode'
+            title='Episódio anterior'
             disabled={!hasPrev}
           >
             <TbPlayerTrackPrev />
             {hasPrev ? (
               <>
                 <span className='epShort'>{`EP ${episode - 1}`}</span>
-                <span className='epLong'>{`Episode ${episode - 1}`}</span>
+                <span className='epLong'>{`Episódio ${episode - 1}`}</span>
               </>
             ) : (
               'Prev'
@@ -5001,14 +5001,14 @@ export function Player({
           </Button>
           <Button
             onClick={onNextEpisode}
-            title='Next Episode'
+            title='Próximo episódio'
             disabled={!hasNext}
           >
             <TbPlayerTrackNext />
             {hasNext ? (
               <>
                 <span className='epShort'>{`EP ${episode + 1}`}</span>
-                <span className='epLong'>{`Episode ${episode + 1}`}</span>
+                <span className='epLong'>{`Episódio ${episode + 1}`}</span>
               </>
             ) : (
               'Next'
@@ -5056,7 +5056,7 @@ export function Player({
                 src={builtEmbeddedUrl}
                 allowFullScreen
                 allow='accelerometer; gyroscope; magnetometer; autoplay; fullscreen; picture-in-picture; screen-wake-lock'
-                title={`${animeVideoTitle || 'Anime'} - Episode ${episodeNumber}`}
+                title={`${animeVideoTitle || 'Anime'} - Episódio ${episodeNumber}`}
                 sandbox={
                   isKiwiEmbedUrl(builtEmbeddedUrl) ||
                   isSandboxBlockedEmbed(builtEmbeddedUrl)
@@ -5211,7 +5211,7 @@ export function Player({
                       marginBottom: 6,
                     }}
                   >
-                    Episode {episodeNumber} finished
+                    Episódio {episodeNumber} finalizado
                   </div>
                   <div style={{ fontSize: 13, color: '#94a3b8' }}>
                     {hasNext
