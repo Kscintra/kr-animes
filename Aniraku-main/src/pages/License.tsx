@@ -4,25 +4,25 @@ import LegalPage from '../components/LegalPage';
 
 const sections = [
   { id: 'license', label: 'AGPL-3.0' },
-  { id: 'permissions', label: 'What you can do' },
-  { id: 'network', label: 'Network use' },
-  { id: 'third-party', label: 'Third-party notices' },
-  { id: 'source', label: 'Source & warranty' },
+  { id: 'permissions', label: 'O que você pode fazer' },
+  { id: 'network', label: 'Uso pela rede' },
+  { id: 'third-party', label: 'Avisos de terceiros' },
+  { id: 'source', label: 'Código-fonte e garantia' },
 ];
 
 const License = () => {
   useSeo({
-    title: 'AGPL-3.0 License | KR animes',
+    title: 'Licença AGPL-3.0 | KR Animes',
     description:
       'KR animes is free software under the GNU AGPL-3.0 — what the license permits, how network use applies, and third-party notices.',
     canonicalPath: '/license',
-    jsonLd: breadcrumbLd('Open Source License', '/license'),
+    jsonLd: breadcrumbLd('Licença de código aberto', '/license'),
   });
 
   return (
     <LegalPage
-      title='Open Source License'
-      eyebrow='Code & attribution'
+      title='Licença de código aberto'
+      eyebrow='Código e atribuição'
       revision='August 29, 2026'
       intro='The KR animes source code is offered under the GNU Affero General Public License v3.0. This page summarizes the practical meaning of that license; the repository’s license file and the official GNU text control if this summary differs from the license.'
       sections={sections}
