@@ -120,7 +120,7 @@ export const HomeBanner: React.FC = () => {
   }, []);
 
   return (
-    <NoticeSection aria-label='Community notice'>
+    <NoticeSection aria-label='Aviso da comunidade'>
       <NoticeRow>
         <NoticeImageWrapper>
           <NoticeImage
@@ -133,7 +133,7 @@ export const HomeBanner: React.FC = () => {
         </NoticeImageWrapper>
         <NoticeContent>
           <NoticeTextContainer>
-            <NoticeText>Love the Site?</NoticeText>
+            <NoticeText>Gostou do KR Animes?</NoticeText>
             <NoticeSubTextContainer>
               {MESSAGES.map((m, i) => (
                 <NoticeSubText
