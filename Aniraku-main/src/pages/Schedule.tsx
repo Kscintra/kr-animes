@@ -950,7 +950,7 @@ const Schedule = () => {
   const { nsfwEnabled } = useNsfw();
 
   useSeo({
-    title: 'Anime Schedule — Airing Calendar | KR animes',
+    title: 'Programação de animes — Calendário de lançamentos | KR Animes',
     description:
       'Check the latest anime airing schedule on Aniraku. Find out what anime episodes are airing today and this season, grouped by weekday and linked to each series.',
     canonicalPath: '/schedule',
@@ -1378,21 +1378,21 @@ const Schedule = () => {
 
   return (
     <PageWrapper className='animFadeIn'>
-      <VisuallyHiddenH1>Anime Airing Schedule</VisuallyHiddenH1>
+      <VisuallyHiddenH1>Calendário de lançamentos de animes</VisuallyHiddenH1>
 
       <PageHero
-        title='Airing Schedule'
+        title='Programação de lançamentos'
         sub='This week’s episodes, sorted by the hour they land. Pick a day, then a time.'
       />
 
       <PageHeader style={{ display: 'none' }}>
         <HeaderControls>
           {view === 'calendar' && (
-            <MonthNav aria-label='Month navigation'>
+            <MonthNav aria-label='Navegação por mês'>
               <NavButton
                 onClick={() => changeMonth(-1)}
-                aria-label='Previous month'
-                title='Previous month'
+                aria-label='Mês anterior'
+                title='Mês anterior'
               >
                 ‹
               </NavButton>
@@ -1404,8 +1404,8 @@ const Schedule = () => {
               </MonthLabel>
               <NavButton
                 onClick={() => changeMonth(1)}
-                aria-label='Next month'
-                title='Next month'
+                aria-label='Próximo mês'
+                title='Próximo mês'
               >
                 ›
               </NavButton>
@@ -1414,21 +1414,21 @@ const Schedule = () => {
                   setViewMonth(monthStartOf(new Date()));
                   selectDay(new Date());
                 }}
-                aria-label='Jump to today'
-                title='Today'
+                aria-label='Ir para hoje'
+                title='Hoje'
               >
                 Today
               </NavButton>
             </MonthNav>
           )}
-          <ViewToggle role='group' aria-label='Schedule view'>
+          <ViewToggle role='group' aria-label='Visualização da programação'>
             <ViewToggleButton
               $active={view === 'calendar'}
               onClick={() => switchView('calendar')}
               aria-pressed={view === 'calendar'}
             >
               <IoCalendarOutline aria-hidden='true' />
-              <span>Calendar</span>
+              <span>Calendário</span>
             </ViewToggleButton>
             <ViewToggleButton
               $active={view === 'list'}
@@ -1436,7 +1436,7 @@ const Schedule = () => {
               aria-pressed={view === 'list'}
             >
               <IoListOutline aria-hidden='true' />
-              <span>List</span>
+              <span>Lista</span>
             </ViewToggleButton>
           </ViewToggle>
         </HeaderControls>
@@ -1444,7 +1444,7 @@ const Schedule = () => {
 
       {view === 'calendar' ? (
         <>
-          <CalendarGrid role='grid' aria-label='Monthly airing calendar'>
+          <CalendarGrid role='grid' aria-label='Calendário mensal de lançamentos'>
             {WEEKDAYS.map((weekday) => (
               <WeekdayHeader key={weekday} role='columnheader'>
                 {weekday}
@@ -1505,7 +1505,7 @@ const Schedule = () => {
                 })}
           </CalendarGrid>
 
-          <section aria-label='Selected day airings'>
+          <section aria-label='Lançamentos do dia selecionado'>
             <SelectedDayHeading aria-live='polite'>
               {selectedDay.toLocaleDateString('en-US', {
                 weekday: 'long',
@@ -1546,32 +1546,32 @@ const Schedule = () => {
                 })}
               </AiringContainer>
             ) : (
-              <EmptyState>No anime airing on this day.</EmptyState>
+              <EmptyState>Nenhum anime será lançado neste dia.</EmptyState>
             )}
           </section>
         </>
       ) : (
         <>
-          <QuickNav aria-label='Schedule navigation'>
+          <QuickNav aria-label='Navegação da programação'>
             <QuickNavGroup>
               <QuickNavButton
                 onClick={goYesterday}
                 disabled={nav.isYesterday}
-                title='Yesterday'
+                title='Ontem'
               >
                 Yesterday
               </QuickNavButton>
               <QuickNavButton
                 onClick={() => selectDay(new Date())}
                 disabled={nav.isToday}
-                title='Today'
+                title='Hoje'
               >
                 Today
               </QuickNavButton>
               <QuickNavButton
                 onClick={goTomorrow}
                 disabled={nav.isTomorrow}
-                title='Tomorrow'
+                title='Amanhã'
               >
                 Tomorrow
               </QuickNavButton>
@@ -1580,14 +1580,14 @@ const Schedule = () => {
               <QuickNavButton
                 onClick={goPreviousWeek}
                 disabled={nav.isPreviousWeek}
-                title='Previous week (Monday)'
+                title='Semana anterior (segunda-feira)'
               >
                 Previous week
               </QuickNavButton>
               <QuickNavButton
                 onClick={goNextWeekend}
                 disabled={nav.isNextWeekend}
-                title='Next weekend (Saturday)'
+                title='Próximo fim de semana (sábado)'
               >
                 Next weekend
               </QuickNavButton>
@@ -1688,7 +1688,7 @@ const Schedule = () => {
                 );
               })
             ) : (
-              <EmptyState>No anime airing on this day.</EmptyState>
+              <EmptyState>Nenhum anime será lançado neste dia.</EmptyState>
             )}
           </AiringContainer>
         </>
@@ -1697,7 +1697,7 @@ const Schedule = () => {
       {toastVisible && error && (
         <ErrorToast role='alert'>
           <strong>{error}</strong>
-          <span>Please try again later.</span>
+          <span>Tente novamente mais tarde.</span>
         </ErrorToast>
       )}
     </PageWrapper>
