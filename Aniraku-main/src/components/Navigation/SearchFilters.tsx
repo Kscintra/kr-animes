@@ -769,7 +769,7 @@ interface FilterForm {
 }
 
 const typeOptions: SelOption[] = [
-  { label: 'Any Type', value: '', isDisabled: true } as SelOption,
+  { label: 'Qualquer tipo', value: '', isDisabled: true } as SelOption,
   { label: 'ANIME', value: 'ANIME' },
   { label: 'MANGA', value: 'MANGA', isDisabled: true } as SelOption,
 ];
@@ -1033,7 +1033,7 @@ export const SearchFilters: React.FC<{
         >
           <PanelHead>
             <div>
-              <h3 id='search-extra-filters-title'>Fine-tune the search</h3>
+              <h3 id='search-extra-filters-title'>Ajustar a busca</h3>
               <p>As seleções serão aplicadas ao clicar em Aplicar.</p>
             </div>
             <PanelClose
