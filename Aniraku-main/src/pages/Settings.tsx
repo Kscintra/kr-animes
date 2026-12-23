@@ -45,13 +45,13 @@ import {
   EPISODE_TRACK_KEY,
   PROVIDER_LABELS,
   getSyncStatus,
-  readLocalBookmarks,
+  readLocalFavoritos,
   syncAuthorize,
   syncDisconnect,
   syncProviderStatus,
   tokenHealth,
   upsertHistoryRows,
-  writeLocalBookmarks,
+  writeLocalFavoritos,
   type BookmarkEntry,
   type SyncStatus,
 } from '../lib/sync';
@@ -986,7 +986,7 @@ export const Settings: React.FC = () => {
     defaultLanguage: settings.defaultLanguage,
     titleLanguage: titleLabelFor(settings.titleLanguage),
     characterNameLanguage: characterLabelFor(settings.characterNameLanguage),
-    openKeyboardShortcuts: 'Open',
+    openKeyboardShortcuts: 'Abrir',
     spoilerProtection: settings.hideSpoiler ? 'Enabled' : 'Disabled',
     comments: settings.comments ? 'Enabled' : 'Disabled',
     autoSync: settings.autoSync ? 'Enabled' : 'Disabled',
@@ -994,9 +994,9 @@ export const Settings: React.FC = () => {
     autoskipIntroOutro: settings.autoSkip ? 'Enabled' : 'Disabled',
     autoPlay: settings.autoPlay ? 'Enabled' : 'Disabled',
     autoNext: settings.autoNext ? 'Enabled' : 'Disabled',
-    restoreDefaultPreferences: 'Restore',
+    restoreDefaultPreferences: 'Restaurar',
     clearContinueWatching: 'Clear',
-    openButton: 'Open',
+    openButton: 'Abrir',
   });
 
   useEffect(() => {
@@ -1088,7 +1088,7 @@ export const Settings: React.FC = () => {
       defaultLanguage: 'sub',
       titleLanguage: 'English (Attack on Titan)',
       characterNameLanguage: 'Romaji (Zoldyck Killua)',
-      openKeyboardShortcuts: 'Open',
+      openKeyboardShortcuts: 'Abrir',
       spoilerProtection: 'Disabled',
       comments: 'Enabled',
       autoSync: 'Enabled',
@@ -1096,9 +1096,9 @@ export const Settings: React.FC = () => {
       autoskipIntroOutro: 'Enabled',
       autoPlay: 'Disabled',
       autoNext: 'Enabled',
-      restoreDefaultPreferences: 'Restore',
+      restoreDefaultPreferences: 'Restaurar',
       clearContinueWatching: 'Clear',
-      openButton: 'Open',
+      openButton: 'Abrir',
     });
   };
 
@@ -1203,7 +1203,7 @@ export const Settings: React.FC = () => {
   // The bookmark store is a module singleton fed by same-tab `storage`
   // events never fired by this tab's own writes — mirror our writes with a
   // synthetic event so any mounted consumer refreshes immediately.
-  const broadcastBookmarks = (): void => {
+  const broadcastFavoritos = (): void => {
     try {
       window.dispatchEvent(new StorageEvent('storage', { key: BOOKMARKS_KEY }));
     } catch {
@@ -1273,16 +1273,16 @@ export const Settings: React.FC = () => {
     }
   };
 
-  const handleClearBookmarks = async (): Promise<void> => {
+  const handleClearFavoritos = async (): Promise<void> => {
     if (clearing) return;
     setClearing('bookmarks');
     try {
       // Union of both local keys — this is exactly what every bookmark
       // reader (cards, Info sidebar, merge-on-login) sees.
-      const entries = readLocalBookmarks();
+      const entries = readLocalFavoritos();
       const userId = user?.id ?? null;
       if (userId) {
-        // Server-first, mirroring old Aniraku handleClearBookmarks — a failed
+        // Server-first, mirroring old Aniraku handleClearFavoritos — a failed
         // server delete aborts before touching local data.
         const { error } = await supabase
           .from('bookmarks')
@@ -1290,14 +1290,14 @@ export const Settings: React.FC = () => {
           .eq('user_id', userId);
         if (error) throw error;
       }
-      writeLocalBookmarks([]);
+      writeLocalFavoritos([]);
       try {
         // Legacy import key too, or the next merge-on-login resurrects rows.
         localStorage.removeItem(ANIRAKU_BOOKMARKS_KEY);
       } catch {
         // storage unavailable
       }
-      broadcastBookmarks();
+      broadcastFavoritos();
 
       disarmClear();
       if (entries.length > 0) {
@@ -1319,11 +1319,11 @@ export const Settings: React.FC = () => {
 
     if (snapshot.kind === 'bookmarks') {
       try {
-        writeLocalBookmarks(snapshot.entries);
-        broadcastBookmarks();
+        writeLocalFavoritos(snapshot.entries);
+        broadcastFavoritos();
         const userId = user?.id ?? null;
         if (userId) {
-          // Same batch upsert shape as sync.ts mergeBookmarksOnLogin.
+          // Same batch upsert shape as sync.ts mergeFavoritosOnLogin.
           const { error } = await supabase.from('bookmarks').upsert(
             snapshot.entries.map((entry) => ({
               user_id: userId,
@@ -1848,7 +1848,7 @@ export const Settings: React.FC = () => {
         ) : (
           <DangerBtn
             disabled={Boolean(clearing)}
-            onClick={() => void handleClearBookmarks()}
+            onClick={() => void handleClearFavoritos()}
           >
             <FaTrash size={11} aria-hidden='true' />
             {clearing === 'bookmarks'
