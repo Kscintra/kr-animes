@@ -539,7 +539,15 @@ function translateVisibleSubtitleLinesToPtBr(art: any, flags: Record<string, any
 
   const container = art?.template?.$subtitle as HTMLElement | undefined;
   if (!container) return;
-  container.querySelectorAll<HTMLElement>('.art-subtitle-line').forEach((line) => {
+
+  // ArtPlayer/provider versions do not all use .art-subtitle-line.
+  // Translate each rendered cue element, falling back to the container when
+  // the provider renders a single text node. This keeps support across skins.
+  const lines = Array.from(container.querySelectorAll<HTMLElement>(
+    '.art-subtitle-line, :scope > div, :scope > span',
+  ));
+  const candidates = lines.length ? lines : [container];
+  candidates.forEach((line) => {
     const visibleText = (line.textContent || '').trim();
     if (!visibleText) return;
     const previousOriginal = line.dataset.krOriginalSubtitle;
