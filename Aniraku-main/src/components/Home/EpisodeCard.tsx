@@ -489,7 +489,7 @@ export const EpisodeCard: React.FC = () => {
             loading="lazy"
             decoding="async"
           />
-          <PlayIcon aria-label='Play Episode'>
+          <PlayIcon aria-label='Reproduzir episódio'>
             <FaPlay />
           </PlayIcon>
           <div className='episode-info'>
@@ -505,7 +505,7 @@ export const EpisodeCard: React.FC = () => {
               e.stopPropagation();
               handleRemoveCard(card);
             }}
-            aria-label='Remove from Continue Watching'
+            aria-label='Remover de Continuar assistindo'
           >
             <IoIosCloseCircleOutline />
           </CloseButton>
@@ -521,7 +521,7 @@ export const EpisodeCard: React.FC = () => {
   return (
     <Section aria-labelledby='continueWatchingTitle'>
       <TitleBlock>
-        <HeaderLink to='/history' id='continueWatchingTitle' aria-label='Continue watching — view full history'>
+        <HeaderLink to='/history' id='continueWatchingTitle' aria-label='Continuar assistindo — ver histórico completo'>
           <IoIosArrowForward aria-hidden='true' />
           Continue Watching
         </HeaderLink>
@@ -529,7 +529,7 @@ export const EpisodeCard: React.FC = () => {
       <Rail aria-label='Continue watching carousel'>
         {cardsToRender}
         <Slide key='more'>
-          <ButtonCard to='/history'>View More</ButtonCard>
+          <ButtonCard to='/history'>Ver mais</ButtonCard>
         </Slide>
       </Rail>
     </Section>
