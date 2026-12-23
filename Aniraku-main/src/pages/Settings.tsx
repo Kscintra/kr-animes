@@ -62,14 +62,14 @@ import { EPISODE_WATCH_TIMES_KEY } from '../lib/episodeWatchTimes';
 // vars.
 //
 // Features added here beyond the modal copy:
-//  1. Clear Bookmarks (two-step confirm) over the shared bookmark data layer
+//  1. Limpar favoritos (two-step confirm) over the shared bookmark data layer
 //     (`aniraku:bookmarks` + legacy `aniraku-bookmarks` locally, `bookmarks`
 //     table server-side when signed in).
-//  2. Inline page-local Undo (8s) after Clear Bookmarks / Clear Watch History
+//  2. Inline page-local Undo (8s) after Limpar favoritos / Clear Watch History
 //     — delete-then-reinsert through the same data layer.
 //  3. Two-step confirm on Clear Watch History (red armed label, auto-reverts
 //     after ~4s).
-//  4. Danger Zone → Delete Account: the `delete_my_account` RPC on this
+//  4. Danger Zone → Excluir conta: the `delete_my_account` RPC on this
 //     Supabase project, with an honest best-effort fallback
 //     (delete every row this app writes, then sign out) + limitation copy.
 //  5. Account rows: email / Email verified yes-no / Member since / Sign Out,
@@ -692,15 +692,15 @@ const MEDIA_ROWS: RowConfig[] = [
     label: 'Áudio padrão',
     description: 'Áudio preferido quando houver legendas e dublagem.',
     options: [
-      { value: 'sub', label: 'Sub' },
-      { value: 'dub', label: 'Dub' },
+      { value: 'sub', label: 'Legendado' },
+      { value: 'dub', label: 'Dublado' },
     ],
   },
   {
     key: 'spoilerProtection',
     label: 'Proteção contra spoilers',
     description:
-      'Replace episode thumbnails with anime covers and hide episode titles and descriptions.',
+      'Substituir as miniaturas dos episódios pelas capas dos animes e ocultar títulos e descrições dos episódios.',
     options: YES_NO,
   },
   {
@@ -713,7 +713,7 @@ const MEDIA_ROWS: RowConfig[] = [
     key: 'autoSync',
     label: 'Sincronização automática com AniList',
     description:
-      'Automatically sync progress for Watching entries. Embedded players are not supported.',
+      'Sincronizar automaticamente o progresso dos animes em andamento. Players incorporados não são compatíveis.',
     options: YES_NO,
   },
   {
@@ -778,14 +778,14 @@ const NAV_GROUPS: {
   items: { id: PaneId; label: string; icon: React.ReactNode }[];
 }[] = [
   {
-    group: 'Preferences',
+    group: 'Preferências',
     items: [
       { id: 'general', label: 'Geral', icon: <FiSettings /> },
       { id: 'watch', label: 'Reprodução', icon: <FiYoutube /> },
     ],
   },
   {
-    group: 'Shortcuts',
+    group: 'Atalhos',
     items: [
       {
         id: 'shortcuts-general',
@@ -793,11 +793,11 @@ const NAV_GROUPS: {
         icon: <MdOutlineKeyboard />,
       },
       { id: 'shortcuts-watching', label: 'Assistindo', icon: <FiGrid /> },
-      { id: 'shortcuts-player', label: 'Reprodutor', icon: <FiSliders /> },
+      { id: 'shortcuts-player', label: 'Player', icon: <FiSliders /> },
     ],
   },
   {
-    group: 'Account',
+    group: 'Conta',
     items: [{ id: 'account', label: 'Conta e dados', icon: <FiUser /> }],
   },
 ];
@@ -1147,7 +1147,7 @@ export const Settings: React.FC = () => {
       showToast('Você saiu da conta em todos os dispositivos', { type: 'success' });
       navigate('/login');
     } catch (err) {
-      console.error('Sign out everywhere:', err);
+      console.error('Sair de todos os dispositivos:', err);
       showToast('Não foi possível sair de todos os dispositivos. Tente novamente.', {
         type: 'error',
       });
@@ -1266,7 +1266,7 @@ export const Settings: React.FC = () => {
       }
       showToast('Histórico apagado (é possível desfazer)', { type: 'success' });
     } catch (err) {
-      console.error('Clear watch history:', err);
+      console.error('Limpar histórico de reprodução:', err);
       showToast('Não foi possível apagar o histórico. Tente novamente.', { type: 'error' });
     } finally {
       setClearing('');
@@ -1455,7 +1455,7 @@ export const Settings: React.FC = () => {
         });
         wipedClean = failures.length === 0;
         if (failures.length)
-          console.error('Delete account fallback:', failures);
+          console.error('Excluir conta fallback:', failures);
       }
 
       wipeAppLocalStorage();
@@ -1477,7 +1477,7 @@ export const Settings: React.FC = () => {
       }
       navigate('/');
     } catch (error) {
-      console.error('Delete account:', error);
+      console.error('Excluir conta:', error);
       setDeleteErr(
         error instanceof Error && error.message
           ? error.message
@@ -1601,11 +1601,11 @@ export const Settings: React.FC = () => {
                     <ProviderIcon provider={provider} size={16} />
                     <span>{PROVIDER_LABELS[provider]}</span>
                     <Badge $ok={connected}>
-                      {connected ? 'Connected' : 'Off'}
+                      {connected ? 'Conectado' : 'Desativado'}
                     </Badge>
                   </RowTitle>
                   {connected && username && (
-                    <RowDescription>Syncing as {username}</RowDescription>
+                    <RowDescription>Sincronizando como {username}</RowDescription>
                   )}
                   {connected && (
                     <RowDescription>{tokenHealth(expiresAt)}</RowDescription>
@@ -1622,7 +1622,7 @@ export const Settings: React.FC = () => {
                     onClick={() => handleDisconnect(provider)}
                   >
                     <FaUnlink size={11} aria-hidden='true' />{' '}
-                    {busy ? 'Disconnecting…' : 'Disconnect'}
+                    {busy ? 'Desconectando…' : 'Disconnect'}
                   </StyledButton>
                 ) : (
                   <StyledButton
@@ -1640,12 +1640,12 @@ export const Settings: React.FC = () => {
               <RowTitle>
                 {connectedProviders.length
                   ? `${connectedProviders.length} service${connectedProviders.length > 1 ? 's' : ''} connected`
-                  : 'No services connected yet'}
+                  : 'Nenhum serviço conectado'}
               </RowTitle>
               <RowDescription>
                 {syncCheckedAt
                   ? `Checked ${new Date(syncCheckedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`
-                  : 'Checking status…'}
+                  : 'Verificando status…'}
               </RowDescription>
             </RowLabel>
             <StyledButton
@@ -1698,19 +1698,19 @@ export const Settings: React.FC = () => {
         <SectionTitle>Conta</SectionTitle>
         <Row>
           <RowLabel>
-            <RowTitle>Email</RowTitle>
+            <RowTitle>E-mail</RowTitle>
             <RowDescription>
               {user.email || 'No email on this account'}
             </RowDescription>
           </RowLabel>
           <Badge $ok={emailVerified}>
-            {emailVerified ? 'Verified' : 'Unverified'}
+            {emailVerified ? 'Verificado' : 'Não verificado'}
           </Badge>
         </Row>
         <Row>
           <RowLabel>
             <RowTitle>E-mail verificado</RowTitle>
-            <RowDescription>{emailVerified ? 'Yes' : 'No'}</RowDescription>
+            <RowDescription>{emailVerified ? 'Sim' : 'Não'}</RowDescription>
           </RowLabel>
         </Row>
         {memberSince && (
@@ -1731,14 +1731,14 @@ export const Settings: React.FC = () => {
           <>
             <Row>
               <RowLabel>
-                <RowTitle>Password</RowTitle>
+                <RowTitle>Senha</RowTitle>
                 <RowDescription>
-                  Update the password you use to sign in.
+                  Atualize a senha usada para entrar na sua conta.
                 </RowDescription>
               </RowLabel>
               <StyledButton onClick={() => setPwOpen((open) => !open)}>
                 <FaKey size={11} aria-hidden='true' />{' '}
-                {pwOpen ? 'Cancel' : 'Change'}
+                {pwOpen ? 'Cancelar' : 'Alterar'}
               </StyledButton>
             </Row>
             {pwOpen && (
@@ -1770,7 +1770,7 @@ export const Settings: React.FC = () => {
                 <div>
                   <StyledButton disabled={pwBusy} onClick={handlePassword}>
                     <FaCheck size={11} aria-hidden='true' />{' '}
-                    {pwBusy ? 'Saving…' : 'Update Password'}
+                    {pwBusy ? 'Salvando…' : 'Atualizar senha'}
                   </StyledButton>
                 </div>
               </div>
@@ -1783,14 +1783,14 @@ export const Settings: React.FC = () => {
             <RowDescription>Encerrar esta sessão neste dispositivo.</RowDescription>
           </RowLabel>
           <StyledButton onClick={handleSignOut}>
-            <FaSignOutAlt size={11} aria-hidden='true' /> Sign Out
+            <FaSignOutAlt size={11} aria-hidden='true' /> Sair
           </StyledButton>
         </Row>
       </PreferencesTable>
     );
   };
 
-  // Data card: Clear Watch History (two-step) + Clear Bookmarks
+  // Data card: Clear Watch History (two-step) + Limpar favoritos
   const renderDataCard = () => (
     <PreferencesTable>
       <SectionTitle>Dados</SectionTitle>
@@ -1806,10 +1806,10 @@ export const Settings: React.FC = () => {
       <Row>
         <RowLabel>
           <RowTitle>
-            <FaHistory size={11} aria-hidden='true' /> Watch history
+            <FaHistory size={11} aria-hidden='true' /> Histórico de reprodução
           </RowTitle>
           <RowDescription>
-            Episodes you have watched, and where you left off.
+            Episódios que você assistiu e de onde parou.
           </RowDescription>
         </RowLabel>
         {clearArm !== 'history' ? (
@@ -1817,7 +1817,7 @@ export const Settings: React.FC = () => {
             disabled={Boolean(clearing)}
             onClick={() => armClear('history')}
           >
-            Clear watch history
+            Limpar histórico de reprodução
           </StyledButton>
         ) : (
           <DangerBtn
@@ -1826,24 +1826,24 @@ export const Settings: React.FC = () => {
           >
             <FaTrash size={11} aria-hidden='true' />
             {clearing === 'history'
-              ? 'Clearing…'
-              : 'Yes, clear everything — click again'}
+              ? 'Limpando…'
+              : 'Sim, limpar tudo — clique novamente'}
           </DangerBtn>
         )}
       </Row>
       <Row>
         <RowLabel>
           <RowTitle>
-            <FaBookmark size={11} aria-hidden='true' /> Bookmarks
+            <FaBookmark size={11} aria-hidden='true' /> Favoritos
           </RowTitle>
-          <RowDescription>Anime you have saved to your library.</RowDescription>
+          <RowDescription>Animes que você salvou na sua biblioteca.</RowDescription>
         </RowLabel>
         {clearArm !== 'bookmarks' ? (
           <StyledButton
             disabled={Boolean(clearing)}
             onClick={() => armClear('bookmarks')}
           >
-            Clear Bookmarks
+            Limpar favoritos
           </StyledButton>
         ) : (
           <DangerBtn
@@ -1852,8 +1852,8 @@ export const Settings: React.FC = () => {
           >
             <FaTrash size={11} aria-hidden='true' />
             {clearing === 'bookmarks'
-              ? 'Clearing…'
-              : 'Yes, clear bookmarks — click again'}
+              ? 'Limpando…'
+              : 'Sim, limpar favoritos — clique novamente'}
           </DangerBtn>
         )}
       </Row>
@@ -1874,7 +1874,7 @@ export const Settings: React.FC = () => {
             your mind?
           </UndoText>
           <StyledButton onClick={() => void handleUndo()}>
-            Undo — restore {undo.count} item{undo.count === 1 ? '' : 's'}
+            Desfazer — restaurar {undo.count} item{undo.count === 1 ? '' : 's'}
           </StyledButton>
         </UndoBar>
       )}
@@ -1886,10 +1886,10 @@ export const Settings: React.FC = () => {
     if (!user) return null;
     return (
       <DangerTable>
-        <DangerTitle>Danger Zone</DangerTitle>
+        <DangerTitle>Zona de perigo</DangerTitle>
         <Row>
           <RowLabel>
-            <RowTitle>Sign out everywhere</RowTitle>
+            <RowTitle>Sair de todos os dispositivos</RowTitle>
             <RowDescription>
               Ends this account&apos;s sessions on every device and browser —
               phones, tablets, computers — not just this one. You stay signed
@@ -1899,7 +1899,7 @@ export const Settings: React.FC = () => {
           </RowLabel>
           {!signOutEverywhereArmed ? (
             <StyledButton onClick={() => setSignOutEverywhereArmed(true)}>
-              Sign out everywhere
+              Sair de todos os dispositivos
             </StyledButton>
           ) : (
             <DangerBtn
@@ -1914,7 +1914,7 @@ export const Settings: React.FC = () => {
         </Row>
         <Row>
           <RowLabel>
-            <RowTitle>Delete account</RowTitle>
+            <RowTitle>Excluir conta</RowTitle>
             <RowDescription>
               Permanently removes your profile, watch history, bookmarks,
               settings and notifications, clears this device&apos;s copy of
@@ -1929,7 +1929,7 @@ export const Settings: React.FC = () => {
           </RowLabel>
           {!confirmArmed ? (
             <DangerBtn onClick={() => setConfirmArmed(true)}>
-              <FaTrash size={11} aria-hidden='true' /> Delete Account
+              <FaTrash size={11} aria-hidden='true' /> Excluir conta
             </DangerBtn>
           ) : (
             <div
@@ -1943,7 +1943,7 @@ export const Settings: React.FC = () => {
               <DangerInput
                 type='text'
                 aria-label='Type DELETE to confirm'
-                placeholder='Type "DELETE" to confirm'
+                placeholder='Digite "DELETE" para confirmar'
                 value={confirmText}
                 onChange={(event) => setConfirmText(event.target.value)}
                 autoFocus
@@ -1952,7 +1952,7 @@ export const Settings: React.FC = () => {
                 disabled={deleting || confirmText !== 'DELETE'}
                 onClick={() => void handleDelete()}
               >
-                {deleting ? 'Deleting…' : 'Permanently Delete'}
+                {deleting ? 'Deleting…' : 'Excluir permanentemente'}
               </DangerBtn>
             </div>
           )}
@@ -1992,12 +1992,12 @@ export const Settings: React.FC = () => {
         <Goback onClick={handleGoback}>
           <IoArrowBack />
         </Goback>
-        Settings
+        Configurações
       </Title>
 
       <PaneScroll>
         <SettingsLayout>
-          <NavRail aria-label='Settings sections'>
+          <NavRail aria-label='Seções de configurações'>
             {NAV_GROUPS.map((group) => (
               <NavGroup key={group.group}>
                 <NavGroupLabel>{group.group}</NavGroupLabel>
@@ -2022,14 +2022,14 @@ export const Settings: React.FC = () => {
           <div>
             {activePane === 'general' && (
               <>
-                <PaneTitle>General</PaneTitle>
+                <PaneTitle>Geral</PaneTitle>
                 <PreferencesTable>
-                  <SectionTitle>Appearance</SectionTitle>
+                  <SectionTitle>Aparência</SectionTitle>
                   <Row>
                     <RowLabel>
-                      <RowTitle>Theme</RowTitle>
+                      <RowTitle>Tema</RowTitle>
                       <RowDescription>
-                        Choose your preferred color scheme.
+                        Escolha o esquema de cores de sua preferência.
                       </RowDescription>
                     </RowLabel>
                   </Row>
@@ -2049,17 +2049,17 @@ export const Settings: React.FC = () => {
                 </PreferencesTable>
 
                 <PreferencesTable>
-                  <SectionTitle>Display Language</SectionTitle>
+                  <SectionTitle>Idioma de exibição</SectionTitle>
                   {DISPLAY_LANGUAGE_ROWS.map(renderRow)}
                 </PreferencesTable>
 
                 <PreferencesTable>
-                  <SectionTitle>Other Settings</SectionTitle>
+                  <SectionTitle>Outras configurações</SectionTitle>
                   <Row>
                     <RowLabel>
-                      <RowTitle>Restore Default Settings</RowTitle>
+                      <RowTitle>Restaurar configurações padrão</RowTitle>
                       <RowDescription>
-                        Restore all settings to their default values.
+                        Restaurar todas as configurações para os valores padrão.
                       </RowDescription>
                     </RowLabel>
                     <StyledButton $danger onClick={handleRestoreDefaults}>
@@ -2072,9 +2072,9 @@ export const Settings: React.FC = () => {
 
             {activePane === 'watch' && (
               <>
-                <PaneTitle>Watch</PaneTitle>
+                <PaneTitle>Reprodução</PaneTitle>
                 <PreferencesTable>
-                  <SectionTitle>Watch</SectionTitle>
+                  <SectionTitle>Reprodução</SectionTitle>
                   {MEDIA_ROWS.map(renderRow)}
                 </PreferencesTable>
               </>
@@ -2082,28 +2082,28 @@ export const Settings: React.FC = () => {
 
             {activePane === 'shortcuts-general' && (
               <>
-                <PaneTitle>Shortcuts</PaneTitle>
-                {renderShortcutsPane(SHORTCUT_GENERAL, 'Shortcuts')}
+                <PaneTitle>Atalhos</PaneTitle>
+                {renderShortcutsPane(SHORTCUT_GENERAL, 'Atalhos')}
               </>
             )}
 
             {activePane === 'shortcuts-watching' && (
               <>
-                <PaneTitle>Shortcuts</PaneTitle>
-                {renderShortcutsPane(SHORTCUT_WATCHING, 'Shortcuts')}
+                <PaneTitle>Atalhos</PaneTitle>
+                {renderShortcutsPane(SHORTCUT_WATCHING, 'Atalhos')}
               </>
             )}
 
             {activePane === 'shortcuts-player' && (
               <>
-                <PaneTitle>Shortcuts</PaneTitle>
-                {renderShortcutsPane(SHORTCUT_PLAYER, 'Shortcuts')}
+                <PaneTitle>Atalhos</PaneTitle>
+                {renderShortcutsPane(SHORTCUT_PLAYER, 'Atalhos')}
               </>
             )}
 
             {activePane === 'account' && (
               <>
-                <PaneTitle>Account & Data</PaneTitle>
+                <PaneTitle>Conta e dados</PaneTitle>
                 {renderContentCard()}
                 {renderSyncCard()}
                 {renderAccountCard()}
