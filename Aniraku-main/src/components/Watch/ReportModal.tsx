@@ -59,10 +59,10 @@ if (
 
 // Tt — issue options.
 const ISSUE_OPTIONS = [
-  { type: `episodes-wrong`, label: `Missing servers or providers` },
-  { type: `video-broken`, label: `Selected episode won't play` },
-  { type: `download-missing`, label: `Missing download link` },
-  { type: `metadata-wrong`, label: `Wrong show (title, synopsis, etc)` },
+  { type: `episodes-wrong`, label: `Servidores ou fontes ausentes` },
+  { type: `video-broken`, label: `O episódio selecionado não reproduz` },
+  { type: `download-missing`, label: `Link para baixar ausente` },
+  { type: `metadata-wrong`, label: `Anime incorreto (título, sinopse etc.)` },
 ] as const;
 
 const REPORT_COOLDOWN_MS = 60_000; // live Ot = 6e4
@@ -229,26 +229,26 @@ export const ReportModal: React.FC<ReportModalProps> = ({
     if (cooldown > 0) {
       setStatus({
         tone: `error`,
-        text: `Please wait ${cooldown}s before reporting again`,
+        text: `Aguarde ${cooldown}s antes de enviar outra denúncia`,
       });
       return;
     }
     if (!type && !trimmed) {
       setStatus({
         tone: `error`,
-        text: `Select at least one option or add details.`,
+        text: `Selecione pelo menos uma opção ou adicione detalhes.`,
       });
       return;
     }
     if (needsSource && selectedProviders.length === 0) {
       setStatus({
         tone: `error`,
-        text: `Please select at least one provider for the issue.`,
+        text: `Selecione pelo menos uma fonte relacionada ao problema.`,
       });
       return;
     }
     if (!anilistId) {
-      setStatus({ tone: `error`, text: `Missing AniList ID` });
+      setStatus({ tone: `error`, text: `ID do AniList não encontrado` });
       return;
     }
 
@@ -266,18 +266,18 @@ export const ReportModal: React.FC<ReportModalProps> = ({
     if (!REPORT_EMAIL) {
       setStatus({
         tone: `error`,
-        text: `Report email is not configured on this deployment.`,
+        text: `O e-mail para denúncias não está configurado nesta versão.`,
       });
       return;
     }
 
     setLastAttemptAt(Date.now());
-    setStatus({ tone: `loading`, text: `Opening your email app...` });
+    setStatus({ tone: `loading`, text: `Abrindo seu aplicativo de e-mail...` });
     try {
       openReportEmail(payload);
       setStatus({
         tone: `success`,
-        text: `Report template ready — review it and press Send.`,
+        text: `Modelo de denúncia pronto — revise e toque em Enviar.`,
       });
       setType(null);
       setSelectedProviders([]);
@@ -285,7 +285,7 @@ export const ReportModal: React.FC<ReportModalProps> = ({
     } catch {
       setStatus({
         tone: `error`,
-        text: `Couldn't open your email app. Email ${REPORT_EMAIL} directly.`,
+        text: `Não foi possível abrir seu aplicativo de e-mail. Envie uma mensagem diretamente para ${REPORT_EMAIL}.`,
       });
     }
   };
@@ -311,7 +311,7 @@ export const ReportModal: React.FC<ReportModalProps> = ({
         </h2>
         <form className={W.formContainer} onSubmit={handleSubmit}>
           <div className={W.section}>
-            <p className={W.label}>What&rsquo;s the issue?</p>
+            <p className={W.label}>Qual é o problema?</p>
             <div className={W.quickActionsGrid}>
               {visibleOptions.map((option) => (
                 <label key={option.type} className={W.checkboxLabel}>
@@ -327,7 +327,7 @@ export const ReportModal: React.FC<ReportModalProps> = ({
           </div>
           {needsSource && filteredProviders.length > 0 && (
             <div className={W.section}>
-              <p className={W.label}>Which source(s) are affected?</p>
+              <p className={W.label}>Quais fontes foram afetadas?</p>
               <div className={W.providersGrid}>
                 {filteredProviders.map(({ key, displayName }) => (
                   <label key={key} className={W.checkboxLabel}>
@@ -343,10 +343,10 @@ export const ReportModal: React.FC<ReportModalProps> = ({
             </div>
           )}
           <div className={W.section}>
-            <p className={W.label}>Notes</p>
+            <p className={W.label}>Observações</p>
             <textarea
               className={W.textArea}
-              placeholder='Brief description - up to 500 characters'
+              placeholder='Descreva brevemente o problema (até 500 caracteres)'
               value={details}
               onChange={(e) => setDetails(e.target.value)}
               maxLength={500}
