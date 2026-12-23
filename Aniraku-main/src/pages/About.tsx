@@ -3,34 +3,34 @@ import { useSeo, breadcrumbLd } from '../utils/seo';
 
 const FEATURES = [
   {
-    title: 'A deep catalog',
+    title: 'Um catálogo completo',
     body: 'Old classics and current seasons sit on the same shelf, powered by AniList metadata.',
   },
   {
-    title: 'Sub and dub',
+    title: 'Legendado e dublado',
     body: 'Choose the audio track and subtitle language that fit the way you watch.',
   },
   {
-    title: 'Built for the couch',
+    title: 'Feito para assistir na TV',
     body: 'A cinematic desktop layout and a thumb-friendly phone layout, from the same source.',
   },
   {
-    title: 'Your list follows you',
+    title: 'Sua lista acompanha você',
     body: 'Sign in only when you want to sync bookmarks, history and ratings across devices.',
   },
   {
-    title: 'No account required',
+    title: 'Não precisa criar conta',
     body: 'Browse, search and watch as a guest. An account is optional, not a toll gate.',
   },
   {
-    title: 'Clean experience',
+    title: 'Uma experiência simples',
     body: 'Focused on the catalog and playback, without clutter or unnecessary distractions.',
   },
 ];
 
 const About = () => {
   useSeo({
-    title: 'About KR animes — Free Anime Streaming',
+    title: 'Sobre o KR Animes — Streaming de animes',
     description:
       'What KR animes is and how it works. A free anime streaming client powered by AniList metadata, with no ads and no required account.',
     canonicalPath: '/about',
@@ -40,8 +40,8 @@ const About = () => {
   return (
     <div className='pageShell editorialPage'>
       <header className='pageIntro editorialIntro'>
-        <p className='pageKicker'>About KR animes</p>
-        <h1 className='pageTitle'>A quieter place to watch anime.</h1>
+        <p className='pageKicker'>Sobre o KR Animes</p>
+        <h1 className='pageTitle'>Seu lugar para assistir animes com tranquilidade.</h1>
         <p className='pageLede'>
           KR animes is a free client for finding and watching anime. It is built
           around the catalog, not the clutter: one clear shelf, a player that
@@ -51,19 +51,19 @@ const About = () => {
 
       <div className='editorialSplit'>
         <section className='editorialCard'>
-          <h2>What this is</h2>
+          <h2>O que é o KR Animes</h2>
           <p>
             KR animes is an anime streaming site where you can watch in HD with
             subtitles or dubbing without creating an account. Titles, artwork,
             scores and airing data come from AniList; playback comes from
             third-party sources.
           </p>
-          <h2>Is it safe?</h2>
+          <h2>É seguro?</h2>
           <p>
             No payment details, no identity documents and no advertising. Guest
             activity stays in your browser.
           </p>
-          <h2>Why it exists</h2>
+          <h2>Por que existe</h2>
           <p>
             The project started as a cleaner way to browse and watch anime.
             Everything is built around a fast, distraction-free experience.
@@ -72,7 +72,7 @@ const About = () => {
       </div>
 
       <section className='editorialCard featureSection'>
-        <h2>What you get</h2>
+        <h2>O que você encontra</h2>
         <div className='featureGrid'>
           {FEATURES.map((feature) => (
             <div className='featureRow' key={feature.title}>
