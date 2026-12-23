@@ -173,31 +173,31 @@ interface LegalPageProps {
   children?: ReactNode;
 }
 
-const LegalPage = ({ title, eyebrow = 'Trust & transparency', revision = 'August 29, 2026', intro, sections = [], children }: LegalPageProps) => (
+const LegalPage = ({ title, eyebrow = 'Confiança e transparência', revision = 'August 29, 2026', intro, sections = [], children }: LegalPageProps) => (
   <>
     <Page>
       <Shell>
         <Header>
           <Eyebrow><FaShieldAlt size={10} /> {eyebrow}</Eyebrow>
-          <BackLink to='/'><FaArrowLeft size={11} /> Back to KR animes</BackLink>
+          <BackLink to='/'><FaArrowLeft size={11} /> Voltar ao KR Animes</BackLink>
           <h1>{title}</h1>
           <p>{intro}</p>
           <Revision><span>{revision}</span><span>Plain-language working draft</span><span>Open-source project</span></Revision>
         </Header>
         <Body>
-          <Contents aria-label='Page contents'>
-            <h2>On this page</h2>
+          <Contents aria-label='Conteúdo da página'>
+            <h2>Nesta página</h2>
             {sections.map((section) => <a key={section.id} href={`#${section.id}`}>{section.label}</a>)}
           </Contents>
           <Article>
-            <Callout><FaShieldAlt size={14} /> <span>KR animes is an open-source client and community service. We aim to describe what the product actually does, what third parties control, and how users can ask for help or removal.</span></Callout>
+            <Callout><FaShieldAlt size={14} /> <span>O KR Animes é um aplicativo de código aberto para descobrir e reproduzir animes, com recursos de comunidade. Nosso objetivo é explicar o funcionamento do produto, o que é controlado por serviços externos e como pedir ajuda ou solicitar remoções.</span></Callout>
             {children}
             <Support>
-              <Link to='/privacy'>Privacy</Link>
+              <Link to='/privacy'>Privacidade</Link>
               <Link to='/cookies'>Cookies</Link>
-              <Link to='/terms'>Terms</Link>
-              <Link to='/dmca'>DMCA & content reports</Link>
-              <Link to='/license'>AGPL-3.0 license</Link>
+              <Link to='/terms'>Termos de uso</Link>
+              <Link to='/dmca'>DMCA e denúncias de conteúdo</Link>
+              <Link to='/license'>Licença AGPL-3.0</Link>
             </Support>
           </Article>
         </Body>
