@@ -504,21 +504,43 @@ async function translateSubtitleLineToPtBr(value: string): Promise<string> {
   if (!text) return text;
   let pending = translatedSubtitleCache.get(text);
   if (!pending) {
-    const url = 'https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=pt&dt=t&q=' + encodeURIComponent(text);
-    pending = fetch(url)
-      .then(async (response) => {
-        if (!response.ok) throw new Error('Subtitle translation unavailable');
+    pending = (async () => {
+      // Google is the primary provider. MyMemory is a fallback so a temporary
+      // Google rate-limit/CORS failure does not leave every cue untranslated.
+      const googleUrl =
+        'https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=pt&dt=t&q=' +
+        encodeURIComponent(text);
+      try {
+        const response = await fetch(googleUrl);
+        if (!response.ok) throw new Error('Google subtitle translation unavailable');
         const data = await response.json();
         const translated = Array.isArray(data?.[0])
           ? data[0].map((part: any) => String(part?.[0] || '')).join('')
           : '';
-        if (!translated.trim()) throw new Error('Empty subtitle translation');
-        return translated;
-      })
-      .catch((error) => {
-        translatedSubtitleCache.delete(text);
-        throw error;
-      });
+        if (translated.trim()) return translated;
+      } catch {
+        // Try the independent fallback below.
+      }
+
+      const fallbackUrl =
+        'https://api.mymemory.translated.net/get?q=' +
+        encodeURIComponent(text) +
+        '&langpair=autodetect|pt-BR';
+      const fallbackResponse = await fetch(fallbackUrl);
+      if (!fallbackResponse.ok) throw new Error('Subtitle translation unavailable');
+      const fallbackData = await fallbackResponse.json();
+      const translated = String(fallbackData?.responseData?.translatedText || '').trim();
+      if (!translated || Number(fallbackData?.responseStatus) !== 200) {
+        throw new Error('Empty subtitle translation');
+      }
+      // MyMemory may return HTML entities for punctuation/accents.
+      const decoder = document.createElement('textarea');
+      decoder.innerHTML = translated;
+      return decoder.value || translated;
+    })().catch((error) => {
+      translatedSubtitleCache.delete(text);
+      throw error;
+    });
     translatedSubtitleCache.set(text, pending);
     if (translatedSubtitleCache.size > 1200) {
       const oldest = translatedSubtitleCache.keys().next().value;
