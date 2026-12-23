@@ -2001,7 +2001,7 @@ const WatchInner: React.FC = () => {
             '@context': 'https://schema.org',
             '@type': 'VideoObject',
             name: `${watchSeoTitle} — Episode ${watchEpNum}`,
-            description: `Watch ${watchSeoTitle} Episode ${watchEpNum} online on KR animes. Free anime streaming with subtitles and dub support.`,
+            description: `Assista ${watchSeoTitle}, episódio ${watchEpNum}, online no KR Animes. Streaming de animes com opções de áudio dublado e legendas.`,
             thumbnailUrl: watchImage,
             embedUrl: `${SITE_URL}${watchEpisodePath}`,
             ...(animeInfo.duration
