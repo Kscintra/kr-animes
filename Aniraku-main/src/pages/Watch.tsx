@@ -2327,11 +2327,11 @@ const WatchInner: React.FC = () => {
       <span style={{ fontSize: 13, color: 'var(--global-text-muted)' }}>
         {epRatings[watchEpNum]
           ? `Rated ${epRatings[watchEpNum]}/10`
-          : 'Rate this episode'}
+          : 'Avalie este episódio'}
       </span>
       <span
         role='group'
-        aria-label='Episode rating'
+        aria-label='Avaliação do episódio'
         style={{ display: 'inline-flex', gap: 3 }}
       >
         {Array.from({ length: 10 }, (_, i) => i + 1).map((n) => (
@@ -2440,25 +2440,25 @@ const WatchInner: React.FC = () => {
           <Link
             to={`/info/${animeId}`}
             className='ghostButton watchDetailsButton'
-            aria-label='Open series details'
+            aria-label='Abrir detalhes da série'
           >
-            Details
+            Detalhes
           </Link>
           <NowPlayingButton
             type='button'
             onClick={onPrevEpisode}
             disabled={currentEpisodeIndex <= 0}
-            aria-label='Previous episode'
+            aria-label='Episódio anterior'
           >
-            ‹ Previous
+            ‹ Anterior
           </NowPlayingButton>
           <NowPlayingButton
             type='button'
             onClick={onNextEpisode}
             disabled={currentEpisodeIndex >= episodes.length - 1}
-            aria-label='Next episode'
+            aria-label='Próximo episódio'
           >
-            Next ›
+            Próximo ›
           </NowPlayingButton>
         </NowPlayingActions>
       </NowPlayingBar>
@@ -2771,18 +2771,18 @@ const WatchInner: React.FC = () => {
           {!showNoEpisodesMessage && (
             <aside
               className='watchEpisodeRail'
-              aria-label='Episodes'
+              aria-label='Episódios'
               data-open={episodeRailOpen ? 'true' : 'false'}
             >
               <div className='watchEpisodeRailHead'>
-                <h2>Episodes</h2>
+                <h2>Episódios</h2>
                 <span>{episodes.length}</span>
                 <button
                   type='button'
                   className='watchEpisodeToggle'
                   aria-expanded={episodeRailOpen}
                   aria-controls='watch-episode-list'
-                  aria-label={episodeRailOpen ? 'Collapse episodes' : 'Expand episodes'}
+                  aria-label={episodeRailOpen ? 'Recolher episódios' : 'Expandir episódios'}
                   onClick={() => setEpisodeRailOpen((open) => !open)}
                 >
                   <svg
@@ -2828,7 +2828,7 @@ const WatchInner: React.FC = () => {
                     loading='lazy'
                   />
                   <div className='watchAboutContent'>
-                    <p className='watchAboutKicker'>About this title</p>
+                    <p className='watchAboutKicker'>Sobre este título</p>
                     <h2>{resolveDisplayTitle(animeInfo.title)}</h2>
                     <p className='watchAboutCopy'>
                       {(animeInfo.description || '')
