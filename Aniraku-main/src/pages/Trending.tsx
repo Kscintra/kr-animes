@@ -661,8 +661,8 @@ const Pagination: React.FC<PagerProps> = ({
         type='button'
         onClick={() => goTo(currentPage - 1)}
         disabled={currentPage === 1}
-        title='Previous Page'
-        aria-label='Previous Page'
+        title='Página anterior'
+        aria-label='Página anterior'
       >
         <FiChevronLeft />
       </PagerButton>
@@ -688,8 +688,8 @@ const Pagination: React.FC<PagerProps> = ({
                   commitInput();
                 }
               }}
-              title='Go to page'
-              aria-label='Go to page'
+              title='Ir para a página'
+              aria-label='Ir para a página'
             />
           );
         }
@@ -708,8 +708,8 @@ const Pagination: React.FC<PagerProps> = ({
         type='button'
         onClick={() => goTo(currentPage + 1)}
         disabled={currentPage === totalPages}
-        title='Next Page'
-        aria-label='Next Page'
+        title='Próxima página'
+        aria-label='Próxima página'
       >
         <FiChevronRight />
       </PagerButton>
@@ -764,7 +764,7 @@ const Trending = () => {
   const ranked = useMemo(() => leaderboard.slice(1), [leaderboard]);
 
   useSeo({
-    title: 'Trending Anime — Most Popular This Season | KR animes',
+    title: 'Animes em alta — Mais populares da temporada | KR Animes',
     description:
       'Browse the top trending anime by season and year on Aniraku. Discover the most popular airing, upcoming, and classic titles — watch online free in HD with subtitles and dubs.',
     canonicalPath: '/trending',
@@ -874,7 +874,7 @@ const Trending = () => {
   return (
     <Page className='pageShell animFadeIn'>
       <Intro className='pageIntro'>
-        <p className='pageKicker'>KR animes chart</p>
+        <p className='pageKicker'>Ranking KR Animes</p>
         <h1 className='pageTitle'>
           Trending
           <span>
@@ -887,14 +887,14 @@ const Trending = () => {
         </p>
       </Intro>
 
-      <ChartBar aria-label='Chart filters'>
+      <ChartBar aria-label='Filtros do ranking'>
         <ChartRow>
-          <ChartLabel>Season</ChartLabel>
+          <ChartLabel>Temporada</ChartLabel>
           <ChartRail
             ref={seasonRailRef}
             data-fade={seasonFade}
             role='group'
-            aria-label='Choose season'
+            aria-label='Escolher temporada'
           >
             {SEASONS.map((s) => (
               <button
@@ -913,12 +913,12 @@ const Trending = () => {
           </ChartRail>
         </ChartRow>
         <ChartRow>
-          <ChartLabel>Year</ChartLabel>
+          <ChartLabel>Ano</ChartLabel>
           <ChartRail
             ref={yearRailRef}
             data-fade={yearFade}
             role='group'
-            aria-label='Choose year'
+            aria-label='Escolher ano'
           >
             {YEAR_OPTIONS.map((y) => (
               <button
@@ -939,7 +939,7 @@ const Trending = () => {
       </ChartBar>
 
       {showLoading ? (
-        <div className='cinemaGrid' aria-label='Loading trending titles'>
+        <div className='cinemaGrid' aria-label='Carregando títulos em alta'>
           {Array.from({ length: PER_PAGE }).map((_, i) => (
             <SkeletonCard key={i} />
           ))}
@@ -1007,8 +1007,8 @@ const Trending = () => {
           {ranked.length > 0 && (
             <RankedSection aria-label='Ranks two through five'>
               <div className='railHeader'>
-                <h2 className='railTitle'>The rest of the top five</h2>
-                <RailNote>Ranks 2–5</RailNote>
+                <h2 className='railTitle'>O restante dos cinco primeiros</h2>
+                <RailNote>Posições 2 a 5</RailNote>
               </div>
               <RankedGrid>
                 {ranked.map((item, index) => {
@@ -1058,7 +1058,7 @@ const Trending = () => {
 
           {/* The rest of the chart — poster-forward cinema grid. */}
           {gridAnime.length > 0 && (
-            <section aria-label='All trending titles'>
+            <section aria-label='Todos os títulos em alta'>
               <ChartHeader className='collectionBar'>
                 <h2>{page === 1 ? 'The full chart' : `Chart page ${page}`}</h2>
                 {total > 0 && (
@@ -1081,7 +1081,7 @@ const Trending = () => {
       <PaginationContainer>
         {total > 0 ? (
           <PaginationInfo>
-            Showing <strong>{rangeStart}</strong> to <strong>{rangeEnd}</strong>{' '}
+            Exibindo <strong>{rangeStart}</strong> a <strong>{rangeEnd}</strong>{' '}
             out of <strong>{total.toLocaleString()}</strong> results
           </PaginationInfo>
         ) : (
@@ -1101,7 +1101,7 @@ const Trending = () => {
       {error && (
         <ErrorToast role='alert'>
           <strong>{error}</strong>
-          <span>Please try again later.</span>
+          <span>Tente novamente mais tarde.</span>
         </ErrorToast>
       )}
     </Page>
